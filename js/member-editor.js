@@ -13,9 +13,28 @@ const profiles = new Map();
 let activeUser = null;
 let access = null;
 let editingId = null;
+let loginMenuAllowed = false;
 
 function setStatus(message) {
     if (status) status.textContent = message;
+}
+
+async function checkLoginMenuAccess() {
+    if (!loginToggle) return;
+    loginToggle.hidden = true;
+    try {
+        const response = await fetch("/api/member-login-access", {
+            headers: { accept: "application/json" },
+            cache: "no-store"
+        });
+        if (!response.ok) return;
+        const result = await response.json();
+        loginMenuAllowed = result.allowed === true;
+        if (!loginMenuAllowed && loginForm) loginForm.hidden = true;
+        loginToggle.hidden = !loginMenuAllowed || Boolean(activeUser);
+    } catch {
+        loginMenuAllowed = false;
+    }
 }
 
 function setCareerList(container, items) {
@@ -129,7 +148,7 @@ async function refreshSession(session) {
         setStatus(supabase ? "구성원 프로필은 로그인 후 수정할 수 있습니다." : "편집 기능을 사용하려면 Supabase 스테이징 설정이 필요합니다.");
     }
 
-    if (loginToggle) loginToggle.hidden = Boolean(activeUser);
+    if (loginToggle) loginToggle.hidden = !loginMenuAllowed || Boolean(activeUser);
     if (logoutButton) logoutButton.hidden = !activeUser;
     if (loginForm && activeUser) loginForm.hidden = true;
     addEditButtons();
@@ -274,3 +293,5 @@ if (supabase) {
 } else {
     setStatus("프로필 편집을 시작하려면 Supabase 스테이징 프로젝트 설정이 필요합니다.");
 }
+
+void checkLoginMenuAccess();
