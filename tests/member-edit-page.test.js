@@ -5,6 +5,7 @@ import test from "node:test";
 const page = await readFile(new URL("../member-edit.html", import.meta.url), "utf8");
 const editorScript = await readFile(new URL("../js/member-edit-page.js", import.meta.url), "utf8");
 const memberCallback = await readFile(new URL("../js/member-editor.js", import.meta.url), "utf8");
+const editorCss = await readFile(new URL("../css/member-edit.css", import.meta.url), "utf8");
 
 test("dedicated profile page includes editable member fields and a return link", () => {
     assert.match(page, /class="nav-wrap"/);
@@ -40,4 +41,11 @@ test("magic links return through the existing member callback then continue to t
     assert.match(editorScript, /emailRedirectTo: `\$\{window\.location\.origin\}\/member\.html`/);
     assert.match(memberCallback, /localStorage\.getItem\("polalabMemberEditAfterLogin"\)/);
     assert.match(memberCallback, /window\.location\.assign\("\/member-edit\.html"\)/);
+});
+
+test("successful login link requests prominently ask the user to check email", () => {
+    assert.match(page, /id="member-edit-login-notice"[^>]*aria-live="polite"/);
+    assert.match(editorScript, /메일함을 확인해 주세요\. 로그인 링크를 보냈습니다\./);
+    assert.match(editorScript, /loginNotice\.classList\.add\("member-edit-login__notice--success"\)/);
+    assert.match(editorCss, /\.member-edit-login__notice--success[^{]*\{[^}]*font-weight:\s*700/);
 });

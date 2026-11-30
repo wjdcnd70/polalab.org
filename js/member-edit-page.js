@@ -2,6 +2,7 @@ import { supabase } from "./supabase-client.js";
 
 const status = document.querySelector("#member-edit-status");
 const loginForm = document.querySelector("#member-edit-login");
+const loginNotice = document.querySelector("#member-edit-login-notice");
 const logoutButton = document.querySelector("#member-edit-logout");
 const profileForm = document.querySelector("#member-profile-form");
 const profileSelectorWrap = document.querySelector("#member-profile-selector-wrap");
@@ -138,6 +139,8 @@ loginForm.addEventListener("submit", async event => {
     const button = loginForm.querySelector("button[type=submit]");
     button.disabled = true;
     setStatus("로그인 링크를 보내고 있습니다.");
+    loginNotice.classList.remove("member-edit-login__notice--success");
+    loginNotice.textContent = "로그인 링크를 보내고 있습니다.";
     try {
         try {
             localStorage.setItem("polalabMemberEditAfterLogin", "true");
@@ -152,7 +155,10 @@ loginForm.addEventListener("submit", async event => {
             }
         });
         if (error) throw error;
-        setStatus("등록된 이메일로 로그인 링크를 보냈습니다.");
+        const notice = "메일함을 확인해 주세요. 로그인 링크를 보냈습니다. 스팸함도 확인해 보세요.";
+        setStatus(notice);
+        loginNotice.textContent = notice;
+        loginNotice.classList.add("member-edit-login__notice--success");
     } catch (error) {
         try {
             localStorage.removeItem("polalabMemberEditAfterLogin");
@@ -162,9 +168,11 @@ loginForm.addEventListener("submit", async event => {
         const rateLimited = error.status === 429
             || error.code === "over_email_send_rate_limit"
             || /email rate limit exceeded/i.test(error.message || "");
-        setStatus(rateLimited
+        const errorMessage = rateLimited
             ? "이메일 발송 한도에 도달했습니다. 잠시 후 다시 시도하거나 사용자 지정 SMTP를 설정해 주세요."
-            : `로그인 링크를 보내지 못했습니다: ${error.message || "네트워크를 확인해 주세요."}`);
+            : `로그인 링크를 보내지 못했습니다: ${error.message || "네트워크를 확인해 주세요."}`;
+        setStatus(errorMessage);
+        loginNotice.textContent = "로그인 링크 요청을 완료하지 못했습니다. 위 안내를 확인해 주세요.";
     } finally {
         button.disabled = false;
     }
