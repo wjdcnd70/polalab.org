@@ -1,0 +1,49 @@
+const mainMenu = document.querySelector(".nav-wrap .nav ul.mainmenu");
+const donationMenu = [...(mainMenu?.querySelectorAll(":scope > .dropdown") || [])]
+    .find(menu => menu.querySelector(":scope > .dropbtn")?.textContent.trim() === "후원하기");
+
+if (mainMenu && donationMenu) {
+    const stylesheet = document.createElement("link");
+    stylesheet.rel = "stylesheet";
+    stylesheet.href = "/css/member-login-menu.css";
+    document.head.append(stylesheet);
+
+    const memberMenu = document.createElement("div");
+    memberMenu.className = "dropdown member-profile-menu";
+    memberMenu.id = "member-profile-menu";
+    memberMenu.hidden = true;
+
+    const memberMenuItem = document.createElement("li");
+    memberMenuItem.className = "dropbtn";
+    const memberMenuLink = document.createElement("a");
+    memberMenuLink.href = "/member-edit.html";
+    memberMenuLink.textContent = "프로필 관리";
+    memberMenuItem.append(memberMenuLink);
+    memberMenu.append(memberMenuItem);
+    donationMenu.after(memberMenu);
+
+    const allMenuDonationLink = [...document.querySelectorAll('.menu_all a[href="donation.html"]')][0];
+    let allMenuMemberLink = null;
+    if (allMenuDonationLink) {
+        allMenuMemberLink = document.createElement("a");
+        allMenuMemberLink.id = "member-profile-menu-all-link";
+        allMenuMemberLink.href = "/member-edit.html";
+        allMenuMemberLink.textContent = "프로필 관리";
+        allMenuMemberLink.hidden = true;
+        allMenuDonationLink.after(allMenuMemberLink);
+    }
+
+    try {
+        const response = await fetch("/api/member-login-access", {
+            headers: { accept: "application/json" },
+            cache: "no-store"
+        });
+        if (response.ok) {
+            const { allowed } = await response.json();
+            memberMenu.hidden = allowed !== true;
+            if (allMenuMemberLink) allMenuMemberLink.hidden = allowed !== true;
+        }
+    } catch {
+        // Keep the login entry hidden when the IP check cannot be completed.
+    }
+}

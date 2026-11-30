@@ -1,12 +1,9 @@
 import { supabase } from "./supabase-client.js";
 
 const status = document.querySelector("#member-account-status");
-const loginToggle = document.querySelector("#member-login-toggle");
-const loginForm = document.querySelector("#member-login-form");
 const inviteToggle = document.querySelector("#member-invite-toggle");
 const inviteForm = document.querySelector("#member-invite-form");
 const logoutButton = document.querySelector("#member-logout");
-const editorPageLink = document.querySelector("#member-editor-link");
 const editor = document.querySelector("#member-editor");
 const editorForm = document.querySelector("#member-editor-form");
 const editorMessage = document.querySelector("#member-editor-message");
@@ -14,28 +11,9 @@ const profiles = new Map();
 let activeUser = null;
 let access = null;
 let editingId = null;
-let loginMenuAllowed = false;
 
 function setStatus(message) {
     if (status) status.textContent = message;
-}
-
-async function checkLoginMenuAccess() {
-    if (!loginToggle) return;
-    loginToggle.hidden = true;
-    try {
-        const response = await fetch("/api/member-login-access", {
-            headers: { accept: "application/json" },
-            cache: "no-store"
-        });
-        if (!response.ok) return;
-        const result = await response.json();
-        loginMenuAllowed = result.allowed === true;
-        if (!loginMenuAllowed && loginForm) loginForm.hidden = true;
-        loginToggle.hidden = !loginMenuAllowed || Boolean(activeUser);
-    } catch {
-        loginMenuAllowed = false;
-    }
 }
 
 function setCareerList(container, items) {
@@ -149,10 +127,7 @@ async function refreshSession(session) {
         setStatus(supabase ? "구성원 프로필은 로그인 후 수정할 수 있습니다." : "편집 기능을 사용하려면 Supabase 스테이징 설정이 필요합니다.");
     }
 
-    if (loginToggle) loginToggle.hidden = !loginMenuAllowed || Boolean(activeUser);
     if (logoutButton) logoutButton.hidden = !activeUser;
-    if (editorPageLink) editorPageLink.hidden = !(activeUser && (access?.is_admin || access?.member_id));
-    if (loginForm && activeUser) loginForm.hidden = true;
     addEditButtons();
 
     if (activeUser) {
@@ -182,14 +157,6 @@ function openEditor(profileId) {
     editor.showModal();
 }
 
-loginToggle?.addEventListener("click", () => {
-    if (!supabase) {
-        setStatus("스테이징 Supabase 주소와 공개 키가 아직 설정되지 않았습니다.");
-        return;
-    }
-    loginForm.hidden = !loginForm.hidden;
-});
-
 inviteToggle?.addEventListener("click", () => {
     const isOpening = inviteForm.hidden;
     inviteForm.hidden = !isOpening;
@@ -205,38 +172,6 @@ inviteForm?.addEventListener("submit", event => {
     const subject = encodeURIComponent("홈페이지 구성원 편집 권한 초대 요청");
     const body = encodeURIComponent(`이름: ${name}\n이메일: ${email}\n\n요청 내용:\n${reason}`);
     window.location.href = `mailto:polalab2019@gmail.com?subject=${subject}&body=${body}`;
-});
-
-loginForm?.addEventListener("submit", async event => {
-    event.preventDefault();
-    if (!supabase) return;
-    const button = loginForm.querySelector("button[type=submit]");
-    button.disabled = true;
-    setStatus("로그인 링크를 보내고 있습니다.");
-    const email = loginForm.elements.email.value.trim();
-    try {
-        const { error } = await supabase.auth.signInWithOtp({
-            email,
-            options: {
-                shouldCreateUser: false,
-                emailRedirectTo: `${window.location.origin}${window.location.pathname}`
-            }
-        });
-        if (error) {
-            const rateLimited = error.status === 429
-                || error.code === "over_email_send_rate_limit"
-                || /email rate limit exceeded/i.test(error.message || "");
-            setStatus(rateLimited
-                ? "Supabase 기본 이메일 발송 한도에 도달했습니다. 프로젝트당 1시간 2통으로 제한됩니다. 한도 해제 후 다시 시도하거나 사용자 지정 SMTP를 설정해 주세요."
-                : `로그인 링크 전송 실패: ${error.message || "잠시 후 다시 시도해 주세요."}`);
-        } else {
-            setStatus("등록된 이메일로 로그인 링크를 보냈습니다.");
-        }
-    } catch {
-        setStatus("로그인 링크를 보내지 못했습니다. 네트워크를 확인한 뒤 다시 시도해 주세요.");
-    } finally {
-        button.disabled = false;
-    }
 });
 
 logoutButton?.addEventListener("click", async () => {
@@ -309,5 +244,3 @@ if (supabase) {
 } else {
     setStatus("프로필 편집을 시작하려면 Supabase 스테이징 프로젝트 설정이 필요합니다.");
 }
-
-void checkLoginMenuAccess();

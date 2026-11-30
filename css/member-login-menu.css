@@ -1,0 +1,3 @@
+.member-profile-menu .dropbtn a { display: block; color: inherit; text-decoration: none; }
+.member-profile-menu .dropbtn a:hover { color: #0e50c8; }
+#member-profile-menu[hidden], #member-profile-menu-all-link[hidden] { display: none !important; }

@@ -202,13 +202,6 @@
 
 <section class="member-account" id="member-account" aria-label="구성원 프로필 관리">
     <div class="member-account__status" id="member-account-status" role="status" aria-live="polite">구성원 프로필은 로그인 후 수정할 수 있습니다.</div>
-    <button class="member-account__button" id="member-login-toggle" type="button" hidden>구성원 로그인</button>
-    <form class="member-account__login" id="member-login-form" hidden>
-        <label for="member-login-email">초대받은 이메일</label>
-        <input id="member-login-email" name="email" type="email" autocomplete="email" required>
-        <button class="member-account__button" type="submit">로그인 링크 받기</button>
-    </form>
-    <a class="member-account__button" id="member-editor-link" href="member-edit.html" hidden>프로필 관리 페이지</a>
     <button class="member-account__button member-account__button--secondary" id="member-invite-toggle" type="button" aria-expanded="false" aria-controls="member-invite-form">초대 요청</button>
     <form class="member-account__invite" id="member-invite-form" hidden>
         <p>구성원 편집 권한이 필요하면 요청 내용을 작성해 담당자에게 이메일로 보내 주세요.</p>
@@ -1061,6 +1054,7 @@ $(document).ready(function() {
 </div>
 <!--하단 정보 끝-->
 <script type="module" src="/js/member-editor.js"></script>
+    <script type="module" src="/js/member-login-menu.js"></script>
 </body>
 <script>
     $(function() {

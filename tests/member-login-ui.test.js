@@ -1,21 +1,36 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 
 const memberHtml = await readFile(new URL("../member.html", import.meta.url), "utf8");
 const memberEditor = await readFile(new URL("../js/member-editor.js", import.meta.url), "utf8");
+const loginMenu = await readFile(new URL("../js/member-login-menu.js", import.meta.url), "utf8");
 const routes = JSON.parse(await readFile(new URL("../_routes.json", import.meta.url), "utf8"));
+const htmlFileNames = (await readdir(new URL("../", import.meta.url))).filter(name => name.endsWith(".html"));
+const standardPages = await Promise.all(htmlFileNames.map(async name => ({
+    name,
+    content: await readFile(new URL(`../${name}`, import.meta.url), "utf8")
+}))).then(pages => pages.filter(page => page.content.includes('<ul class="mainmenu">')));
 
-test("member login menu starts hidden and is revealed only after the access check", () => {
-    assert.match(memberHtml, /id="member-login-toggle"[^>]*\shidden(?:[\s>])/);
-    assert.match(memberEditor, /fetch\("\/api\/member-login-access"/);
-    assert.match(memberEditor, /loginToggle\.hidden = true/);
-    assert.match(memberEditor, /result\.allowed === true/);
+test("every standard navigation loads the IP-gated profile management menu", () => {
+    assert.equal(standardPages.length, 19);
+    for (const page of standardPages) {
+        assert.match(page.content, /src="\/js\/member-login-menu\.js"/, `${page.name} loads the menu`);
+    }
+    assert.match(loginMenu, /memberMenu\.hidden = true/);
+    assert.match(loginMenu, /fetch\("\/api\/member-login-access"/);
+    assert.match(loginMenu, /memberMenu\.hidden = allowed !== true/);
+    assert.match(loginMenu, /memberMenuLink\.textContent = "프로필 관리"/);
+    assert.match(loginMenu, /memberMenuLink\.href = "\/member-edit\.html"/);
+    assert.match(loginMenu, /donationMenu\.after\(memberMenu\)/);
+    assert.match(loginMenu, /Keep the login entry hidden/);
+    assert.doesNotMatch(memberHtml, /id="member-login-toggle"/);
 });
 
-test("signed-in members get a link to the dedicated profile editor", () => {
-    assert.match(memberHtml, /id="member-editor-link"[^>]*href="member-edit\.html"[^>]*hidden/);
-    assert.match(memberEditor, /editorPageLink\.hidden = !\(activeUser && \(access\?\.is_admin \|\| access\?\.member_id\)\)/);
+test("member directory keeps profile management available through the global gated menu", () => {
+    assert.doesNotMatch(memberHtml, /id="member-editor-link"/);
+    assert.match(memberHtml, /id="member-account-status"/);
+    assert.match(memberEditor, /data-edit-profile/);
 });
 
 test("Pages Functions routing includes the member login access endpoint", () => {
