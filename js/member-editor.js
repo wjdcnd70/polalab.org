@@ -104,6 +104,20 @@ async function loadProfiles() {
 async function refreshSession(session) {
     activeUser = session?.user ?? null;
     access = null;
+
+    if (activeUser) {
+        try {
+            const returnToEditor = localStorage.getItem("polalabMemberEditAfterLogin") === "true";
+            if (returnToEditor) {
+                localStorage.removeItem("polalabMemberEditAfterLogin");
+                window.location.assign("/member-edit.html");
+                return true;
+            }
+        } catch {
+            // A blocked local storage must not interrupt profile access.
+        }
+    }
+
     if (account) account.hidden = !activeUser;
     document.querySelectorAll("[data-edit-profile]").forEach(button => button.remove());
 
@@ -118,20 +132,7 @@ async function refreshSession(session) {
 
     if (logoutButton) logoutButton.hidden = !activeUser;
     addEditButtons();
-
-    if (activeUser) {
-        try {
-            const returnToEditor = localStorage.getItem("polalabMemberEditAfterLogin") === "true";
-            if (returnToEditor) {
-                localStorage.removeItem("polalabMemberEditAfterLogin");
-                if (access?.is_admin || access?.member_id) {
-                    window.location.assign("/member-edit.html");
-                }
-            }
-        } catch {
-            // A blocked local storage must not interrupt profile access.
-        }
-    }
+    return false;
 }
 
 function openEditor(profileId) {
@@ -207,9 +208,9 @@ editorForm?.addEventListener("submit", async event => {
 });
 
 if (supabase) {
-    await loadProfiles();
     const { data: { session } } = await supabase.auth.getSession();
-    await refreshSession(session);
+    const redirectedToEditor = await refreshSession(session);
+    if (!redirectedToEditor) await loadProfiles();
     supabase.auth.onAuthStateChange((_event, session) => {
         queueMicrotask(() => refreshSession(session));
     });
