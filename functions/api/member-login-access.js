@@ -7,8 +7,11 @@ function normalizeIp(value) {
 
 export function onRequestGet({ request, env }) {
     const clientIp = normalizeIp(request.headers.get("CF-Connecting-IP"));
-    const allowedIp = normalizeIp(env.MEMBER_LOGIN_ALLOWED_IP);
-    const allowed = Boolean(clientIp && allowedIp && clientIp === allowedIp);
+    const allowedIps = String(env.MEMBER_LOGIN_ALLOWED_IP || "")
+        .split(/[\s,]+/)
+        .map(normalizeIp)
+        .filter(Boolean);
+    const allowed = Boolean(clientIp && allowedIps.includes(clientIp));
 
     return Response.json(
         { allowed },
