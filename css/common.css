@@ -3015,6 +3015,7 @@ div#work_02 {}
 }
     
 .member-account { max-width: 1060px; margin: 0 auto 24px; padding: 14px 18px; display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; border: 1px solid #e7e2df; background: #faf9f8; }
+.member-account[hidden] { display: none !important; }
 .member-account__status { margin-right: auto; color: #555; font-size: 14px; }
 .member-account__button, .member-card-edit { border: 0; border-radius: 4px; padding: 10px 16px; color: #fff; background: #9a6c58; cursor: pointer; font: inherit; }
 .member-account__button:hover, .member-card-edit:hover { background: #76503f; }
