@@ -139,16 +139,26 @@ loginForm.addEventListener("submit", async event => {
     button.disabled = true;
     setStatus("로그인 링크를 보내고 있습니다.");
     try {
+        try {
+            localStorage.setItem("polalabMemberEditAfterLogin", "true");
+        } catch {
+            // Login can still complete; the member directory remains the callback fallback.
+        }
         const { error } = await supabase.auth.signInWithOtp({
             email: loginForm.elements.email.value.trim(),
             options: {
                 shouldCreateUser: false,
-                emailRedirectTo: `${window.location.origin}${window.location.pathname}`
+                emailRedirectTo: `${window.location.origin}/member.html`
             }
         });
         if (error) throw error;
         setStatus("등록된 이메일로 로그인 링크를 보냈습니다.");
     } catch (error) {
+        try {
+            localStorage.removeItem("polalabMemberEditAfterLogin");
+        } catch {
+            // Ignore blocked local storage.
+        }
         const rateLimited = error.status === 429
             || error.code === "over_email_send_rate_limit"
             || /email rate limit exceeded/i.test(error.message || "");

@@ -4,6 +4,7 @@ import test from "node:test";
 
 const page = await readFile(new URL("../member-edit.html", import.meta.url), "utf8");
 const editorScript = await readFile(new URL("../js/member-edit-page.js", import.meta.url), "utf8");
+const memberCallback = await readFile(new URL("../js/member-editor.js", import.meta.url), "utf8");
 
 test("dedicated profile page includes editable member fields and a return link", () => {
     for (const id of [
@@ -27,4 +28,11 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorScript, /\.from\("members"\)[\s\S]*?\.update\(payload\)/);
     assert.match(editorScript, /\/api\/member-login-access/);
     assert.match(editorScript, /loginForm\.hidden = false/);
+});
+
+test("magic links return through the existing member callback then continue to the editor", () => {
+    assert.match(editorScript, /localStorage\.setItem\("polalabMemberEditAfterLogin", "true"\)/);
+    assert.match(editorScript, /emailRedirectTo: `\$\{window\.location\.origin\}\/member\.html`/);
+    assert.match(memberCallback, /localStorage\.getItem\("polalabMemberEditAfterLogin"\)/);
+    assert.match(memberCallback, /window\.location\.assign\("\/member-edit\.html"\)/);
 });

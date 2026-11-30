@@ -154,6 +154,20 @@ async function refreshSession(session) {
     if (editorPageLink) editorPageLink.hidden = !(activeUser && (access?.is_admin || access?.member_id));
     if (loginForm && activeUser) loginForm.hidden = true;
     addEditButtons();
+
+    if (activeUser) {
+        try {
+            const returnToEditor = localStorage.getItem("polalabMemberEditAfterLogin") === "true";
+            if (returnToEditor) {
+                localStorage.removeItem("polalabMemberEditAfterLogin");
+                if (access?.is_admin || access?.member_id) {
+                    window.location.assign("/member-edit.html");
+                }
+            }
+        } catch {
+            // A blocked local storage must not interrupt profile access.
+        }
+    }
 }
 
 function openEditor(profileId) {
