@@ -8,12 +8,79 @@
     <link rel="shortcut icon" type="image/png" href="/images/favicon.png">
     <link href="/css/common.css" rel="stylesheet" type="text/css">
     <link href="/css/member-edit.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.3/jquery-ui.min.js"></script>
 </head>
 <body>
-    <header class="member-edit-header">
-        <a href="/index.html" aria-label="정책법령연구소 홈"><img src="/images/logo.png" alt="정책법령연구소"></a>
-        <a class="member-edit-back" href="/member.html">함께하는 사람들로 돌아가기</a>
-    </header>
+    <div class="nav-wrap">
+        <div class="nav">
+            <div class="logo">
+                <a href="/index.html#nav"><img src="/images/logo.png" alt="메인으로"></a>
+            </div>
+            <ul class="mainmenu">
+                <div class="dropdown">
+                    <li class="dropbtn" onclick="window.location.href='company.html'">연구소 소개</li>
+                    <div class="dropdown-content">
+                        <a href="company.html">소개 및 설립취지</a>
+                        <a href="greeting.html">이사장 인사말</a>
+                        <a href="member.html">함께하는 사람들</a>
+                        <a href="location.html">오시는 길</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <li class="dropbtn" onclick="window.location.href='work_01.html'">연구소 활동</li>
+                    <div class="dropdown-content">
+                        <a class="ico_right" href="work_01.html">입법 분야</a>
+                        <a class="ico_right" href="work_02.html">교육 분야</a>
+                        <a class="ico_right" href="work_03.html">연구 분야</a>
+                        <a class="ico_right" href="work_04.html">기타</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <li class="dropbtn" onclick="window.location.href='notice.html'">연구소 소식</li>
+                    <div class="dropdown-content">
+                        <a href="notice.html">공지사항</a>
+                        <a href="news.html">언론보도</a>
+                        <a href="library.html">옥샘서재</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <li class="dropbtn" onclick="window.location.href='donation.html'">후원하기</li>
+                    <div class="dropdown-content"><a href="donation.html">후원하기</a></div>
+                </div>
+            </ul>
+            <div class="nav_all"><a href="javascript:" onclick="jQuery('.menu_all').fadeToggle(500);">전체메뉴보기</a></div>
+            <div class="clear"></div>
+        </div>
+        <div class="menu_all" onclick="jQuery('.menu_all').fadeOut(500);">
+            <ul>
+                <li class="etc_btns">
+                    <h1>소개</h1>
+                    <a href="company.html">소개 및 설립취지</a>
+                    <a href="greeting.html">이사장 인사말</a>
+                    <a href="member.html">함께하는 사람들</a>
+                    <a href="location.html">오시는 길</a>
+                </li>
+                <li>
+                    <h1>연구소 활동</h1>
+                    <a class="ico_right" href="work_01.html">입법 분야</a>
+                    <a class="ico_right" href="work_02.html">교육 분야</a>
+                    <a class="ico_right" href="work_03.html">연구 분야</a>
+                    <a class="ico_right" href="work_04.html">기타</a>
+                </li>
+                <li class="etc_btns">
+                    <h1>연구소 소식</h1>
+                    <a href="notice.html">공지사항</a>
+                    <a href="news.html">언론보도</a>
+                    <a href="library.html">옥샘서재</a>
+                </li>
+                <li class="etc_btns">
+                    <h1>후원하기</h1>
+                    <a href="donation.html">후원하기</a>
+                </li>
+            </ul>
+        </div>
+    </div>
 
     <main class="member-edit-main">
         <div class="member-edit-heading">
@@ -35,6 +102,23 @@
             <div class="member-edit-account-actions">
                 <button class="member-edit-button member-edit-button--secondary" id="member-edit-logout" type="button" hidden>로그아웃</button>
             </div>
+        </section>
+
+        <section class="member-edit-panel member-edit-invite-panel" id="invite-request" aria-labelledby="member-invite-title">
+            <h2 id="member-invite-title">초대 요청</h2>
+            <p>구성원 프로필 편집 권한이 필요하면 요청 내용을 작성해 담당자에게 보내 주세요.</p>
+            <form id="member-invite-form" class="member-edit-invite">
+                <label for="member-invite-name">이름</label>
+                <input id="member-invite-name" name="name" type="text" maxlength="80" autocomplete="name" required>
+
+                <label for="member-invite-email">이메일</label>
+                <input id="member-invite-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+
+                <label for="member-invite-reason">요청 내용</label>
+                <textarea id="member-invite-reason" name="reason" maxlength="1000" rows="4" required></textarea>
+                <small>메일 앱에서 내용을 확인한 뒤 직접 전송합니다.</small>
+                <button class="member-edit-button" type="submit">이메일 앱에서 요청 보내기</button>
+            </form>
         </section>
 
         <form id="member-profile-form" class="member-profile-form" hidden>
@@ -61,9 +145,10 @@
             <button class="member-edit-button member-edit-button--save" type="submit">변경 내용 저장</button>
         </form>
 
-        <p class="member-edit-help">로그인 또는 편집 권한에 문제가 있나요? <a href="/member.html#member-account">초대 요청 및 도움말</a></p>
+        <p class="member-edit-help"><a href="/member.html">함께하는 사람들 페이지로 돌아가기</a></p>
     </main>
 
+    <script type="module" src="/js/member-login-menu.js"></script>
     <script type="module" src="/js/member-edit-page.js"></script>
 </body>
 </html>

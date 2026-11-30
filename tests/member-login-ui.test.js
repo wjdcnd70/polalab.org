@@ -13,7 +13,7 @@ const standardPages = await Promise.all(htmlFileNames.map(async name => ({
 }))).then(pages => pages.filter(page => page.content.includes('<ul class="mainmenu">')));
 
 test("every standard navigation loads the IP-gated profile management menu", () => {
-    assert.equal(standardPages.length, 19);
+    assert.equal(standardPages.length, 20);
     for (const page of standardPages) {
         assert.match(page.content, /src="\/js\/member-login-menu\.js"/, `${page.name} loads the menu`);
     }
@@ -28,7 +28,8 @@ test("every standard navigation loads the IP-gated profile management menu", () 
 });
 
 test("member directory keeps profile management available through the global gated menu", () => {
-    assert.doesNotMatch(memberHtml, /id="member-editor-link"/);
+    assert.match(memberHtml, /id="member-invite-link"[^>]*href="member-edit\.html#invite-request"/);
+    assert.doesNotMatch(memberHtml, /id="member-invite-form"/);
     assert.match(memberHtml, /id="member-account-status"/);
     assert.match(memberEditor, /data-edit-profile/);
 });
