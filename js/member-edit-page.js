@@ -8,7 +8,6 @@ const profileSelectorWrap = document.querySelector("#member-profile-selector-wra
 const profileSelector = document.querySelector("#member-profile-selector");
 const photoPreview = document.querySelector("#member-profile-photo-preview");
 const message = document.querySelector("#member-profile-message");
-const inviteForm = document.querySelector("#member-invite-form");
 
 let profiles = [];
 let activeProfile = null;
@@ -169,16 +168,6 @@ loginForm.addEventListener("submit", async event => {
     } finally {
         button.disabled = false;
     }
-});
-
-inviteForm.addEventListener("submit", event => {
-    event.preventDefault();
-    const name = inviteForm.elements.name.value.trim();
-    const email = inviteForm.elements.email.value.trim();
-    const reason = inviteForm.elements.reason.value.trim();
-    const subject = encodeURIComponent("홈페이지 구성원 편집 권한 초대 요청");
-    const body = encodeURIComponent(`이름: ${name}\n이메일: ${email}\n\n요청 내용:\n${reason}`);
-    window.location.href = `mailto:polalab2019@gmail.com?subject=${subject}&body=${body}`;
 });
 
 logoutButton.addEventListener("click", async () => {

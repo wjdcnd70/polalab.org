@@ -84,7 +84,6 @@
 
     <main class="member-edit-main">
         <div class="member-edit-heading">
-            <p>구성원 관리</p>
             <h1>프로필 관리</h1>
             <span>이름, 직책, 사진과 학력 및 경력을 수정할 수 있습니다.</span>
         </div>
@@ -102,23 +101,6 @@
             <div class="member-edit-account-actions">
                 <button class="member-edit-button member-edit-button--secondary" id="member-edit-logout" type="button" hidden>로그아웃</button>
             </div>
-        </section>
-
-        <section class="member-edit-panel member-edit-invite-panel" id="invite-request" aria-labelledby="member-invite-title">
-            <h2 id="member-invite-title">초대 요청</h2>
-            <p>구성원 프로필 편집 권한이 필요하면 요청 내용을 작성해 담당자에게 보내 주세요.</p>
-            <form id="member-invite-form" class="member-edit-invite">
-                <label for="member-invite-name">이름</label>
-                <input id="member-invite-name" name="name" type="text" maxlength="80" autocomplete="name" required>
-
-                <label for="member-invite-email">이메일</label>
-                <input id="member-invite-email" name="email" type="email" maxlength="254" autocomplete="email" required>
-
-                <label for="member-invite-reason">요청 내용</label>
-                <textarea id="member-invite-reason" name="reason" maxlength="1000" rows="4" required></textarea>
-                <small>메일 앱에서 내용을 확인한 뒤 직접 전송합니다.</small>
-                <button class="member-edit-button" type="submit">이메일 앱에서 요청 보내기</button>
-            </form>
         </section>
 
         <form id="member-profile-form" class="member-profile-form" hidden>
