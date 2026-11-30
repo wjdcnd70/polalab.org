@@ -3,6 +3,8 @@ import { supabase } from "./supabase-client.js";
 const status = document.querySelector("#member-account-status");
 const loginToggle = document.querySelector("#member-login-toggle");
 const loginForm = document.querySelector("#member-login-form");
+const inviteToggle = document.querySelector("#member-invite-toggle");
+const inviteForm = document.querySelector("#member-invite-form");
 const logoutButton = document.querySelector("#member-logout");
 const editor = document.querySelector("#member-editor");
 const editorForm = document.querySelector("#member-editor-form");
@@ -151,6 +153,23 @@ loginToggle?.addEventListener("click", () => {
         return;
     }
     loginForm.hidden = !loginForm.hidden;
+});
+
+inviteToggle?.addEventListener("click", () => {
+    const isOpening = inviteForm.hidden;
+    inviteForm.hidden = !isOpening;
+    inviteToggle.setAttribute("aria-expanded", String(isOpening));
+    if (isOpening) inviteForm.querySelector("input")?.focus();
+});
+
+inviteForm?.addEventListener("submit", event => {
+    event.preventDefault();
+    const name = inviteForm.elements.name.value.trim();
+    const email = inviteForm.elements.email.value.trim();
+    const reason = inviteForm.elements.reason.value.trim();
+    const subject = encodeURIComponent("홈페이지 구성원 편집 권한 초대 요청");
+    const body = encodeURIComponent(`이름: ${name}\n이메일: ${email}\n\n요청 내용:\n${reason}`);
+    window.location.href = `mailto:polalab2019@gmail.com?subject=${subject}&body=${body}`;
 });
 
 loginForm?.addEventListener("submit", async event => {

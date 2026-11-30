@@ -208,6 +208,18 @@
         <input id="member-login-email" name="email" type="email" autocomplete="email" required>
         <button class="member-account__button" type="submit">로그인 링크 받기</button>
     </form>
+    <button class="member-account__button member-account__button--secondary" id="member-invite-toggle" type="button" aria-expanded="false" aria-controls="member-invite-form">초대 요청</button>
+    <form class="member-account__invite" id="member-invite-form" hidden>
+        <p>구성원 편집 권한이 필요하면 요청 내용을 작성해 담당자에게 이메일로 보내 주세요.</p>
+        <label for="member-invite-name">이름</label>
+        <input id="member-invite-name" name="name" type="text" maxlength="80" autocomplete="name" required>
+        <label for="member-invite-email">이메일</label>
+        <input id="member-invite-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+        <label for="member-invite-reason">요청 내용</label>
+        <textarea id="member-invite-reason" name="reason" maxlength="1000" rows="3" required></textarea>
+        <small>메일 앱에서 내용을 확인한 뒤 직접 전송합니다.</small>
+        <button class="member-account__button" type="submit">이메일 앱에서 요청 보내기</button>
+    </form>
     <button class="member-account__button" id="member-logout" type="button" hidden>로그아웃</button>
 </section>
 

@@ -3020,6 +3020,13 @@ div#work_02 {}
 .member-account__button:hover, .member-card-edit:hover { background: #76503f; }
 .member-account__button--secondary { color: #444; background: #e8e5e3; }
 .member-account__login { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.member-account__invite { flex-basis: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; padding-top: 12px; border-top: 1px solid #e7e2df; }
+.member-account__invite[hidden] { display: none; }
+.member-account__invite p, .member-account__invite small { grid-column: 1 / -1; margin: 0; }
+.member-account__invite label { font-size: 14px; }
+.member-account__invite input, .member-account__invite textarea { box-sizing: border-box; width: 100%; padding: 10px; border: 1px solid #cfcac7; border-radius: 4px; font: inherit; }
+.member-account__invite textarea { grid-column: 1 / -1; resize: vertical; }
+.member-account__invite button { justify-self: start; }
 .member-account__login input, .member-editor input[type="text"], .member-editor input[type="file"], .member-editor textarea { box-sizing: border-box; width: 100%; padding: 10px; border: 1px solid #cfcac7; border-radius: 4px; font: inherit; }
 .member-account__login input { width: min(260px, 65vw); }
 .member-editor { width: min(560px, calc(100% - 32px)); max-height: 90vh; overflow: auto; border: 0; border-radius: 8px; padding: 24px; box-shadow: 0 10px 45px rgba(0,0,0,.25); }
@@ -3030,4 +3037,4 @@ div#work_02 {}
 .member-editor__message { min-height: 1.5em; color: #555; }
 .member-editor__actions { display: flex; justify-content: flex-end; gap: 8px; }
 .member-card-edit { display: block; margin: 10px auto; font-size: 13px; }
-@media (max-width: 640px) { .member-account { margin: 0 12px 20px; align-items: stretch; } .member-account__login { width: 100%; } .member-account__login input { width: 100%; } }
+@media (max-width: 640px) { .member-account { margin: 0 12px 20px; align-items: stretch; } .member-account__login { width: 100%; } .member-account__login input { width: 100%; } .member-account__invite { grid-template-columns: 1fr; } .member-account__invite label { margin-top: 6px; } }
