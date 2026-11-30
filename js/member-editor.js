@@ -1,6 +1,7 @@
 import { supabase } from "./supabase-client.js";
 
 const DEFAULT_MEMBER_PHOTO = "/images/default-member.svg";
+const ORDER_CHANGE_SIGNAL_KEY = "polalabMemberDirectoryOrderUpdatedAt";
 const profiles = new Map();
 
 function setCareerList(container, items) {
@@ -182,5 +183,8 @@ if (supabase) {
     if (!returningToManager) await loadProfiles();
     supabase.auth.onAuthStateChange((_event, nextSession) => {
         queueMicrotask(() => returnToProfileManagerAfterLogin(nextSession));
+    });
+    window.addEventListener("storage", event => {
+        if (event.key === ORDER_CHANGE_SIGNAL_KEY) void loadProfiles();
     });
 }

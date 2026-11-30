@@ -9,6 +9,7 @@ const editorCss = await readFile(new URL("../css/member-edit.css", import.meta.u
 const profileApi = await readFile(new URL("../functions/api/member-profiles.js", import.meta.url), "utf8");
 const sessionTimeout = await readFile(new URL("../js/member-session-timeout.js", import.meta.url), "utf8");
 const memberSchema = await readFile(new URL("../supabase/schema.sql", import.meta.url), "utf8");
+const moveFunction = editorScript.match(/async function moveSelectedProfile[\s\S]*?\n}\n/)?.[0] || "";
 
 test("dedicated profile page includes editable member fields and a return link", () => {
     assert.match(page, /class="nav-wrap"/);
@@ -48,9 +49,14 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorScript, /callProfileApi\("PATCH"/);
     assert.match(editorScript, /adminRoleInput\.checked/);
     assert.match(editorScript, /admin_reorder_members/);
+    assert.match(editorScript, /saveProfileOrderDirectly/);
+    assert.match(moveFunction, /orderDirty = true/);
+    assert.doesNotMatch(moveFunction, /\.rpc\(/);
+    assert.match(editorScript, /if \(orderDirty\) await persistProfileOrder\(\)/);
+    assert.match(editorScript, /polalabMemberDirectoryOrderUpdatedAt/);
     assert.match(editorScript, /supabase\.auth\.updateUser\(/);
-    assert.match(page, /example\.invalid/);
     assert.match(editorScript, /DEFAULT_MEMBER_PHOTO/);
+    assert.match(profileApi, /example@domain\.com/);
     assert.match(profileApi, /is_admin=eq\.true/);
     assert.match(profileApi, /sort_order\.desc&limit=1/);
     assert.match(profileApi, /마지막 어드민 프로필은 삭제할 수 없습니다/);
@@ -63,6 +69,7 @@ test("magic links return through the existing member callback then continue to t
     assert.match(editorScript, /emailRedirectTo: `\$\{window\.location\.origin\}\/member\.html`/);
     assert.match(memberCallback, /localStorage\.getItem\("polalabMemberEditAfterLogin"\)/);
     assert.match(memberCallback, /window\.location\.assign\("\/member-edit\.html"\)/);
+    assert.match(memberCallback, /event\.key === ORDER_CHANGE_SIGNAL_KEY/);
 });
 
 test("successful login link requests prominently ask the user to check email", () => {

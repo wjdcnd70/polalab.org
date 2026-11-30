@@ -27,6 +27,7 @@ let access = null;
 let loginAllowed = false;
 let creatingProfile = false;
 let adminApiAvailable = false;
+let orderDirty = false;
 
 function setStatus(value) {
     status.textContent = value;
@@ -89,6 +90,18 @@ function renderProfiles(selectedId = activeProfile?.id) {
         return;
     }
 
+    const selectedProfileId = rebuildProfileSelector(editableProfiles, selectedId);
+    const selectedProfile = editableProfiles.find(profile => profile.id === selectedProfileId);
+    renderProfile(selectedProfile);
+    profileForm.hidden = false;
+    setStatus(access.is_admin
+        ? adminApiAvailable
+            ? "관리자 로그인됨 · 프로필 추가, 수정, 삭제와 순서 변경을 할 수 있습니다."
+            : "관리자 로그인됨 · 프로필 수정은 가능하지만 목록 관리를 위해 서버 비밀키 설정이 필요합니다."
+        : "구성원 로그인됨 · 본인 프로필을 수정할 수 있습니다.");
+}
+
+function rebuildProfileSelector(editableProfiles, selectedId) {
     profileSelector.replaceChildren();
     for (const profile of editableProfiles) {
         const option = document.createElement("option");
@@ -96,20 +109,14 @@ function renderProfiles(selectedId = activeProfile?.id) {
         option.textContent = `${profile.name} · ${profile.role || "구성원"}`;
         profileSelector.append(option);
     }
-    profileSelector.value = editableProfiles.some(profile => profile.id === selectedId)
+    const selectedProfileId = editableProfiles.some(profile => profile.id === selectedId)
         ? selectedId
-        : editableProfiles[0].id;
-    const selectedProfile = editableProfiles.find(profile => profile.id === profileSelector.value);
-    renderProfile(selectedProfile);
-    profileForm.hidden = false;
-    const selectedIndex = editableProfiles.findIndex(profile => profile.id === selectedProfile.id);
+        : editableProfiles[0]?.id;
+    profileSelector.value = selectedProfileId || "";
+    const selectedIndex = editableProfiles.findIndex(profile => profile.id === selectedProfileId);
     moveUpButton.disabled = selectedIndex <= 0;
-    moveDownButton.disabled = selectedIndex >= editableProfiles.length - 1;
-    setStatus(access.is_admin
-        ? adminApiAvailable
-            ? "관리자 로그인됨 · 프로필 추가, 수정, 삭제와 순서 변경을 할 수 있습니다."
-            : "관리자 로그인됨 · 프로필 수정은 가능하지만 목록 관리를 위해 서버 비밀키 설정이 필요합니다."
-        : "구성원 로그인됨 · 본인 프로필을 수정할 수 있습니다.");
+    moveDownButton.disabled = selectedIndex < 0 || selectedIndex >= editableProfiles.length - 1;
+    return selectedProfileId;
 }
 
 async function loadEditor() {
@@ -216,20 +223,72 @@ async function moveSelectedProfile(direction) {
     if (nextIndex < 0 || nextIndex >= profiles.length) return;
     const reordered = [...profiles];
     [reordered[currentIndex], reordered[nextIndex]] = [reordered[nextIndex], reordered[currentIndex]];
-    moveUpButton.disabled = true;
-    moveDownButton.disabled = true;
-    message.textContent = "목록 순서를 저장하고 있습니다.";
+    profiles = reordered;
+    orderDirty = true;
+    const editableProfiles = access.is_admin ? profiles : profiles.filter(profile => profile.id === access.member_id);
+    rebuildProfileSelector(editableProfiles, activeProfile.id);
+    message.textContent = "수정할 구성원 목록에 순서를 반영했습니다. 공개 페이지에는 변경 내용 저장 후 적용됩니다.";
+}
+
+async function setProfileSortOrder(profileId, sortOrder) {
+    const { data, error } = await supabase.from("members")
+        .update({ sort_order: sortOrder })
+        .eq("id", profileId)
+        .select("id")
+        .maybeSingle();
+    if (error) throw error;
+    if (!data) throw new Error("프로필 순서를 저장할 권한이 없거나 프로필을 찾지 못했습니다.");
+}
+
+async function saveProfileOrderDirectly() {
+    const { data: originalRows, error: loadError } = await supabase.from("members")
+        .select("id,sort_order")
+        .order("sort_order", { ascending: true });
+    if (loadError) throw loadError;
+    if (originalRows.length !== profiles.length) throw new Error("구성원 목록이 변경되어 순서를 저장할 수 없습니다. 목록을 새로고침해 주세요.");
+
+    const maxOrder = Math.max(0, ...originalRows.map(profile => Number(profile.sort_order) || 0));
+    const temporaryBase = maxOrder + originalRows.length + 20;
     try {
-        const { error } = await supabase.rpc("admin_reorder_members", {
-            p_member_ids: reordered.map(profile => profile.id)
-        });
-        if (error) throw error;
-        profiles = reordered.map((profile, index) => ({ ...profile, sort_order: index + 1 }));
-        renderProfiles(activeProfile.id);
-        message.textContent = "목록 순서를 변경했습니다.";
+        for (const [index, profile] of originalRows.entries()) {
+            await setProfileSortOrder(profile.id, temporaryBase + index);
+        }
+        for (const [index, profile] of profiles.entries()) {
+            await setProfileSortOrder(profile.id, index + 1);
+        }
     } catch (error) {
-        message.textContent = `순서를 저장하지 못했습니다: ${error.message}`;
-        renderProfiles(activeProfile.id);
+        try {
+            const { data: currentRows } = await supabase.from("members").select("id,sort_order");
+            const rollbackBase = Math.max(0, ...(currentRows || []).map(profile => Number(profile.sort_order) || 0))
+                + originalRows.length + 20;
+            for (const [index, profile] of (currentRows || []).entries()) {
+                await setProfileSortOrder(profile.id, rollbackBase + index);
+            }
+            for (const profile of originalRows) await setProfileSortOrder(profile.id, profile.sort_order);
+        } catch {
+            throw new Error(`${error.message} 순서 복구도 완료하지 못했습니다. 관리자 확인이 필요합니다.`);
+        }
+        throw error;
+    }
+}
+
+async function persistProfileOrder() {
+    if (!orderDirty) return;
+    const { error } = await supabase.rpc("admin_reorder_members", {
+        p_member_ids: profiles.map(profile => profile.id)
+    });
+    if (error) {
+        const missingFunction = error.code === "PGRST202"
+            || /admin_reorder_members.*(not found|does not exist)|function .*admin_reorder_members/i.test(error.message || "");
+        if (!missingFunction) throw error;
+        await saveProfileOrderDirectly();
+    }
+    profiles = profiles.map((profile, index) => ({ ...profile, sort_order: index + 1 }));
+    orderDirty = false;
+    try {
+        localStorage.setItem("polalabMemberDirectoryOrderUpdatedAt", String(Date.now()));
+    } catch {
+        // The public directory still loads the saved database order on navigation.
     }
 }
 
@@ -347,6 +406,7 @@ profileForm.addEventListener("submit", async event => {
             }
             profiles.push({ ...profile, photo_url: photoUrl });
             creatingProfile = false;
+            if (orderDirty) await persistProfileOrder();
             renderProfiles(profile.id);
             message.textContent = invited
                 ? `구성원을 추가하고 ${email} 주소로 초대 메일을 보냈습니다.`
@@ -370,6 +430,7 @@ profileForm.addEventListener("submit", async event => {
             .single();
         if (error) throw error;
         rowSaved = true;
+        if (orderDirty) await persistProfileOrder();
 
         const emailChanged = email && email.toLowerCase() !== (currentProfile.email || "").toLowerCase();
         let accountNotice = "";
@@ -399,6 +460,7 @@ profileForm.addEventListener("submit", async event => {
 
         const updatedProfile = {
             ...data,
+            sort_order: profiles.find(profile => profile.id === data.id)?.sort_order ?? data.sort_order,
             email: emailChanged ? email : currentProfile.email,
             email_is_placeholder: emailChanged ? false : currentProfile.email_is_placeholder,
             is_admin: nextIsAdmin

@@ -88,7 +88,7 @@ async function getProfiles(config) {
     const accessByMember = new Map((accessRows || []).map(row => [row.member_id, row]));
     return (profiles || []).map(profile => ({
         ...profile,
-        email: emailByUser.get(accessByMember.get(profile.id)?.user_id) || `${profile.id}@example.invalid`,
+        email: emailByUser.get(accessByMember.get(profile.id)?.user_id) || "example@domain.com",
         email_is_placeholder: !accessByMember.has(profile.id),
         is_admin: accessByMember.get(profile.id)?.is_admin === true
     }));
