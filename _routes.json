@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/api/member-login-access"],
+  "include": ["/api/member-login-access", "/api/member-profiles"],
   "exclude": []
 }

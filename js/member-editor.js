@@ -1,14 +1,7 @@
 import { supabase } from "./supabase-client.js";
 
-const account = document.querySelector("#member-account");
-const logoutButton = document.querySelector("#member-logout");
-const editor = document.querySelector("#member-editor");
-const editorForm = document.querySelector("#member-editor-form");
-const editorMessage = document.querySelector("#member-editor-message");
+const DEFAULT_MEMBER_PHOTO = "/images/default-member.svg";
 const profiles = new Map();
-let activeUser = null;
-let access = null;
-let editingId = null;
 
 function setCareerList(container, items) {
     if (!container) return;
@@ -20,15 +13,86 @@ function setCareerList(container, items) {
     }
 }
 
-function updateProfileOnPage(profile) {
+function createPopup(profile) {
+    const popup = document.createElement("div");
+    popup.className = "member_popup";
+    popup.id = profile.id;
+    popup.style.display = "none";
+    const close = document.createElement("a");
+    close.href = "#none";
+    close.className = "closebtn";
+    close.textContent = "×";
+    close.setAttribute("aria-label", "상세보기 닫기");
+    close.addEventListener("click", event => {
+        event.preventDefault();
+        popup.style.display = "none";
+    });
+    const box = document.createElement("div");
+    box.className = "member_popup_box";
+    const info = document.createElement("div");
+    info.className = "member_popup_info";
+    const photoWrap = document.createElement("div");
+    photoWrap.className = "popup_photo";
+    const image = document.createElement("img");
+    image.alt = `${profile.name} 사진`;
+    image.style.borderRadius = "50%";
+    photoWrap.append(image);
+    const text = document.createElement("div");
+    text.className = "popup_text";
+    const heading = document.createElement("h3");
+    const role = document.createElement("span");
+    role.textContent = profile.role || "구성원";
+    heading.append(role, document.createTextNode(profile.name));
+    const career = document.createElement("div");
+    career.className = "career";
+    const title = document.createElement("h4");
+    title.textContent = "학력 및 경력";
+    const list = document.createElement("ul");
+    career.append(title, list);
+    text.append(heading, career);
+    info.append(photoWrap, text);
+    box.append(info);
+    popup.append(close, box);
+    document.querySelector("#contents")?.prepend(popup);
+    return popup;
+}
+
+function createCard(profile) {
+    const card = document.createElement("li");
+    card.dataset.memberId = profile.id;
+    const image = document.createElement("img");
+    image.alt = `${profile.name} 사진`;
+    const heading = document.createElement("h3");
+    const role = document.createElement("span");
+    role.textContent = profile.role || "구성원";
+    heading.append(role, document.createTextNode(profile.name));
+    const career = document.createElement("div");
+    career.className = "career";
+    const detail = document.createElement("div");
+    detail.className = "btn_view_180";
+    const link = document.createElement("a");
+    link.href = "#none";
+    link.addEventListener("click", event => event.preventDefault());
+    const detailIcon = document.createElement("img");
+    detailIcon.src = "/images/common/ico_search_w.png";
+    detailIcon.alt = "보기";
+    link.append(detailIcon, document.createTextNode("상세보기"));
+    detail.append(link);
+    card.append(image, heading, career, detail);
+    return card;
+}
+
+function updateProfileOnPage(profile, index) {
     profiles.set(profile.id, profile);
-    const popup = document.getElementById(profile.id);
-    const popupImage = popup?.querySelector(".popup_photo img");
-    const popupHeading = popup?.querySelector(".popup_text h3");
+    const contents = document.querySelector("#contents");
+    let popup = document.getElementById(profile.id);
+    if (!popup) popup = createPopup(profile);
+    const popupImage = popup.querySelector(".popup_photo img");
+    const popupHeading = popup.querySelector(".popup_text h3");
     const popupRole = popupHeading?.querySelector("span");
-    const popupCareer = popup?.querySelector(".career ul");
+    const popupCareer = popup.querySelector(".career ul");
     if (popupImage) {
-        popupImage.src = profile.photo_url;
+        popupImage.src = profile.photo_url || DEFAULT_MEMBER_PHOTO;
         popupImage.alt = `${profile.name} 사진`;
     }
     if (popupRole) popupRole.textContent = profile.role;
@@ -40,52 +104,42 @@ function updateProfileOnPage(profile) {
     }
     setCareerList(popupCareer, profile.career_items);
 
-    const cardList = document.querySelector("#info_box ul.member:not(.member_roll)");
-    const card = cardList?.children[[...profiles.keys()].indexOf(profile.id)];
-    if (card) {
-        const image = card.querySelector(":scope > img");
-        const heading = card.querySelector(":scope > h3");
-        const role = heading?.querySelector("span");
-        const career = card.querySelector(":scope > .career");
-        if (image) {
-            image.src = profile.photo_url;
-            image.alt = `${profile.name} 사진`;
+    const cardList = contents?.querySelector("#info_box ul.member:not(.member_roll)");
+    if (!cardList) return;
+    let card = cardList.children[index];
+    if (!card) {
+        card = createCard(profile);
+        cardList.append(card);
+    }
+    card.dataset.memberId = profile.id;
+    card.removeAttribute("onclick");
+    card.onclick = () => {
+        const currentPopup = document.getElementById(profile.id);
+        if (currentPopup) currentPopup.style.display = "block";
+    };
+
+    const image = card.querySelector(":scope > img");
+    const heading = card.querySelector(":scope > h3");
+    const role = heading?.querySelector("span");
+    const career = card.querySelector(":scope > .career");
+    if (image) {
+        image.src = profile.photo_url || DEFAULT_MEMBER_PHOTO;
+        image.alt = `${profile.name} 사진`;
+    }
+    if (role) role.textContent = profile.role;
+    if (heading) {
+        for (const node of [...heading.childNodes]) {
+            if (node.nodeType === Node.TEXT_NODE) node.remove();
         }
-        if (role) role.textContent = profile.role;
-        if (heading) {
-            for (const node of [...heading.childNodes]) {
-                if (node.nodeType === Node.TEXT_NODE) node.remove();
-            }
-            heading.append(document.createTextNode(profile.name));
-        }
-        if (career) {
-            career.replaceChildren();
-            for (const [index, item] of profile.career_items.slice(0, 3).entries()) {
-                if (index) career.append(document.createElement("br"));
-                career.append(document.createTextNode(item));
-            }
+        heading.append(document.createTextNode(profile.name));
+    }
+    if (career) {
+        career.replaceChildren();
+        for (const [index, item] of profile.career_items.slice(0, 3).entries()) {
+            if (index) career.append(document.createElement("br"));
+            career.append(document.createTextNode(item));
         }
     }
-}
-
-function addEditButtons() {
-    const cardList = document.querySelector("#info_box ul.member:not(.member_roll)");
-    if (!cardList) return;
-    [...cardList.children].forEach((card, index) => {
-        const profileId = [...profiles.keys()][index];
-        const canEdit = access?.is_admin || access?.member_id === profileId;
-        if (!canEdit || card.querySelector("[data-edit-profile]")) return;
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "member-card-edit";
-        button.dataset.editProfile = profileId;
-        button.textContent = "프로필 수정";
-        button.addEventListener("click", event => {
-            event.stopPropagation();
-            openEditor(profileId);
-        });
-        card.append(button);
-    });
 }
 
 async function loadProfiles() {
@@ -99,119 +153,34 @@ async function loadProfiles() {
         return;
     }
     data.forEach(updateProfileOnPage);
+    const activeIds = new Set(data.map(profile => profile.id));
+    const cardList = document.querySelector("#info_box ul.member:not(.member_roll)");
+    [...(cardList?.children || [])].forEach(card => {
+        if (!activeIds.has(card.dataset.memberId)) card.remove();
+    });
+    document.querySelectorAll(".member_popup").forEach(popup => {
+        if (!activeIds.has(popup.id)) popup.remove();
+    });
 }
 
-async function refreshSession(session) {
-    activeUser = session?.user ?? null;
-    access = null;
-
-    if (activeUser) {
-        try {
-            const returnToEditor = localStorage.getItem("polalabMemberEditAfterLogin") === "true";
-            if (returnToEditor) {
-                localStorage.removeItem("polalabMemberEditAfterLogin");
-                window.location.assign("/member-edit.html");
-                return true;
-            }
-        } catch {
-            // A blocked local storage must not interrupt profile access.
-        }
-    }
-
-    if (account) account.hidden = !activeUser;
-    document.querySelectorAll("[data-edit-profile]").forEach(button => button.remove());
-
-    if (activeUser && supabase) {
-        const { data, error } = await supabase
-            .from("member_access")
-            .select("member_id,is_admin")
-            .eq("user_id", activeUser.id)
-            .maybeSingle();
-        if (!error) access = data;
-    }
-
-    if (logoutButton) logoutButton.hidden = !activeUser;
-    addEditButtons();
-    return false;
-}
-
-function openEditor(profileId) {
-    const profile = profiles.get(profileId);
-    if (!profile || !editor) return;
-    editingId = profileId;
-    editorForm.elements.name.value = profile.name;
-    editorForm.elements.role.value = profile.role;
-    editorForm.elements.career_items.value = profile.career_items.join("\n");
-    editorForm.elements.photo.value = "";
-    editorMessage.textContent = "";
-    editor.showModal();
-}
-
-logoutButton?.addEventListener("click", async () => {
-    const { error } = await supabase.auth.signOut();
-    if (error) console.error("로그아웃하지 못했습니다.", error.message);
-});
-
-document.querySelector("#member-editor-cancel")?.addEventListener("click", () => editor.close());
-
-editorForm?.addEventListener("submit", async event => {
-    event.preventDefault();
-    if (!supabase || !editingId) return;
-    const submit = editorForm.querySelector("button[type=submit]");
-    submit.disabled = true;
-    editorMessage.textContent = "저장 중입니다.";
-    const photo = editorForm.elements.photo.files[0];
-    let photoUrl = profiles.get(editingId).photo_url;
-    let uploadedObjectPath = null;
-
+async function returnToProfileManagerAfterLogin(session) {
+    if (!session?.user) return false;
     try {
-        if (photo) {
-            const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
-            if (!allowedTypes.includes(photo.type) || photo.size > 5 * 1024 * 1024) {
-                throw new Error("JPG, PNG, WebP 사진을 5MB 이하로 선택해 주세요.");
-            }
-            const extension = photo.type === "image/jpeg" ? "jpg" : photo.type.split("/")[1];
-            const objectPath = `${editingId}/${crypto.randomUUID()}.${extension}`;
-            uploadedObjectPath = objectPath;
-            const { error: uploadError } = await supabase.storage
-                .from("member-photos")
-                .upload(objectPath, photo, { contentType: photo.type, upsert: false });
-            if (uploadError) throw uploadError;
-            photoUrl = supabase.storage.from("member-photos").getPublicUrl(objectPath).data.publicUrl;
-        }
-
-        const payload = {
-            name: editorForm.elements.name.value.trim(),
-            role: editorForm.elements.role.value.trim(),
-            photo_url: photoUrl,
-            career_items: editorForm.elements.career_items.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean)
-        };
-        const { data, error } = await supabase
-            .from("members")
-            .update(payload)
-            .eq("id", editingId)
-            .select("id,name,role,photo_url,career_items,sort_order")
-            .single();
-        if (error) throw error;
-        updateProfileOnPage(data);
-        addEditButtons();
-        editorMessage.textContent = "저장했습니다. 공개 프로필에 반영되었습니다.";
-        setTimeout(() => editor.close(), 700);
-    } catch (error) {
-        if (uploadedObjectPath) {
-            await supabase.storage.from("member-photos").remove([uploadedObjectPath]);
-        }
-        editorMessage.textContent = `저장하지 못했습니다: ${error.message}`;
-    } finally {
-        submit.disabled = false;
+        if (localStorage.getItem("polalabMemberEditAfterLogin") !== "true") return false;
+        localStorage.removeItem("polalabMemberEditAfterLogin");
+        window.location.assign("/member-edit.html");
+        return true;
+    } catch {
+        // A blocked local storage must not interrupt profile access.
+        return false;
     }
-});
+}
 
 if (supabase) {
     const { data: { session } } = await supabase.auth.getSession();
-    const redirectedToEditor = await refreshSession(session);
-    if (!redirectedToEditor) await loadProfiles();
-    supabase.auth.onAuthStateChange((_event, session) => {
-        queueMicrotask(() => refreshSession(session));
+    const returningToManager = await returnToProfileManagerAfterLogin(session);
+    if (!returningToManager) await loadProfiles();
+    supabase.auth.onAuthStateChange((_event, nextSession) => {
+        queueMicrotask(() => returnToProfileManagerAfterLogin(nextSession));
     });
 }

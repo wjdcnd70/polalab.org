@@ -1,3 +1,8 @@
+import { supabase } from "./supabase-client.js";
+import { startMemberSessionTimeout } from "./member-session-timeout.js";
+
+startMemberSessionTimeout(supabase);
+
 const mainMenu = document.querySelector(".nav-wrap .nav ul.mainmenu");
 const donationMenu = [...(mainMenu?.querySelectorAll(":scope > .dropdown") || [])]
     .find(menu => menu.querySelector(":scope > .dropbtn")?.textContent.trim() === "후원하기");

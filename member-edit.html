@@ -90,6 +90,7 @@
 
         <section class="member-edit-panel" aria-label="로그인 및 프로필 편집">
             <p class="member-edit-status" id="member-edit-status" role="status" aria-live="polite">로그인 상태를 확인하고 있습니다.</p>
+            <p class="member-edit-help">1시간 동안 활동이 없으면 자동 로그아웃됩니다.</p>
             <form id="member-edit-login" class="member-edit-login" hidden>
                 <label for="member-edit-email">초대받은 이메일</label>
                 <div class="member-edit-login__row">
@@ -103,17 +104,32 @@
             </div>
         </section>
 
+        <button class="member-edit-button member-edit-button--secondary" id="member-profile-add" type="button" hidden>새 구성원 추가</button>
+
         <form id="member-profile-form" class="member-profile-form" hidden>
             <div id="member-profile-selector-wrap" class="member-profile-selector" hidden>
                 <label for="member-profile-selector">수정할 구성원</label>
                 <select id="member-profile-selector" name="profile"></select>
+                <div id="member-profile-order-controls" class="member-profile-order" hidden>
+                    <button class="member-edit-button member-edit-button--secondary" id="member-profile-move-up" type="button">목록에서 위로</button>
+                    <button class="member-edit-button member-edit-button--secondary" id="member-profile-move-down" type="button">목록에서 아래로</button>
+                </div>
             </div>
+
+            <label for="member-profile-email">이메일</label>
+            <input id="member-profile-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+            <small>기존 로그인 계정이 없는 구성원은 `example.invalid` 형식의 테스트용 이메일로 표시될 수 있습니다. 새 프로필에는 실제 초대받을 이메일을 입력해 주세요.</small>
+
+            <label id="member-profile-admin-wrap" class="member-profile-admin" hidden>
+                <input id="member-profile-is-admin" name="is_admin" type="checkbox">
+                어드민 권한
+            </label>
 
             <label for="member-profile-name">이름</label>
             <input id="member-profile-name" name="name" type="text" maxlength="80" required>
 
             <label for="member-profile-role">직책</label>
-            <input id="member-profile-role" name="role" type="text" maxlength="80" required>
+            <input id="member-profile-role" name="role" type="text" maxlength="80">
 
             <label for="member-profile-photo">사진 변경</label>
             <input id="member-profile-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
@@ -121,10 +137,11 @@
             <img id="member-profile-photo-preview" class="member-profile-photo" alt="현재 프로필 사진 미리보기" hidden>
 
             <label for="member-profile-career">학력 및 경력 <span>(한 줄에 하나씩)</span></label>
-            <textarea id="member-profile-career" name="career_items" rows="12" required></textarea>
+            <textarea id="member-profile-career" name="career_items" rows="12"></textarea>
 
             <p class="member-profile-message" id="member-profile-message" role="status" aria-live="polite"></p>
-            <button class="member-edit-button member-edit-button--save" type="submit">변경 내용 저장</button>
+            <button id="member-profile-save" class="member-edit-button member-edit-button--save" type="submit">변경 내용 저장</button>
+            <button class="member-edit-button member-edit-button--secondary" id="member-profile-delete" type="button" hidden>선택 프로필 삭제</button>
         </form>
 
         <p class="member-edit-help"><a href="/member.html">함께하는 사람들 페이지로 돌아가기</a></p>

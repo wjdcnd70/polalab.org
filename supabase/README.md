@@ -4,12 +4,20 @@
 
 ## Supabase 프로젝트 준비
 
-1. Supabase에서 스테이징 프로젝트를 만들고 SQL Editor에서 `schema.sql`, 이어서 `seed.sql`을 실행합니다.
+1. Supabase에서 스테이징 프로젝트를 만들고 SQL Editor에서 `schema.sql`, 이어서 `seed.sql`을 실행합니다. 기존 프로젝트에는 `migrations/20261130_admin_reorder_members.sql`을 실행합니다. 이 마이그레이션은 어드민으로 지정된 구성원이 프로필 연결을 유지하도록 권한 제약을 갱신하고, 순서 변경 함수를 추가합니다.
 2. Auth 설정에서 이메일 로그인을 켜고 Site URL과 Redirect URLs에 로컬 미리보기 주소와 브랜치 프리뷰 주소를 등록합니다. 각 도메인의 `member.html` 경로를 허용해야 로그인 메일 링크가 올바르게 돌아옵니다. 프로필 편집 페이지에서 시작한 로그인도 이 경로로 복귀한 뒤 편집 화면으로 이동합니다.
-3. Supabase Dashboard의 Authentication > Users에서 구성원 이메일을 초대합니다. 앱 로그인은 기존 계정만 허용합니다.
+3. 최초 어드민과 기존 구성원 계정은 Supabase Dashboard의 Authentication > Users에서 초대합니다. 이후 신규 구성원은 프로필 관리 화면에서 추가하면 입력한 이메일로 초대됩니다.
 4. `admin-account.sql`의 이메일 자리표시자를 실제 관리자 이메일로 바꿔 스테이징 프로젝트에서 실행합니다. 이 계정은 모든 구성원 프로필을 수정할 수 있습니다.
-5. 구성원 초대는 파일 하단의 SQL 예제를 사용해 각 계정을 정확히 한 프로필에 연결합니다. 같은 이메일을 관리자와 구성원 역할에 동시에 연결하지 않습니다.
+5. 구성원 초대는 파일 하단의 SQL 예제를 사용해 각 계정을 정확히 한 프로필에 연결합니다. 기존 구성원에게 어드민 권한을 줄 때는 프로필 관리 화면의 `어드민 권한` 항목을 사용합니다.
 6. Project Settings > API에서 프로젝트 URL과 publishable/anon 키를 `js/supabase-config.js`의 `staging`에 입력합니다. `service_role` 또는 `sb_secret_` 키는 브라우저 코드에 넣지 않습니다.
+
+## 어드민 프로필 목록 관리 서버 설정
+
+구성원 추가·삭제, 로그인 이메일 연결·수정, 어드민 권한 변경에는 Supabase Auth Admin API가 필요합니다. 브라우저에 비밀 키를 넣지 않도록 Cloudflare Pages의 스테이징 미리보기 환경 변수에 `SUPABASE_URL`을 일반 변수로, `SUPABASE_SECRET_KEY` (또는 기존 `service_role` 키)를 Secret으로 설정하세요. `SUPABASE_SECRET_KEY`는 서버 함수에서만 사용합니다. 운영 프로젝트에는 별도 승인 전까지 설정하지 마세요.
+
+구성원 목록 관리 API는 모든 요청에서 Supabase 세션과 `member_access.is_admin`을 서버에서 확인합니다. 새 구성원은 입력된 주소로 초대되고 목록 마지막에 추가됩니다. 삭제는 프로필과 편집 권한 연결만 제거하며 Auth 로그인 계정은 보존합니다. 마지막 어드민 권한은 회수하거나 프로필 삭제로 없앨 수 없습니다.
+
+초기 프로필 중 로그인 계정이 아직 연결되지 않은 구성원은 실제 주소와 혼동되지 않도록 `member-id@example.invalid` 형식의 자리표시 이메일을 보여 줍니다. `.invalid` 주소는 초대 메일에 사용할 수 없으므로 계정을 연결할 때 실제 이메일로 바꿔야 합니다.
 
 ## 동작 확인과 운영 분리
 
@@ -17,7 +25,8 @@
 - 로그인 링크의 Redirect URLs에 Cloudflare Pages 브랜치 프리뷰 URL을 등록해야 합니다. 브랜치 별칭은 GitHub 푸시 후 Cloudflare Pages가 배포를 생성하면 확인할 수 있습니다.
 - 운영 도메인(`polalab.org`, `www.polalab.org`, `polalab-org.pages.dev`)은 `production` 설정을 선택합니다. 운영 Supabase 프로젝트와 키는 별도로 준비하세요. 운영 프로젝트 설정 및 배포는 별도 승인 후 진행합니다.
 - 스테이징에서 만든 회원·프로필 변경은 운영 DB에 복사되지 않습니다. 배포 후 구성원이 실제로 프로필을 관리하려면 운영 프로젝트에도 동일한 스키마, 초기 데이터, 초대/권한 연결이 필요합니다.
+- 로그인 상태에서 한 시간 동안 입력·클릭 등 활동이 없으면 자동 로그아웃됩니다.
 
 ## 보안 정책
 
-`schema.sql`은 공개 프로필 읽기, 본인 프로필 수정, 관리자 전체 수정, 본인 사진 업로드를 RLS로 제한합니다. 신규 가입·프로필 생성·삭제는 브라우저에서 허용하지 않습니다. 관리자는 Supabase Dashboard를 통해 초대하고 `member_access`에 등록합니다.
+`schema.sql`은 공개 프로필 읽기, 본인 프로필 수정, 관리자 전체 수정, 본인 사진 업로드를 RLS로 제한합니다. 브라우저에서 직접 프로필을 만들거나 삭제할 수 없으며, Cloudflare Pages 서버 함수가 요청자 어드민 권한을 확인한 뒤 처리합니다. 사진을 지정하지 않은 프로필은 `/images/default-member.svg`를 사용합니다.

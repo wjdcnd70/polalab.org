@@ -6,6 +6,9 @@ const page = await readFile(new URL("../member-edit.html", import.meta.url), "ut
 const editorScript = await readFile(new URL("../js/member-edit-page.js", import.meta.url), "utf8");
 const memberCallback = await readFile(new URL("../js/member-editor.js", import.meta.url), "utf8");
 const editorCss = await readFile(new URL("../css/member-edit.css", import.meta.url), "utf8");
+const profileApi = await readFile(new URL("../functions/api/member-profiles.js", import.meta.url), "utf8");
+const sessionTimeout = await readFile(new URL("../js/member-session-timeout.js", import.meta.url), "utf8");
+const memberSchema = await readFile(new URL("../supabase/schema.sql", import.meta.url), "utf8");
 
 test("dedicated profile page includes editable member fields and a return link", () => {
     assert.match(page, /class="nav-wrap"/);
@@ -17,6 +20,12 @@ test("dedicated profile page includes editable member fields and a return link",
         "member-edit-login",
         "member-profile-form",
         "member-profile-selector",
+        "member-profile-email",
+        "member-profile-add",
+        "member-profile-delete",
+        "member-profile-is-admin",
+        "member-profile-move-up",
+        "member-profile-move-down",
         "member-profile-name",
         "member-profile-role",
         "member-profile-photo",
@@ -34,6 +43,19 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorScript, /\.from\("members"\)[\s\S]*?\.update\(payload\)/);
     assert.match(editorScript, /\/api\/member-login-access/);
     assert.match(editorScript, /loginForm\.hidden = false/);
+    assert.match(editorScript, /callProfileApi\("POST"/);
+    assert.match(editorScript, /callProfileApi\("DELETE"/);
+    assert.match(editorScript, /callProfileApi\("PATCH"/);
+    assert.match(editorScript, /adminRoleInput\.checked/);
+    assert.match(editorScript, /admin_reorder_members/);
+    assert.match(editorScript, /supabase\.auth\.updateUser\(/);
+    assert.match(page, /example\.invalid/);
+    assert.match(editorScript, /DEFAULT_MEMBER_PHOTO/);
+    assert.match(profileApi, /is_admin=eq\.true/);
+    assert.match(profileApi, /sort_order\.desc&limit=1/);
+    assert.match(profileApi, /마지막 어드민 프로필은 삭제할 수 없습니다/);
+    assert.match(memberSchema, /admin_reorder_members/);
+    assert.match(sessionTimeout, /60 \* 60 \* 1000/);
 });
 
 test("magic links return through the existing member callback then continue to the editor", () => {

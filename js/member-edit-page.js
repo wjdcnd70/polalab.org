@@ -1,5 +1,6 @@
 import { supabase } from "./supabase-client.js";
 
+const DEFAULT_MEMBER_PHOTO = "/images/default-member.svg";
 const status = document.querySelector("#member-edit-status");
 const loginForm = document.querySelector("#member-edit-login");
 const loginNotice = document.querySelector("#member-edit-login-notice");
@@ -7,6 +8,15 @@ const logoutButton = document.querySelector("#member-edit-logout");
 const profileForm = document.querySelector("#member-profile-form");
 const profileSelectorWrap = document.querySelector("#member-profile-selector-wrap");
 const profileSelector = document.querySelector("#member-profile-selector");
+const addButton = document.querySelector("#member-profile-add");
+const deleteButton = document.querySelector("#member-profile-delete");
+const emailInput = document.querySelector("#member-profile-email");
+const adminRoleWrap = document.querySelector("#member-profile-admin-wrap");
+const adminRoleInput = document.querySelector("#member-profile-is-admin");
+const orderControls = document.querySelector("#member-profile-order-controls");
+const moveUpButton = document.querySelector("#member-profile-move-up");
+const moveDownButton = document.querySelector("#member-profile-move-down");
+const saveButton = document.querySelector("#member-profile-save");
 const photoPreview = document.querySelector("#member-profile-photo-preview");
 const message = document.querySelector("#member-profile-message");
 
@@ -15,6 +25,8 @@ let activeProfile = null;
 let activeUser = null;
 let access = null;
 let loginAllowed = false;
+let creatingProfile = false;
+let adminApiAvailable = false;
 
 function setStatus(value) {
     status.textContent = value;
@@ -24,26 +36,56 @@ function canEdit() {
     return Boolean(access?.is_admin || access?.member_id);
 }
 
+async function callProfileApi(method, body) {
+    const { data: { session } } = await supabase.auth.getSession();
+    const response = await fetch("/api/member-profiles", {
+        method,
+        cache: "no-store",
+        headers: {
+            Authorization: `Bearer ${session?.access_token || ""}`,
+            ...(body ? { "Content-Type": "application/json" } : {})
+        },
+        ...(body ? { body: JSON.stringify(body) } : {})
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "요청을 처리하지 못했습니다.");
+    return result;
+}
+
 function renderProfile(profile) {
     if (!profile) return;
     activeProfile = profile;
+    profileForm.elements.email.value = profile.email || (profile.id === access?.member_id ? activeUser?.email || "" : "");
+    profileForm.elements.email.required = creatingProfile || !access?.is_admin;
     profileForm.elements.name.value = profile.name;
-    profileForm.elements.role.value = profile.role;
-    profileForm.elements.career_items.value = profile.career_items.join("\n");
+    profileForm.elements.role.value = profile.role || "";
+    profileForm.elements.career_items.value = (profile.career_items || []).join("\n");
     profileForm.elements.photo.value = "";
-    photoPreview.src = profile.photo_url;
-    photoPreview.hidden = !profile.photo_url;
+    photoPreview.src = profile.photo_url || DEFAULT_MEMBER_PHOTO;
+    photoPreview.hidden = false;
+    adminRoleInput.checked = profile.is_admin === true;
+    adminRoleWrap.hidden = !access?.is_admin || creatingProfile || !adminApiAvailable;
+    deleteButton.hidden = !access?.is_admin || creatingProfile || !adminApiAvailable;
     message.textContent = "";
 }
 
-function renderProfiles() {
+function renderProfiles(selectedId = activeProfile?.id) {
     const editableProfiles = access.is_admin
         ? profiles
         : profiles.filter(profile => profile.id === access.member_id);
 
+    addButton.hidden = !access.is_admin || !adminApiAvailable;
+    profileSelectorWrap.hidden = !access.is_admin || creatingProfile || editableProfiles.length === 0;
+    orderControls.hidden = !access.is_admin || creatingProfile || editableProfiles.length < 2;
+
     if (!editableProfiles.length) {
         profileForm.hidden = true;
-        setStatus("수정할 수 있는 프로필이 연결되어 있지 않습니다. 관리자에게 문의해 주세요.");
+        activeProfile = null;
+        deleteButton.hidden = true;
+        adminRoleWrap.hidden = true;
+        setStatus(access.is_admin
+            ? adminApiAvailable ? "등록된 구성원이 없습니다. 새 구성원을 추가해 주세요." : "프로필 관리 서버 설정이 필요합니다. 관리자에게 문의해 주세요."
+            : "수정할 수 있는 프로필이 연결되어 있지 않습니다. 관리자에게 문의해 주세요.");
         return;
     }
 
@@ -51,15 +93,22 @@ function renderProfiles() {
     for (const profile of editableProfiles) {
         const option = document.createElement("option");
         option.value = profile.id;
-        option.textContent = `${profile.name} · ${profile.role}`;
+        option.textContent = `${profile.name} · ${profile.role || "구성원"}`;
         profileSelector.append(option);
     }
-    profileSelectorWrap.hidden = !access.is_admin;
-    profileSelector.value = editableProfiles[0].id;
-    renderProfile(editableProfiles[0]);
+    profileSelector.value = editableProfiles.some(profile => profile.id === selectedId)
+        ? selectedId
+        : editableProfiles[0].id;
+    const selectedProfile = editableProfiles.find(profile => profile.id === profileSelector.value);
+    renderProfile(selectedProfile);
     profileForm.hidden = false;
+    const selectedIndex = editableProfiles.findIndex(profile => profile.id === selectedProfile.id);
+    moveUpButton.disabled = selectedIndex <= 0;
+    moveDownButton.disabled = selectedIndex >= editableProfiles.length - 1;
     setStatus(access.is_admin
-        ? "관리자 로그인됨 · 모든 구성원의 프로필을 수정할 수 있습니다."
+        ? adminApiAvailable
+            ? "관리자 로그인됨 · 프로필 추가, 수정, 삭제와 순서 변경을 할 수 있습니다."
+            : "관리자 로그인됨 · 프로필 수정은 가능하지만 목록 관리를 위해 서버 비밀키 설정이 필요합니다."
         : "구성원 로그인됨 · 본인 프로필을 수정할 수 있습니다.");
 }
 
@@ -91,6 +140,17 @@ async function loadEditor() {
         return;
     }
     profiles = data || [];
+    adminApiAvailable = false;
+    if (access.is_admin) {
+        try {
+            const result = await callProfileApi("GET");
+            profiles = result.profiles || [];
+            adminApiAvailable = true;
+        } catch {
+            // Profile edits stay available when the server-only admin key is not configured.
+        }
+    }
+    creatingProfile = false;
     renderProfiles();
 }
 
@@ -98,6 +158,7 @@ async function updateSession(session) {
     activeUser = session?.user ?? null;
     access = null;
     profileForm.hidden = true;
+    addButton.hidden = true;
     logoutButton.hidden = !activeUser;
 
     if (!supabase) {
@@ -129,8 +190,92 @@ async function checkLoginAllowed() {
     }
 }
 
+function startNewProfile() {
+    if (!access?.is_admin || !adminApiAvailable) return;
+    creatingProfile = true;
+    activeProfile = null;
+    profileSelectorWrap.hidden = true;
+    orderControls.hidden = true;
+    profileForm.hidden = false;
+    profileForm.reset();
+    profileForm.elements.email.required = true;
+    profileForm.elements.role.value = "구성원";
+    photoPreview.src = DEFAULT_MEMBER_PHOTO;
+    photoPreview.hidden = false;
+    adminRoleWrap.hidden = true;
+    deleteButton.hidden = true;
+    saveButton.textContent = "구성원 추가 및 초대 보내기";
+    message.textContent = "이름과 이메일은 필수입니다. 사진을 선택하지 않으면 기본 이미지가 사용됩니다.";
+    setStatus("새 구성원 프로필을 입력해 주세요.");
+}
+
+async function moveSelectedProfile(direction) {
+    if (!access?.is_admin || !activeProfile) return;
+    const currentIndex = profiles.findIndex(profile => profile.id === activeProfile.id);
+    const nextIndex = currentIndex + direction;
+    if (nextIndex < 0 || nextIndex >= profiles.length) return;
+    const reordered = [...profiles];
+    [reordered[currentIndex], reordered[nextIndex]] = [reordered[nextIndex], reordered[currentIndex]];
+    moveUpButton.disabled = true;
+    moveDownButton.disabled = true;
+    message.textContent = "목록 순서를 저장하고 있습니다.";
+    try {
+        const { error } = await supabase.rpc("admin_reorder_members", {
+            p_member_ids: reordered.map(profile => profile.id)
+        });
+        if (error) throw error;
+        profiles = reordered.map((profile, index) => ({ ...profile, sort_order: index + 1 }));
+        renderProfiles(activeProfile.id);
+        message.textContent = "목록 순서를 변경했습니다.";
+    } catch (error) {
+        message.textContent = `순서를 저장하지 못했습니다: ${error.message}`;
+        renderProfiles(activeProfile.id);
+    }
+}
+
+async function uploadPhoto(profileId, photo) {
+    if (!photo) return DEFAULT_MEMBER_PHOTO;
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    if (!allowedTypes.includes(photo.type) || photo.size > 5 * 1024 * 1024) {
+        throw new Error("JPG, PNG 또는 WebP 사진을 5MB 이하로 선택해 주세요.");
+    }
+    const extension = photo.type === "image/jpeg" ? "jpg" : photo.type.split("/")[1];
+    const path = `${profileId}/${crypto.randomUUID()}.${extension}`;
+    const { error } = await supabase.storage.from("member-photos").upload(path, photo, {
+        contentType: photo.type,
+        upsert: false
+    });
+    if (error) throw error;
+    return supabase.storage.from("member-photos").getPublicUrl(path).data.publicUrl;
+}
+
 profileSelector.addEventListener("change", () => {
-    renderProfile(profiles.find(profile => profile.id === profileSelector.value));
+    creatingProfile = false;
+    saveButton.textContent = "변경 내용 저장";
+    renderProfiles(profileSelector.value);
+});
+
+addButton.addEventListener("click", startNewProfile);
+moveUpButton.addEventListener("click", () => moveSelectedProfile(-1));
+moveDownButton.addEventListener("click", () => moveSelectedProfile(1));
+
+deleteButton.addEventListener("click", async () => {
+    if (!access?.is_admin || !activeProfile || !adminApiAvailable) return;
+    if (!window.confirm(`${activeProfile.name} 프로필을 목록에서 삭제할까요? 로그인 계정은 유지되고 프로필 편집 권한만 해제됩니다.`)) return;
+    deleteButton.disabled = true;
+    message.textContent = "프로필을 삭제하고 있습니다.";
+    const deletedId = activeProfile.id;
+    try {
+        await callProfileApi("DELETE", { id: deletedId });
+        profiles = profiles.filter(profile => profile.id !== deletedId);
+        activeProfile = null;
+        renderProfiles();
+        message.textContent = "프로필을 삭제했습니다.";
+    } catch (error) {
+        message.textContent = `삭제하지 못했습니다: ${error.message}`;
+    } finally {
+        deleteButton.disabled = false;
+    }
 });
 
 loginForm.addEventListener("submit", async event => {
@@ -142,17 +287,10 @@ loginForm.addEventListener("submit", async event => {
     loginNotice.classList.remove("member-edit-login__notice--success");
     loginNotice.textContent = "로그인 링크를 보내고 있습니다.";
     try {
-        try {
-            localStorage.setItem("polalabMemberEditAfterLogin", "true");
-        } catch {
-            // Login can still complete; the member directory remains the callback fallback.
-        }
+        try { localStorage.setItem("polalabMemberEditAfterLogin", "true"); } catch { /* optional */ }
         const { error } = await supabase.auth.signInWithOtp({
             email: loginForm.elements.email.value.trim(),
-            options: {
-                shouldCreateUser: false,
-                emailRedirectTo: `${window.location.origin}/member.html`
-            }
+            options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/member.html` }
         });
         if (error) throw error;
         const notice = "메일함을 확인해 주세요. 로그인 링크를 보냈습니다. 스팸함도 확인해 보세요.";
@@ -160,18 +298,13 @@ loginForm.addEventListener("submit", async event => {
         loginNotice.textContent = notice;
         loginNotice.classList.add("member-edit-login__notice--success");
     } catch (error) {
-        try {
-            localStorage.removeItem("polalabMemberEditAfterLogin");
-        } catch {
-            // Ignore blocked local storage.
-        }
+        try { localStorage.removeItem("polalabMemberEditAfterLogin"); } catch { /* optional */ }
         const rateLimited = error.status === 429
             || error.code === "over_email_send_rate_limit"
             || /email rate limit exceeded/i.test(error.message || "");
-        const errorMessage = rateLimited
+        setStatus(rateLimited
             ? "이메일 발송 한도에 도달했습니다. 잠시 후 다시 시도하거나 사용자 지정 SMTP를 설정해 주세요."
-            : `로그인 링크를 보내지 못했습니다: ${error.message || "네트워크를 확인해 주세요."}`;
-        setStatus(errorMessage);
+            : `로그인 링크를 보내지 못했습니다: ${error.message || "네트워크를 확인해 주세요."}`);
         loginNotice.textContent = "로그인 링크 요청을 완료하지 못했습니다. 위 안내를 확인해 주세요.";
     } finally {
         button.disabled = false;
@@ -185,52 +318,101 @@ logoutButton.addEventListener("click", async () => {
 
 profileForm.addEventListener("submit", async event => {
     event.preventDefault();
-    if (!supabase || !activeProfile || !canEdit()) return;
+    if (!supabase || !canEdit()) return;
 
     const submit = profileForm.querySelector("button[type=submit]");
     submit.disabled = true;
-    message.textContent = "저장 중입니다.";
+    message.textContent = creatingProfile ? "구성원 계정을 초대하고 있습니다." : "저장 중입니다.";
+    const photo = profileForm.elements.photo.files[0];
     let uploadedObjectPath = null;
+    let rowSaved = false;
 
     try {
-        const photo = profileForm.elements.photo.files[0];
-        let photoUrl = activeProfile.photo_url;
-        if (photo) {
-            const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
-            if (!allowedTypes.includes(photo.type) || photo.size > 5 * 1024 * 1024) {
-                throw new Error("JPG, PNG 또는 WebP 사진을 5MB 이하로 선택해 주세요.");
+        const email = profileForm.elements.email.value.trim().toLowerCase();
+        const name = profileForm.elements.name.value.trim();
+        const role = profileForm.elements.role.value.trim() || "구성원";
+        const careerItems = profileForm.elements.career_items.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+
+        if (creatingProfile) {
+            if (!access.is_admin || !adminApiAvailable) throw new Error("관리자 서버 설정이 필요합니다.");
+            const { profile, invited } = await callProfileApi("POST", { email, name, role, career_items: careerItems });
+            activeProfile = profile;
+            rowSaved = true;
+            let photoUrl = DEFAULT_MEMBER_PHOTO;
+            if (photo) {
+                photoUrl = await uploadPhoto(profile.id, photo);
+                uploadedObjectPath = photoUrl.split("/member-photos/").pop();
+                const { error } = await supabase.from("members").update({ photo_url: photoUrl }).eq("id", profile.id);
+                if (error) throw error;
             }
-            const extension = photo.type === "image/jpeg" ? "jpg" : photo.type.split("/")[1];
-            uploadedObjectPath = `${activeProfile.id}/${crypto.randomUUID()}.${extension}`;
-            const { error: uploadError } = await supabase.storage
-                .from("member-photos")
-                .upload(uploadedObjectPath, photo, { contentType: photo.type, upsert: false });
-            if (uploadError) throw uploadError;
-            photoUrl = supabase.storage.from("member-photos").getPublicUrl(uploadedObjectPath).data.publicUrl;
+            profiles.push({ ...profile, photo_url: photoUrl });
+            creatingProfile = false;
+            renderProfiles(profile.id);
+            message.textContent = invited
+                ? `구성원을 추가하고 ${email} 주소로 초대 메일을 보냈습니다.`
+                : `구성원을 추가하고 기존 ${email} 로그인 계정에 연결했습니다.`;
+            return;
         }
 
-        const payload = {
-            name: profileForm.elements.name.value.trim(),
-            role: profileForm.elements.role.value.trim(),
-            photo_url: photoUrl,
-            career_items: profileForm.elements.career_items.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean)
-        };
-        const { data, error } = await supabase
-            .from("members")
+        if (!activeProfile) throw new Error("수정할 프로필을 선택해 주세요.");
+        const currentProfile = activeProfile;
+        let photoUrl = currentProfile.photo_url || DEFAULT_MEMBER_PHOTO;
+        if (photo) {
+            photoUrl = await uploadPhoto(currentProfile.id, photo);
+            uploadedObjectPath = photoUrl.split("/member-photos/").pop();
+        }
+
+        const payload = { name, role, photo_url: photoUrl, career_items: careerItems };
+        const { data, error } = await supabase.from("members")
             .update(payload)
-            .eq("id", activeProfile.id)
+            .eq("id", currentProfile.id)
             .select("id,name,role,photo_url,career_items,sort_order")
             .single();
         if (error) throw error;
+        rowSaved = true;
 
-        profiles = profiles.map(profile => profile.id === data.id ? data : profile);
-        renderProfile(data);
-        message.textContent = "저장했습니다. 공개 프로필에 반영되었습니다.";
+        const emailChanged = email && email.toLowerCase() !== (currentProfile.email || "").toLowerCase();
+        let accountNotice = "";
+        let nextIsAdmin = currentProfile.is_admin === true;
+        if (access.is_admin && adminRoleInput.checked && !nextIsAdmin
+            && currentProfile.email_is_placeholder && !emailChanged) {
+            throw new Error("어드민 계정을 연결하려면 실제 로그인 이메일 주소를 입력해 주세요.");
+        }
+        if (access.is_admin && adminApiAvailable && (emailChanged || adminRoleInput.checked !== nextIsAdmin)) {
+            const result = await callProfileApi("PATCH", {
+                id: currentProfile.id,
+                email: emailChanged ? email : "",
+                is_admin: adminRoleInput.checked
+            });
+            nextIsAdmin = result.is_admin;
+            accountNotice = result.invited
+                ? " 로그인 초대 메일을 발송했습니다."
+                : emailChanged ? " 로그인 이메일을 변경했습니다." : " 어드민 권한을 변경했습니다.";
+        } else if (!access.is_admin && emailChanged) {
+            const { error: emailError } = await supabase.auth.updateUser(
+                { email },
+                { emailRedirectTo: `${window.location.origin}/member-edit.html` }
+            );
+            if (emailError) throw new Error(`프로필은 저장했지만 이메일 변경 요청에 실패했습니다: ${emailError.message}`);
+            accountNotice = " 새 이메일 주소로 확인 메일을 보냈습니다. 메일 확인 후 변경이 완료됩니다.";
+        }
+
+        const updatedProfile = {
+            ...data,
+            email: emailChanged ? email : currentProfile.email,
+            email_is_placeholder: emailChanged ? false : currentProfile.email_is_placeholder,
+            is_admin: nextIsAdmin
+        };
+        profiles = profiles.map(profile => profile.id === data.id ? updatedProfile : profile);
+        renderProfiles(data.id);
+        message.textContent = `저장했습니다.${accountNotice}`;
     } catch (error) {
-        if (uploadedObjectPath) {
+        if (uploadedObjectPath && !rowSaved) {
             await supabase.storage.from("member-photos").remove([uploadedObjectPath]);
         }
-        message.textContent = `저장하지 못했습니다: ${error.message}`;
+        message.textContent = rowSaved
+            ? `프로필은 저장했지만 후속 작업에 실패했습니다: ${error.message}`
+            : `저장하지 못했습니다: ${error.message}`;
     } finally {
         submit.disabled = false;
     }

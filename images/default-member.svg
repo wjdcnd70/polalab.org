@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="title">
+  <title id="title">기본 구성원 이미지</title>
+  <rect width="400" height="400" fill="#eee9e5"/>
+  <circle cx="200" cy="145" r="78" fill="#c7b9af"/>
+  <path d="M54 400c8-97 65-151 146-151s138 54 146 151" fill="#c7b9af"/>
+</svg>

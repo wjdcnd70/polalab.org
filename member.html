@@ -200,31 +200,6 @@
 <h1 class="sub_title">함께하는 사람들</h1>
 
 
-<section class="member-account" id="member-account" aria-label="구성원 프로필 관리" hidden>
-    <button class="member-account__button" id="member-logout" type="button" hidden>로그아웃</button>
-</section>
-
-<dialog class="member-editor" id="member-editor" aria-labelledby="member-editor-title">
-    <form id="member-editor-form">
-        <h2 id="member-editor-title">프로필 수정</h2>
-        <label for="member-editor-name">이름</label>
-        <input id="member-editor-name" name="name" type="text" maxlength="80" required>
-        <label for="member-editor-role">직책</label>
-        <input id="member-editor-role" name="role" type="text" maxlength="80" required>
-        <label for="member-editor-photo">사진</label>
-        <input id="member-editor-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
-        <small>JPG, PNG 또는 WebP · 최대 5MB</small>
-        <label for="member-editor-career">학력 및 경력 (한 줄에 하나씩)</label>
-        <textarea id="member-editor-career" name="career_items" rows="10" required></textarea>
-        <p class="member-editor__message" id="member-editor-message" role="status" aria-live="polite"></p>
-        <div class="member-editor__actions">
-            <button class="member-account__button" type="submit">저장</button>
-            <button class="member-account__button member-account__button--secondary" id="member-editor-cancel" type="button">취소</button>
-        </div>
-    </form>
-</dialog>
-
-
 <div id="contents">
     <div id="info_box">
         <h2>
