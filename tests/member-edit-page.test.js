@@ -49,6 +49,7 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorScript, /callProfileApi\("PATCH"/);
     assert.match(editorScript, /adminRoleInput\.checked/);
     assert.match(editorScript, /admin_reorder_members/);
+    assert.match(editorScript, /access\.is_admin \? "example@domain\.com"/);
     assert.match(editorScript, /saveProfileOrderDirectly/);
     assert.match(moveFunction, /orderDirty = true/);
     assert.doesNotMatch(moveFunction, /\.rpc\(/);

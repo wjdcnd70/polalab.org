@@ -86,12 +86,15 @@ async function getProfiles(config) {
     const users = await listUsers(config);
     const emailByUser = new Map(users.map(user => [user.id, user.email || ""]));
     const accessByMember = new Map((accessRows || []).map(row => [row.member_id, row]));
-    return (profiles || []).map(profile => ({
-        ...profile,
-        email: emailByUser.get(accessByMember.get(profile.id)?.user_id) || "example@domain.com",
-        email_is_placeholder: !accessByMember.has(profile.id),
-        is_admin: accessByMember.get(profile.id)?.is_admin === true
-    }));
+    return (profiles || []).map(profile => {
+        const accountEmail = emailByUser.get(accessByMember.get(profile.id)?.user_id) || "";
+        return {
+            ...profile,
+            email: accountEmail || "example@domain.com",
+            email_is_placeholder: !accountEmail,
+            is_admin: accessByMember.get(profile.id)?.is_admin === true
+        };
+    });
 }
 
 async function createProfile(config, request, body) {

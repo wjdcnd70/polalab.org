@@ -146,7 +146,12 @@ async function loadEditor() {
         setStatus(`프로필을 불러오지 못했습니다: ${error.message}`);
         return;
     }
-    profiles = data || [];
+    profiles = (data || []).map(profile => ({
+        ...profile,
+        email: access.is_admin ? "example@domain.com" : profile.id === access.member_id ? activeUser.email || "" : "",
+        email_is_placeholder: access.is_admin,
+        is_admin: false
+    }));
     adminApiAvailable = false;
     if (access.is_admin) {
         try {
