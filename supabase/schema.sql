@@ -1,0 +1,136 @@
+-- Run once in each Supabase project (staging and production).
+create table if not exists public.members (
+    id text primary key,
+    name text not null,
+    role text not null,
+    photo_url text not null,
+    career_items text[] not null default '{}',
+    sort_order integer not null unique,
+    updated_at timestamptz not null default now()
+);
+
+create table if not exists public.member_access (
+    user_id uuid primary key references auth.users(id) on delete cascade,
+    member_id text unique references public.members(id) on delete cascade,
+    is_admin boolean not null default false,
+    constraint member_access_role_target check (
+        (is_admin and member_id is null) or (not is_admin and member_id is not null)
+    )
+);
+
+alter table public.members enable row level security;
+alter table public.member_access enable row level security;
+
+create or replace function public.is_member_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+    select exists (
+        select 1 from public.member_access
+        where user_id = (select auth.uid()) and is_admin
+    );
+$$;
+
+create or replace function public.can_edit_member(p_member_id text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+    select exists (
+        select 1 from public.member_access
+        where user_id = (select auth.uid())
+          and (is_admin or member_id = p_member_id)
+    );
+$$;
+
+revoke all on function public.is_member_admin() from public, anon;
+revoke all on function public.can_edit_member(text) from public, anon;
+grant execute on function public.is_member_admin() to authenticated;
+grant execute on function public.can_edit_member(text) to authenticated;
+
+drop policy if exists "Public can read member profiles" on public.members;
+create policy "Public can read member profiles"
+    on public.members for select to anon, authenticated using (true);
+
+drop policy if exists "Members and admins can update allowed profiles" on public.members;
+create policy "Members and admins can update allowed profiles"
+    on public.members for update to authenticated
+    using (public.can_edit_member(id))
+    with check (public.can_edit_member(id));
+
+drop policy if exists "Users can read their own access" on public.member_access;
+create policy "Users can read their own access"
+    on public.member_access for select to authenticated
+    using (user_id = (select auth.uid()) or public.is_member_admin());
+
+revoke all on public.members from anon, authenticated;
+grant select on public.members to anon, authenticated;
+grant update (name, role, photo_url, career_items, sort_order) on public.members to authenticated;
+revoke all on public.member_access from anon, authenticated;
+grant select (user_id, member_id, is_admin) on public.member_access to authenticated;
+
+create or replace function public.guard_member_order_change()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+    if new.sort_order is distinct from old.sort_order
+       and not public.is_member_admin() then
+        raise exception 'Only administrators can change member order';
+    end if;
+    new.updated_at := now();
+    return new;
+end;
+$$;
+
+drop trigger if exists guard_member_order_change on public.members;
+create trigger guard_member_order_change
+    before update on public.members
+    for each row execute function public.guard_member_order_change();
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('member-photos', 'member-photos', true, 5242880, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update set
+    public = excluded.public,
+    file_size_limit = excluded.file_size_limit,
+    allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "Public can view member photos" on storage.objects;
+create policy "Public can view member photos"
+    on storage.objects for select to public
+    using (bucket_id = 'member-photos');
+
+drop policy if exists "Members and admins can upload profile photos" on storage.objects;
+create policy "Members and admins can upload profile photos"
+    on storage.objects for insert to authenticated
+    with check (
+        bucket_id = 'member-photos'
+        and public.can_edit_member((storage.foldername(name))[1])
+    );
+
+drop policy if exists "Members and admins can update profile photos" on storage.objects;
+create policy "Members and admins can update profile photos"
+    on storage.objects for update to authenticated
+    using (
+        bucket_id = 'member-photos'
+        and public.can_edit_member((storage.foldername(name))[1])
+    )
+    with check (
+        bucket_id = 'member-photos'
+        and public.can_edit_member((storage.foldername(name))[1])
+    );
+
+drop policy if exists "Members and admins can delete profile photos" on storage.objects;
+create policy "Members and admins can delete profile photos"
+    on storage.objects for delete to authenticated
+    using (
+        bucket_id = 'member-photos'
+        and public.can_edit_member((storage.foldername(name))[1])
+    );
