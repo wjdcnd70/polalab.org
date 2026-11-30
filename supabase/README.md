@@ -5,7 +5,7 @@
 ## Supabase 프로젝트 준비
 
 1. Supabase에서 스테이징 프로젝트를 만들고 SQL Editor에서 `schema.sql`, 이어서 `seed.sql`을 실행합니다.
-2. Auth 설정에서 이메일 로그인을 켜고 Site URL과 Redirect URLs에 로컬 미리보기 주소와 브랜치 프리뷰 주소를 등록합니다. 각 도메인의 `member.html` 경로도 허용합니다.
+2. Auth 설정에서 이메일 로그인을 켜고 Site URL과 Redirect URLs에 로컬 미리보기 주소와 브랜치 프리뷰 주소를 등록합니다. 각 도메인의 `member.html` 및 `member-edit.html` 경로를 허용해야 로그인 메일 링크가 올바르게 돌아옵니다.
 3. Supabase Dashboard의 Authentication > Users에서 구성원 이메일을 초대합니다. 앱 로그인은 기존 계정만 허용합니다.
 4. `admin-account.sql`의 이메일 자리표시자를 실제 관리자 이메일로 바꿔 스테이징 프로젝트에서 실행합니다. 이 계정은 모든 구성원 프로필을 수정할 수 있습니다.
 5. 구성원 초대는 파일 하단의 SQL 예제를 사용해 각 계정을 정확히 한 프로필에 연결합니다. 같은 이메일을 관리자와 구성원 역할에 동시에 연결하지 않습니다.

@@ -6,6 +6,7 @@ const loginForm = document.querySelector("#member-login-form");
 const inviteToggle = document.querySelector("#member-invite-toggle");
 const inviteForm = document.querySelector("#member-invite-form");
 const logoutButton = document.querySelector("#member-logout");
+const editorPageLink = document.querySelector("#member-editor-link");
 const editor = document.querySelector("#member-editor");
 const editorForm = document.querySelector("#member-editor-form");
 const editorMessage = document.querySelector("#member-editor-message");
@@ -150,6 +151,7 @@ async function refreshSession(session) {
 
     if (loginToggle) loginToggle.hidden = !loginMenuAllowed || Boolean(activeUser);
     if (logoutButton) logoutButton.hidden = !activeUser;
+    if (editorPageLink) editorPageLink.hidden = !(activeUser && (access?.is_admin || access?.member_id));
     if (loginForm && activeUser) loginForm.hidden = true;
     addEditButtons();
 }

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="구성원 프로필 관리">
+    <title>구성원 프로필 관리 | 정책법령연구소</title>
+    <link rel="shortcut icon" type="image/png" href="/images/favicon.png">
+    <link href="/css/common.css" rel="stylesheet" type="text/css">
+    <link href="/css/member-edit.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <header class="member-edit-header">
+        <a href="/index.html" aria-label="정책법령연구소 홈"><img src="/images/logo.png" alt="정책법령연구소"></a>
+        <a class="member-edit-back" href="/member.html">함께하는 사람들로 돌아가기</a>
+    </header>
+
+    <main class="member-edit-main">
+        <div class="member-edit-heading">
+            <p>구성원 관리</p>
+            <h1>프로필 수정</h1>
+            <span>이름, 직책, 사진과 학력 및 경력을 수정할 수 있습니다.</span>
+        </div>
+
+        <section class="member-edit-panel" aria-label="로그인 및 프로필 편집">
+            <p class="member-edit-status" id="member-edit-status" role="status" aria-live="polite">로그인 상태를 확인하고 있습니다.</p>
+            <form id="member-edit-login" class="member-edit-login" hidden>
+                <label for="member-edit-email">초대받은 이메일</label>
+                <div class="member-edit-login__row">
+                    <input id="member-edit-email" name="email" type="email" autocomplete="email" required>
+                    <button class="member-edit-button" type="submit">로그인 링크 받기</button>
+                </div>
+                <small>등록된 구성원 계정으로 로그인 링크를 보내드립니다.</small>
+            </form>
+            <div class="member-edit-account-actions">
+                <button class="member-edit-button member-edit-button--secondary" id="member-edit-logout" type="button" hidden>로그아웃</button>
+            </div>
+        </section>
+
+        <form id="member-profile-form" class="member-profile-form" hidden>
+            <div id="member-profile-selector-wrap" class="member-profile-selector" hidden>
+                <label for="member-profile-selector">수정할 구성원</label>
+                <select id="member-profile-selector" name="profile"></select>
+            </div>
+
+            <label for="member-profile-name">이름</label>
+            <input id="member-profile-name" name="name" type="text" maxlength="80" required>
+
+            <label for="member-profile-role">직책</label>
+            <input id="member-profile-role" name="role" type="text" maxlength="80" required>
+
+            <label for="member-profile-photo">사진 변경</label>
+            <input id="member-profile-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+            <small>JPG, PNG 또는 WebP · 최대 5MB</small>
+            <img id="member-profile-photo-preview" class="member-profile-photo" alt="현재 프로필 사진 미리보기" hidden>
+
+            <label for="member-profile-career">학력 및 경력 <span>(한 줄에 하나씩)</span></label>
+            <textarea id="member-profile-career" name="career_items" rows="12" required></textarea>
+
+            <p class="member-profile-message" id="member-profile-message" role="status" aria-live="polite"></p>
+            <button class="member-edit-button member-edit-button--save" type="submit">변경 내용 저장</button>
+        </form>
+
+        <p class="member-edit-help">로그인 또는 편집 권한에 문제가 있나요? <a href="/member.html#member-account">초대 요청 및 도움말</a></p>
+    </main>
+
+    <script type="module" src="/js/member-edit-page.js"></script>
+</body>
+</html>

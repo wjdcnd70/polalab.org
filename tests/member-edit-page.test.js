@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+
+const page = await readFile(new URL("../member-edit.html", import.meta.url), "utf8");
+const editorScript = await readFile(new URL("../js/member-edit-page.js", import.meta.url), "utf8");
+
+test("dedicated profile page includes editable member fields and a return link", () => {
+    for (const id of [
+        "member-edit-login",
+        "member-profile-form",
+        "member-profile-selector",
+        "member-profile-name",
+        "member-profile-role",
+        "member-profile-photo",
+        "member-profile-career",
+        "member-profile-message"
+    ]) {
+        assert.match(page, new RegExp(`id="${id}"`));
+    }
+    assert.match(page, /href="\/member\.html"/);
+});
+
+test("editor checks account permissions and uses the protected members update flow", () => {
+    assert.match(editorScript, /\.from\("member_access"\)/);
+    assert.match(editorScript, /access\?\.is_admin \|\| access\?\.member_id/);
+    assert.match(editorScript, /\.from\("members"\)[\s\S]*?\.update\(payload\)/);
+    assert.match(editorScript, /\/api\/member-login-access/);
+    assert.match(editorScript, /loginForm\.hidden = false/);
+});

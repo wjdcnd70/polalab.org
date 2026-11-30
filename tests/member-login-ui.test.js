@@ -13,6 +13,11 @@ test("member login menu starts hidden and is revealed only after the access chec
     assert.match(memberEditor, /result\.allowed === true/);
 });
 
+test("signed-in members get a link to the dedicated profile editor", () => {
+    assert.match(memberHtml, /id="member-editor-link"[^>]*href="member-edit\.html"[^>]*hidden/);
+    assert.match(memberEditor, /editorPageLink\.hidden = !\(activeUser && \(access\?\.is_admin \|\| access\?\.member_id\)\)/);
+});
+
 test("Pages Functions routing includes the member login access endpoint", () => {
     assert.deepEqual(routes.include, ["/api/member-login-access"]);
 });
