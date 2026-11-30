@@ -1,6 +1,6 @@
 import { supabase } from "./supabase-client.js";
 
-const status = document.querySelector("#member-account-status");
+const account = document.querySelector("#member-account");
 const logoutButton = document.querySelector("#member-logout");
 const editor = document.querySelector("#member-editor");
 const editorForm = document.querySelector("#member-editor-form");
@@ -9,10 +9,6 @@ const profiles = new Map();
 let activeUser = null;
 let access = null;
 let editingId = null;
-
-function setStatus(message) {
-    if (status) status.textContent = message;
-}
 
 function setCareerList(container, items) {
     if (!container) return;
@@ -100,7 +96,6 @@ async function loadProfiles() {
         .order("sort_order", { ascending: true });
     if (error) {
         console.error("구성원 프로필을 불러오지 못했습니다.", error.message);
-        setStatus("저장된 프로필을 불러오지 못했습니다. 기존 공개 프로필을 표시합니다.");
         return;
     }
     data.forEach(updateProfileOnPage);
@@ -109,6 +104,7 @@ async function loadProfiles() {
 async function refreshSession(session) {
     activeUser = session?.user ?? null;
     access = null;
+    if (account) account.hidden = !activeUser;
     document.querySelectorAll("[data-edit-profile]").forEach(button => button.remove());
 
     if (activeUser && supabase) {
@@ -118,11 +114,6 @@ async function refreshSession(session) {
             .eq("user_id", activeUser.id)
             .maybeSingle();
         if (!error) access = data;
-        if (access?.is_admin) setStatus("관리자 로그인됨 · 모든 구성원의 프로필을 수정할 수 있습니다.");
-        else if (access?.member_id) setStatus("구성원 로그인됨 · 본인 프로필을 수정할 수 있습니다.");
-        else setStatus("로그인 계정에 프로필 권한이 연결되어 있지 않습니다. 관리자에게 문의하세요.");
-    } else {
-        setStatus(supabase ? "구성원 프로필은 로그인 후 수정할 수 있습니다." : "편집 기능을 사용하려면 Supabase 스테이징 설정이 필요합니다.");
     }
 
     if (logoutButton) logoutButton.hidden = !activeUser;
@@ -157,7 +148,7 @@ function openEditor(profileId) {
 
 logoutButton?.addEventListener("click", async () => {
     const { error } = await supabase.auth.signOut();
-    if (error) setStatus(`로그아웃하지 못했습니다: ${error.message}`);
+    if (error) console.error("로그아웃하지 못했습니다.", error.message);
 });
 
 document.querySelector("#member-editor-cancel")?.addEventListener("click", () => editor.close());
@@ -222,6 +213,4 @@ if (supabase) {
     supabase.auth.onAuthStateChange((_event, session) => {
         queueMicrotask(() => refreshSession(session));
     });
-} else {
-    setStatus("프로필 편집을 시작하려면 Supabase 스테이징 프로젝트 설정이 필요합니다.");
 }
