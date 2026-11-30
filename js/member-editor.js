@@ -168,7 +168,16 @@ loginForm?.addEventListener("submit", async event => {
                 emailRedirectTo: `${window.location.origin}${window.location.pathname}`
             }
         });
-        setStatus(error ? "로그인 링크를 보내지 못했습니다. 초대된 이메일인지 확인하거나 잠시 후 다시 시도해 주세요." : "등록된 이메일로 로그인 링크를 보냈습니다.");
+        if (error) {
+            const rateLimited = error.status === 429
+                || error.code === "over_email_send_rate_limit"
+                || /email rate limit exceeded/i.test(error.message || "");
+            setStatus(rateLimited
+                ? "Supabase 기본 이메일 발송 한도에 도달했습니다. 프로젝트당 1시간 2통으로 제한됩니다. 한도 해제 후 다시 시도하거나 사용자 지정 SMTP를 설정해 주세요."
+                : `로그인 링크 전송 실패: ${error.message || "잠시 후 다시 시도해 주세요."}`);
+        } else {
+            setStatus("등록된 이메일로 로그인 링크를 보냈습니다.");
+        }
     } catch {
         setStatus("로그인 링크를 보내지 못했습니다. 네트워크를 확인한 뒤 다시 시도해 주세요.");
     } finally {
