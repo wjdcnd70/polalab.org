@@ -405,6 +405,13 @@ profileForm.addEventListener("submit", async event => {
         const role = profileForm.elements.role.value.trim() || "구성원";
         const careerItems = profileForm.elements.career_items.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
 
+        if (!creatingProfile && access.is_admin && activeProfile) {
+            const emailChanged = email && email.toLowerCase() !== (activeProfile.email || "").toLowerCase();
+            if (emailChanged && !adminApiAvailable) {
+                throw new Error("프로필과 로그인 이메일을 변경하지 않았습니다. Cloudflare Pages 스테이징 Preview 환경 변수에 SUPABASE_URL과 SUPABASE_SECRET_KEY를 설정한 뒤 다시 시도해 주세요.");
+            }
+        }
+
         if (creatingProfile) {
             if (!access.is_admin || !adminApiAvailable) throw new Error("관리자 서버 설정이 필요합니다.");
             const { profile, invited } = await callProfileApi("POST", { email, name, role, career_items: careerItems });
@@ -464,7 +471,6 @@ profileForm.addEventListener("submit", async event => {
                     ? " 로그인 초대 메일을 발송했습니다."
                     : emailChanged ? " 로그인 이메일을 변경했습니다." : " 어드민 권한을 변경했습니다.";
             } else {
-                if (emailChanged) throw new Error("로그인 이메일 변경에는 Cloudflare 서버 비밀 키 설정이 필요합니다.");
                 const { data: accessRow, error: accessUpdateError } = await supabase
                     .from("member_access")
                     .update({ is_admin: adminRoleInput.checked })
