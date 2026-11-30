@@ -27,6 +27,7 @@ let access = null;
 let loginAllowed = false;
 let creatingProfile = false;
 let adminApiAvailable = false;
+let adminApiError = "";
 let orderDirty = false;
 
 function setStatus(value) {
@@ -97,7 +98,7 @@ function renderProfiles(selectedId = activeProfile?.id) {
     setStatus(access.is_admin
         ? adminApiAvailable
             ? "관리자 로그인됨 · 프로필 추가, 수정, 삭제와 순서 변경을 할 수 있습니다."
-            : "관리자 로그인됨 · 프로필 수정은 가능하지만 목록 관리를 위해 서버 비밀키 설정이 필요합니다."
+            : `관리자 로그인됨 · 서버 API 확인 실패${adminApiError ? `: ${adminApiError}` : "."}`
         : "구성원 로그인됨 · 본인 프로필을 수정할 수 있습니다.");
 }
 
@@ -153,6 +154,7 @@ async function loadEditor() {
         is_admin: false
     }));
     adminApiAvailable = false;
+    adminApiError = "";
     if (access.is_admin) {
         const { data: roleRows, error: roleError } = await supabase
             .from("member_access")
@@ -166,8 +168,8 @@ async function loadEditor() {
             const result = await callProfileApi("GET");
             profiles = result.profiles || [];
             adminApiAvailable = true;
-        } catch {
-            // Profile edits stay available when the server-only admin key is not configured.
+        } catch (error) {
+            adminApiError = error.message || "응답을 확인하지 못했습니다.";
         }
     }
     creatingProfile = false;
