@@ -28,7 +28,7 @@ test("every standard navigation loads the IP-gated profile management menu", () 
 });
 
 test("member directory keeps profile management available through the global gated menu", () => {
-    assert.match(memberHtml, /id="member-invite-link"[^>]*href="member-edit\.html#invite-request"/);
+    assert.doesNotMatch(memberHtml, /초대 요청|member-invite-link/);
     assert.doesNotMatch(memberHtml, /id="member-invite-form"/);
     assert.match(memberHtml, /id="member-account-status"/);
     assert.match(memberEditor, /data-edit-profile/);
