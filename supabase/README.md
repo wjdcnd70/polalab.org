@@ -4,7 +4,7 @@
 
 ## Supabase 프로젝트 준비
 
-1. Supabase에서 스테이징 프로젝트를 만들고 SQL Editor에서 `schema.sql`, 이어서 `seed.sql`을 실행합니다. 기존 프로젝트에는 `migrations/20261130_admin_reorder_members.sql`을 실행합니다. 이 마이그레이션은 어드민으로 지정된 구성원이 프로필 연결을 유지하도록 권한 제약을 갱신하고, 순서 변경 함수를 추가합니다.
+1. Supabase에서 스테이징 프로젝트를 만들고 SQL Editor에서 `schema.sql`, 이어서 `seed.sql`을 실행합니다. 기존 프로젝트에는 `migrations/20261130_admin_reorder_members.sql`과 `migrations/20261130_member_admin_flag_policy.sql`을 순서대로 실행합니다. 두 번째 마이그레이션은 기존 구성원의 어드민 권한 체크박스 변경 정책을 적용합니다.
 2. Auth 설정에서 이메일 로그인을 켜고 Site URL과 Redirect URLs에 로컬 미리보기 주소와 브랜치 프리뷰 주소를 등록합니다. 각 도메인의 `member.html` 경로를 허용해야 로그인 메일 링크가 올바르게 돌아옵니다. 프로필 편집 페이지에서 시작한 로그인도 이 경로로 복귀한 뒤 편집 화면으로 이동합니다.
 3. 최초 어드민과 기존 구성원 계정은 Supabase Dashboard의 Authentication > Users에서 초대합니다. 이후 신규 구성원은 프로필 관리 화면에서 추가하면 입력한 이메일로 초대됩니다.
 4. `admin-account.sql`의 이메일 자리표시자를 실제 관리자 이메일로 바꿔 스테이징 프로젝트에서 실행합니다. 이 계정은 모든 구성원 프로필을 수정할 수 있습니다.

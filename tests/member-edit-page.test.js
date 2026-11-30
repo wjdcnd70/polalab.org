@@ -9,6 +9,8 @@ const editorCss = await readFile(new URL("../css/member-edit.css", import.meta.u
 const profileApi = await readFile(new URL("../functions/api/member-profiles.js", import.meta.url), "utf8");
 const sessionTimeout = await readFile(new URL("../js/member-session-timeout.js", import.meta.url), "utf8");
 const memberSchema = await readFile(new URL("../supabase/schema.sql", import.meta.url), "utf8");
+const memberMigration = await readFile(new URL("../supabase/migrations/20261130_admin_reorder_members.sql", import.meta.url), "utf8");
+const adminFlagMigration = await readFile(new URL("../supabase/migrations/20261130_member_admin_flag_policy.sql", import.meta.url), "utf8");
 const moveFunction = editorScript.match(/async function moveSelectedProfile[\s\S]*?\n}\n/)?.[0] || "";
 
 test("dedicated profile page includes editable member fields and a return link", () => {
@@ -48,6 +50,8 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorScript, /callProfileApi\("DELETE"/);
     assert.match(editorScript, /callProfileApi\("PATCH"/);
     assert.match(editorScript, /adminRoleInput\.checked/);
+    assert.match(editorScript, /adminRoleWrap\.hidden = !access\?\.is_admin \|\| creatingProfile/);
+    assert.match(editorScript, /\.update\(\{ is_admin: adminRoleInput\.checked \}\)/);
     assert.match(editorScript, /admin_reorder_members/);
     assert.match(editorScript, /access\.is_admin \? "example@domain\.com"/);
     assert.match(editorScript, /saveProfileOrderDirectly/);
@@ -62,6 +66,9 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(profileApi, /sort_order\.desc&limit=1/);
     assert.match(profileApi, /마지막 어드민 프로필은 삭제할 수 없습니다/);
     assert.match(memberSchema, /admin_reorder_members/);
+    assert.match(memberMigration, /Admins can update member admin flags/);
+    assert.match(memberMigration, /grant update \(is_admin\)/);
+    assert.match(adminFlagMigration, /grant update \(is_admin\)/);
     assert.match(sessionTimeout, /60 \* 60 \* 1000/);
 });
 

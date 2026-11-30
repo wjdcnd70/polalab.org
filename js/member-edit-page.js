@@ -65,7 +65,7 @@ function renderProfile(profile) {
     photoPreview.src = profile.photo_url || DEFAULT_MEMBER_PHOTO;
     photoPreview.hidden = false;
     adminRoleInput.checked = profile.is_admin === true;
-    adminRoleWrap.hidden = !access?.is_admin || creatingProfile || !adminApiAvailable;
+    adminRoleWrap.hidden = !access?.is_admin || creatingProfile;
     deleteButton.hidden = !access?.is_admin || creatingProfile || !adminApiAvailable;
     message.textContent = "";
 }
@@ -154,6 +154,14 @@ async function loadEditor() {
     }));
     adminApiAvailable = false;
     if (access.is_admin) {
+        const { data: roleRows, error: roleError } = await supabase
+            .from("member_access")
+            .select("member_id,is_admin")
+            .not("member_id", "is", null);
+        if (!roleError) {
+            const rolesByMember = new Map((roleRows || []).map(row => [row.member_id, row.is_admin === true]));
+            profiles = profiles.map(profile => ({ ...profile, is_admin: rolesByMember.get(profile.id) === true }));
+        }
         try {
             const result = await callProfileApi("GET");
             profiles = result.profiles || [];
@@ -444,16 +452,30 @@ profileForm.addEventListener("submit", async event => {
             && currentProfile.email_is_placeholder && !emailChanged) {
             throw new Error("어드민 계정을 연결하려면 실제 로그인 이메일 주소를 입력해 주세요.");
         }
-        if (access.is_admin && adminApiAvailable && (emailChanged || adminRoleInput.checked !== nextIsAdmin)) {
-            const result = await callProfileApi("PATCH", {
-                id: currentProfile.id,
-                email: emailChanged ? email : "",
-                is_admin: adminRoleInput.checked
-            });
-            nextIsAdmin = result.is_admin;
-            accountNotice = result.invited
-                ? " 로그인 초대 메일을 발송했습니다."
-                : emailChanged ? " 로그인 이메일을 변경했습니다." : " 어드민 권한을 변경했습니다.";
+        if (access.is_admin && (emailChanged || adminRoleInput.checked !== nextIsAdmin)) {
+            if (adminApiAvailable) {
+                const result = await callProfileApi("PATCH", {
+                    id: currentProfile.id,
+                    email: emailChanged ? email : "",
+                    is_admin: adminRoleInput.checked
+                });
+                nextIsAdmin = result.is_admin;
+                accountNotice = result.invited
+                    ? " 로그인 초대 메일을 발송했습니다."
+                    : emailChanged ? " 로그인 이메일을 변경했습니다." : " 어드민 권한을 변경했습니다.";
+            } else {
+                if (emailChanged) throw new Error("로그인 이메일 변경에는 Cloudflare 서버 비밀 키 설정이 필요합니다.");
+                const { data: accessRow, error: accessUpdateError } = await supabase
+                    .from("member_access")
+                    .update({ is_admin: adminRoleInput.checked })
+                    .eq("member_id", currentProfile.id)
+                    .select("user_id")
+                    .maybeSingle();
+                if (accessUpdateError) throw accessUpdateError;
+                if (!accessRow) throw new Error("연결된 로그인 계정이 없습니다. 실제 이메일로 계정을 먼저 연결해 주세요.");
+                nextIsAdmin = adminRoleInput.checked;
+                accountNotice = " 어드민 권한을 변경했습니다.";
+            }
         } else if (!access.is_admin && emailChanged) {
             const { error: emailError } = await supabase.auth.updateUser(
                 { email },
