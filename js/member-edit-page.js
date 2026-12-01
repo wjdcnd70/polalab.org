@@ -1,6 +1,7 @@
 import { supabase } from "./supabase-client.js";
 
 const DEFAULT_MEMBER_PHOTO = "/images/default-member.svg";
+const DEFAULT_RESEARCH_ACTIVITY_ATTACHMENT_URL = "/output/pdf/research-activity-default.pdf";
 const status = document.querySelector("#member-edit-status");
 const loginForm = document.querySelector("#member-edit-login");
 const loginNotice = document.querySelector("#member-edit-login-notice");
@@ -277,11 +278,15 @@ function resetResearchActivityForm() {
     editingResearchActivity = null;
     researchActivityForm.reset();
     researchActivityCover.required = true;
-    researchActivityAttachment.required = true;
+    researchActivityAttachment.required = false;
     researchActivitySaveButton.textContent = "활동 추가";
     researchActivityAttachmentButton.textContent = "파일 선택";
     researchActivityAttachmentName.textContent = "선택된 파일 없음";
-    researchActivityStatus.textContent = "";
+    researchActivityStatus.textContent = "첨부 파일을 선택하지 않으면 사단법인 로고 기본 PDF를 사용합니다.";
+}
+
+function isDefaultResearchActivityAttachment(path) {
+    return typeof path === "string" && path.split(/[?#]/, 1)[0].endsWith(DEFAULT_RESEARCH_ACTIVITY_ATTACHMENT_URL);
 }
 
 function editResearchActivity(activity) {
@@ -296,16 +301,20 @@ function editResearchActivity(activity) {
     researchActivityCover.required = false;
     researchActivityAttachment.required = false;
     researchActivitySaveButton.textContent = "변경 내용 저장";
-    researchActivityAttachmentButton.textContent = activity.attachment_path ? "파일 변경" : "파일 선택";
-    researchActivityAttachmentName.textContent = activity.attachment_path ? "기존 파일 유지" : "선택된 파일 없음";
-    researchActivityStatus.textContent = "파일을 새로 선택하지 않으면 기존 파일을 유지합니다.";
+    const hasUploadedAttachment = activity.attachment_path && !isDefaultResearchActivityAttachment(activity.attachment_path);
+    researchActivityAttachmentButton.textContent = hasUploadedAttachment ? "파일 변경" : "파일 선택";
+    researchActivityAttachmentName.textContent = hasUploadedAttachment ? "기존 파일 유지" : "기본 PDF 사용";
+    researchActivityStatus.textContent = hasUploadedAttachment
+        ? "파일을 새로 선택하지 않으면 기존 파일을 유지합니다."
+        : "첨부 파일을 선택하지 않으면 사단법인 로고 기본 PDF를 사용합니다.";
     researchActivityForm.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 researchActivityAttachment.addEventListener("change", () => {
     const file = researchActivityAttachment.files[0];
-    researchActivityAttachmentButton.textContent = file ? "파일 변경" : editingResearchActivity?.attachment_path ? "파일 변경" : "파일 선택";
-    researchActivityAttachmentName.textContent = file?.name || (editingResearchActivity?.attachment_path ? "기존 파일 유지" : "선택된 파일 없음");
+    const hasUploadedAttachment = editingResearchActivity?.attachment_path && !isDefaultResearchActivityAttachment(editingResearchActivity.attachment_path);
+    researchActivityAttachmentButton.textContent = file || hasUploadedAttachment ? "파일 변경" : "파일 선택";
+    researchActivityAttachmentName.textContent = file?.name || (hasUploadedAttachment ? "기존 파일 유지" : "기본 PDF 사용");
 });
 
 async function uploadResearchActivityFile(file, folder, allowedTypes) {
@@ -330,8 +339,8 @@ researchActivityForm.addEventListener("submit", async event => {
     const coverFile = researchActivityCover.files[0] || null;
     const attachmentFile = researchActivityAttachment.files[0] || null;
     const previousActivity = editingResearchActivity;
-    if ((!previousActivity && !coverFile) || (!previousActivity && !attachmentFile)) {
-        researchActivityStatus.textContent = "첫 페이지 이미지와 첨부 파일을 선택해 주세요.";
+    if (!previousActivity && !coverFile) {
+        researchActivityStatus.textContent = "첫 페이지 이미지를 선택해 주세요.";
         return;
     }
     const date = researchActivityDate.value;
@@ -378,7 +387,9 @@ researchActivityForm.addEventListener("submit", async event => {
             payload.attachment_path = await uploadResearchActivityFile(attachmentFile, "attachments", RESEARCH_ACTIVITY_FILE_TYPES);
             uploadedPaths.push(payload.attachment_path);
         } else if (previousActivity) {
-            payload.attachment_path = previousActivity.attachment_path;
+            payload.attachment_path = previousActivity.attachment_path || `${window.location.origin}${DEFAULT_RESEARCH_ACTIVITY_ATTACHMENT_URL}`;
+        } else {
+            payload.attachment_path = `${window.location.origin}${DEFAULT_RESEARCH_ACTIVITY_ATTACHMENT_URL}`;
         }
 
         const result = previousActivity

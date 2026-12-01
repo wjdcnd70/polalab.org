@@ -6,6 +6,7 @@ const page = await readFile(new URL("../member-edit.html", import.meta.url), "ut
 const homePage = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const legislativeActivitiesPage = await readFile(new URL("../work_01.html", import.meta.url), "utf8");
 const publicResearchActivitiesScript = await readFile(new URL("../js/research-activities-public.js", import.meta.url), "utf8");
+const defaultResearchActivityPdf = await readFile(new URL("../output/pdf/research-activity-default.pdf", import.meta.url));
 const donationPage = await readFile(new URL("../donation.html", import.meta.url), "utf8");
 const donationReportsScript = await readFile(new URL("../js/donation-reports.js", import.meta.url), "utf8");
 const donationReportsCss = await readFile(new URL("../css/donation-reports.css", import.meta.url), "utf8");
@@ -85,7 +86,7 @@ test("homepage refresh focuses the first top-level menu", () => {
 });
 
 test("legislative activity info reads only legislative records and shows selected details", () => {
-    assert.match(legislativeActivitiesPage, /<h3 class="sub_title">입법 분야 활동<\/h3>/);
+    assert.match(legislativeActivitiesPage, /<h3 class="sub_title research-activity-public-heading">입법 분야 활동<\/h3>/);
     assert.doesNotMatch(legislativeActivitiesPage, /class="paging"/);
     for (const id of ["research-activity-public-list", "research-activity-public-cover", "research-activity-public-title", "research-activity-public-content", "research-activity-public-pdf"]) {
         assert.match(legislativeActivitiesPage, new RegExp(`id="${id}"`));
@@ -97,8 +98,18 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.match(publicResearchActivitiesScript, /characters\.length > 25 \? `\$\{characters\.slice\(0, 24\)\.join\(""\)\}…`/);
     assert.match(publicResearchActivitiesScript, /button\.title = activity\.title/);
     assert.match(publicResearchActivitiesScript, /cover_image_path,title,content,attachment_path/);
+    assert.match(editorScript, /DEFAULT_RESEARCH_ACTIVITY_ATTACHMENT_URL = "\/output\/pdf\/research-activity-default\.pdf"/);
+    assert.match(editorScript, /payload\.attachment_path = `\$\{window\.location\.origin\}\$\{DEFAULT_RESEARCH_ACTIVITY_ATTACHMENT_URL\}`/);
+    assert.match(publicResearchActivitiesScript, /const DEFAULT_ATTACHMENT_URL = "\/output\/pdf\/research-activity-default\.pdf"/);
+    assert.doesNotMatch(legislativeActivitiesPage, /id="research-activity-attachment"[^>]*required/);
+    assert.equal(defaultResearchActivityPdf.subarray(0, 5).toString("ascii"), "%PDF-");
     assert.match(publicResearchActivitiesScript, /pdfPreview\.src = `\$\{attachmentUrl\}#toolbar=1&navpanes=0`/);
-    assert.match(commonCss, /research-activity-public__main \{ display: grid; grid-template-columns:/);
+    assert.match(legislativeActivitiesPage, /입법 분야 활동/);
+    assert.match(commonCss, /\.sub_title\.research-activity-public-heading \{ color: #3059dc; font-size: 20px; \}/);
+    assert.match(commonCss, /research-activity-public \{ display: grid; grid-template-columns: 25fr 75fr;/);
+    assert.match(commonCss, /research-activity-public__main \{ display: grid; grid-template-columns: 42fr 58fr;/);
+    assert.match(commonCss, /research-activity-public__list-panel li::before \{[^}]*background: url\("\/images\/common\/ico_bullet\.svg"\)/);
+    assert.match(commonCss, /research-activity-public__list-panel button \{[^}]*font-size: 18px/);
     assert.match(commonCss, /research-activity-public__attachment iframe \{ display: block; width: 100%; height: min\(82vh, 960px\); border: 0; background: #f7f6f4;/);
     assert.match(commonCss, /research-activity-public__attachment iframe \{ height: 76vh; \}/);
 });
@@ -167,7 +178,8 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorScript, /function editResearchActivity\(/);
     assert.match(editorScript, /async function deleteResearchActivity\(/);
     assert.match(page, /id="research-activity-attachment-button"[^>]*>파일 선택</);
-    assert.match(editorScript, /activity\.attachment_path \? "파일 변경" : "파일 선택"/);
+    assert.match(editorScript, /hasUploadedAttachment \? "파일 변경" : "파일 선택"/);
+    assert.match(editorScript, /isDefaultResearchActivityAttachment/);
     assert.match(editorScript, /researchActivityAttachment\.addEventListener\("change"/);
     assert.doesNotMatch(page, /research-activity-cancel|수정 취소/);
     assert.doesNotMatch(editorScript, /researchActivityCancelButton|research-activity-cancel/);
