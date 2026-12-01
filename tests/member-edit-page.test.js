@@ -3,6 +3,8 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const page = await readFile(new URL("../member-edit.html", import.meta.url), "utf8");
+const donationPage = await readFile(new URL("../donation.html", import.meta.url), "utf8");
+const donationReportsScript = await readFile(new URL("../js/donation-reports.js", import.meta.url), "utf8");
 const editorScript = await readFile(new URL("../js/member-edit-page.js", import.meta.url), "utf8");
 const memberCallback = await readFile(new URL("../js/member-editor.js", import.meta.url), "utf8");
 const editorCss = await readFile(new URL("../css/member-edit.css", import.meta.url), "utf8");
@@ -86,6 +88,9 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorScript, /from\("donation_usage_reports"\)/);
     assert.match(editorScript, /from\("donation-usage-reports"\)/);
     assert.match(editorScript, /deleteDonationUsageReport/);
+    assert.match(donationPage, /donation-reports-list/);
+    assert.match(donationReportsScript, /from\("donation_usage_reports"\)/);
+    assert.match(donationReportsScript, /donation-usage-reports/);
     assert.match(editorScript, /donationUsageForm\.addEventListener\("submit"/);
     assert.match(donationReportStorageMigration, /Admins can upload donation usage report PDFs/);
     assert.match(donationReportStorageMigration, /Admins can delete donation usage report PDFs/);
