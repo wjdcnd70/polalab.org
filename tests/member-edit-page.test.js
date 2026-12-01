@@ -127,6 +127,7 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorScript, /const role = profileForm\.elements\.role\.value\.trim\(\)/);
     assert.match(editorScript, /초대 메일은 보내지 않았습니다/);
     assert.match(editorScript, /async function showAdminView\(view\)/);
+    assert.match(editorScript, /const firstAdminMenu = adminMenuButtons\[0\];[\s\S]*?await showAdminView\(firstAdminMenu\?\.dataset\.adminView \|\| "profiles"\);[\s\S]*?requestAnimationFrame\(\(\) => firstAdminMenu\?\.focus\(\)\)/);
     assert.match(editorScript, /if \(!access\?\.is_admin\) return/);
     assert.match(editorScript, /from\("donation_usage_reports"\)/);
     assert.match(editorScript, /from\("donation-usage-reports"\)/);
@@ -174,7 +175,7 @@ test("editor checks account permissions and uses the protected members update fl
     assert.ok(page.indexOf('data-admin-view="research-activities"') < page.indexOf('data-admin-view="donation-usage"'));
     assert.match(editorScript, /validate_only: true/);
     assert.match(editorScript, /polalabMemberSelectedProfileId/);
-    assert.match(editorScript, /requestAnimationFrame\(\(\) => profileListWindow\.querySelector/);
+    assert.match(editorScript, /requestAnimationFrame\(\(\) => firstAdminMenu\?\.focus\(\)\)/);
     assert.match(editorScript, /현재 로그인한 계정의 구성원은 삭제할 수 없습니다/);
     assert.match(profileApi, /현재 로그인한 계정의 구성원 프로필은 삭제할 수 없습니다/);
     assert.match(profileApi, /example@domain\.com/);

@@ -620,8 +620,9 @@ async function loadEditor() {
     creatingProfile = false;
     renderProfiles();
     if (access.is_admin) {
-        await showAdminView("profiles");
-        requestAnimationFrame(() => profileListWindow.querySelector('[aria-selected="true"]')?.focus());
+        const firstAdminMenu = adminMenuButtons[0];
+        await showAdminView(firstAdminMenu?.dataset.adminView || "profiles");
+        requestAnimationFrame(() => firstAdminMenu?.focus());
     }
 }
 
