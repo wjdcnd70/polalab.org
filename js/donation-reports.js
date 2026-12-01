@@ -4,7 +4,6 @@ const status = document.querySelector("#donation-reports-status");
 const list = document.querySelector("#donation-reports-list");
 const previewFrame = document.querySelector("#donation-report-preview-frame");
 const previewEmpty = document.querySelector("#donation-report-preview-empty");
-const downloadLink = document.querySelector("#donation-report-download");
 const previousPageButton = document.querySelector("#donation-report-previous");
 const nextPageButton = document.querySelector("#donation-report-next");
 const zoomOutButton = document.querySelector("#donation-report-zoom-out");
@@ -35,11 +34,6 @@ function selectReport(report, url, selectedLink) {
     selectedUrl = url;
     currentPage = 1;
     zoomPercent = 100;
-    const downloadUrl = new URL(url);
-    downloadUrl.searchParams.set("download", `${report.report_year}-donation-usage-report.pdf`);
-    downloadLink.href = downloadUrl.toString();
-    downloadLink.download = `${report.report_year}-donation-usage-report.pdf`;
-    downloadLink.setAttribute("aria-disabled", "false");
     renderPreview();
 }
 

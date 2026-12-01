@@ -90,7 +90,6 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorScript, /deleteDonationUsageReport/);
     assert.match(donationPage, /donation-reports-list/);
     for (const id of [
-        "donation-report-download",
         "donation-report-preview-frame",
         "donation-report-previous",
         "donation-report-next",
@@ -103,7 +102,7 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(donationReportsScript, /function selectReport\(/);
     assert.match(donationReportsScript, /currentPage \+= 1/);
     assert.match(donationReportsScript, /zoomPercent = Math\.min\(250, zoomPercent \+ 25\)/);
-    assert.match(donationReportsScript, /downloadLink\.download =/);
+    assert.doesNotMatch(donationPage, /donation-report-download|파일 다운로드/);
     assert.doesNotMatch(donationPage, /view\.html\?idx=(?:121|51|50)/);
     assert.match(donationPage, /class="footer"/);
     assert.match(donationReportsScript, /from\("donation_usage_reports"\)/);

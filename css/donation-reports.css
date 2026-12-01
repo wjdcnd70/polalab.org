@@ -6,8 +6,6 @@
 .donation-reports li { padding: 14px 16px; border-top: 1px solid #e7e2df; }
 .donation-reports li a { color: #76503f; font-weight: 700; text-underline-offset: 3px; }
 .donation-reports li a[aria-current="true"] { color: #543729; text-decoration-thickness: 2px; }
-.donation-report-download { display: inline-block; margin: 18px 16px; padding: 11px 18px; border-radius: 4px; color: #fff; background: #9a6c58; font-weight: 700; text-decoration: none; }
-.donation-report-download[aria-disabled="true"] { opacity: .45; pointer-events: none; }
 .donation-report-preview { min-width: 0; padding: 16px; border: 1px solid #e7e2df; border-radius: 6px; background: #fff; }
 .donation-report-preview h2 { margin: 0 0 14px; font-size: 1.2em; }
 .donation-report-preview__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; }
