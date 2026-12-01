@@ -91,6 +91,7 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(donationPage, /donation-reports-list/);
     assert.match(donationReportsScript, /from\("donation_usage_reports"\)/);
     assert.match(donationReportsScript, /donation-usage-reports/);
+    assert.match(donationReportsScript, /공익법인법에 따라, 사단법인 정책법령연구소의 해당 연도 연간 기부금 모금액 및 활용실적 명세서를 공개합니다/);
     assert.match(editorScript, /donationUsageForm\.addEventListener\("submit"/);
     assert.match(editorScript, /\.eq\("report_year", year\)/);
     assert.match(editorScript, /중복 등록은 할 수 없습니다/);
