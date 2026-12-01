@@ -229,20 +229,8 @@ function renderResearchActivities() {
         details.className = "research-activity-item__details";
         const title = document.createElement("strong");
         title.className = "research-activity-item__title";
-        title.textContent = `${activity.activity_date} · ${activity.activity_field} · ${activity.title}`;
-        const content = document.createElement("p");
-        content.textContent = activity.content;
-        const files = document.createElement("div");
-        files.className = "research-activity-item__files";
-        for (const [label, path] of [["첫 페이지 이미지", activity.cover_image_path], ["첨부 파일", activity.attachment_path]]) {
-            const link = document.createElement("a");
-            link.href = getResearchActivityFileUrl(path);
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.textContent = label;
-            files.append(link);
-        }
-        details.append(title, content, files);
+        title.textContent = activity.title;
+        details.append(title);
 
         const actions = document.createElement("div");
         actions.className = "research-activity-item__actions";

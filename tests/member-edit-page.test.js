@@ -134,6 +134,8 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorScript, /deleteDonationUsageReport/);
     assert.match(editorScript, /async function loadResearchActivities\(\)/);
     assert.match(editorScript, /from\("research_activities"\)/);
+    assert.match(editorScript, /title\.textContent = activity\.title;[\s\S]*?details\.append\(title\);/);
+    assert.doesNotMatch(editorScript, /title\.textContent = `\$\{activity\.activity_date\}.*activity\.activity_field/);
     assert.match(editorScript, /from\("research-activity-assets"\)\.upload/);
     assert.match(editorScript, /function editResearchActivity\(/);
     assert.match(editorScript, /async function deleteResearchActivity\(/);
