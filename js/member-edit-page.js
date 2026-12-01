@@ -41,7 +41,6 @@ const researchActivityStatus = document.querySelector("#research-activity-status
 const researchActivityListStatus = document.querySelector("#research-activity-list-status");
 const researchActivityList = document.querySelector("#research-activity-list");
 const researchActivitySaveButton = document.querySelector("#research-activity-save");
-const researchActivityCancelButton = document.querySelector("#research-activity-cancel");
 const adminMenuButtons = [...document.querySelectorAll("[data-admin-view]")];
 
 let profiles = [];
@@ -278,7 +277,6 @@ function resetResearchActivityForm() {
     researchActivityCover.required = true;
     researchActivityAttachment.required = true;
     researchActivitySaveButton.textContent = "활동 추가";
-    researchActivityCancelButton.hidden = true;
     researchActivityStatus.textContent = "";
 }
 
@@ -294,7 +292,6 @@ function editResearchActivity(activity) {
     researchActivityCover.required = false;
     researchActivityAttachment.required = false;
     researchActivitySaveButton.textContent = "변경 내용 저장";
-    researchActivityCancelButton.hidden = false;
     researchActivityStatus.textContent = "파일을 새로 선택하지 않으면 기존 파일을 유지합니다.";
     researchActivityForm.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -350,7 +347,6 @@ researchActivityForm.addEventListener("submit", async event => {
     }
 
     researchActivitySaveButton.disabled = true;
-    researchActivityCancelButton.disabled = true;
     researchActivityStatus.textContent = previousActivity ? "연구소 활동을 수정하고 있습니다." : "연구소 활동을 등록하고 있습니다.";
     const uploadedPaths = [];
     try {
@@ -394,11 +390,8 @@ researchActivityForm.addEventListener("submit", async event => {
         researchActivityStatus.textContent = `저장하지 못했습니다: ${error.message}`;
     } finally {
         researchActivitySaveButton.disabled = false;
-        researchActivityCancelButton.disabled = false;
     }
 });
-
-researchActivityCancelButton.addEventListener("click", resetResearchActivityForm);
 
 async function deleteResearchActivity(activity) {
     if (!access?.is_admin || !supabase) return;

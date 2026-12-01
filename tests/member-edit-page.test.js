@@ -139,6 +139,8 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorScript, /from\("research-activity-assets"\)\.upload/);
     assert.match(editorScript, /function editResearchActivity\(/);
     assert.match(editorScript, /async function deleteResearchActivity\(/);
+    assert.doesNotMatch(page, /research-activity-cancel|수정 취소/);
+    assert.doesNotMatch(editorScript, /researchActivityCancelButton|research-activity-cancel/);
     assert.match(donationPage, /donation-reports-list/);
     for (const id of [
         "donation-report-preview-frame"
