@@ -149,7 +149,11 @@
                 <textarea id="research-activity-content" name="content" rows="8" required></textarea>
 
                 <label for="research-activity-attachment">PDF 또는 활동 사진 (한 파일)</label>
-                <input id="research-activity-attachment" name="attachment" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif,.pdf,.jpg,.jpeg,.png,.webp,.gif" required>
+                <div class="research-activity-file-picker">
+                    <input id="research-activity-attachment" name="attachment" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif,.pdf,.jpg,.jpeg,.png,.webp,.gif" aria-describedby="research-activity-attachment-name" required>
+                    <span id="research-activity-attachment-button" class="research-activity-file-picker__button">파일 선택</span>
+                    <span id="research-activity-attachment-name" class="research-activity-file-picker__name" aria-live="polite">선택된 파일 없음</span>
+                </div>
                 <small>PDF, JPG, PNG, WebP 또는 GIF · 최대 20MB</small>
 
                 <p id="research-activity-status" class="member-edit-status" role="status" aria-live="polite"></p>

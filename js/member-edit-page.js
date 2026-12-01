@@ -37,6 +37,8 @@ const researchActivityCover = document.querySelector("#research-activity-cover")
 const researchActivityTitle = document.querySelector("#research-activity-title");
 const researchActivityContent = document.querySelector("#research-activity-content");
 const researchActivityAttachment = document.querySelector("#research-activity-attachment");
+const researchActivityAttachmentButton = document.querySelector("#research-activity-attachment-button");
+const researchActivityAttachmentName = document.querySelector("#research-activity-attachment-name");
 const researchActivityStatus = document.querySelector("#research-activity-status");
 const researchActivityListStatus = document.querySelector("#research-activity-list-status");
 const researchActivityList = document.querySelector("#research-activity-list");
@@ -277,6 +279,8 @@ function resetResearchActivityForm() {
     researchActivityCover.required = true;
     researchActivityAttachment.required = true;
     researchActivitySaveButton.textContent = "활동 추가";
+    researchActivityAttachmentButton.textContent = "파일 선택";
+    researchActivityAttachmentName.textContent = "선택된 파일 없음";
     researchActivityStatus.textContent = "";
 }
 
@@ -292,9 +296,17 @@ function editResearchActivity(activity) {
     researchActivityCover.required = false;
     researchActivityAttachment.required = false;
     researchActivitySaveButton.textContent = "변경 내용 저장";
+    researchActivityAttachmentButton.textContent = activity.attachment_path ? "파일 변경" : "파일 선택";
+    researchActivityAttachmentName.textContent = activity.attachment_path ? "기존 파일 유지" : "선택된 파일 없음";
     researchActivityStatus.textContent = "파일을 새로 선택하지 않으면 기존 파일을 유지합니다.";
     researchActivityForm.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+
+researchActivityAttachment.addEventListener("change", () => {
+    const file = researchActivityAttachment.files[0];
+    researchActivityAttachmentButton.textContent = file ? "파일 변경" : editingResearchActivity?.attachment_path ? "파일 변경" : "파일 선택";
+    researchActivityAttachmentName.textContent = file?.name || (editingResearchActivity?.attachment_path ? "기존 파일 유지" : "선택된 파일 없음");
+});
 
 async function uploadResearchActivityFile(file, folder, allowedTypes) {
     if (file.size > RESEARCH_ACTIVITY_MAX_FILE_SIZE) {
