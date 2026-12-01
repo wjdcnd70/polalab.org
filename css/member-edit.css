@@ -5,7 +5,8 @@ body { min-height: 100vh; background: #f7f6f4; color: #292624; }
 .member-edit-heading p { margin-bottom: 8px; color: #9a6c58; font-size: 14px; font-weight: 700; letter-spacing: .08em; }
 .member-edit-heading h1 { margin-bottom: 10px; font-size: clamp(28px, 5vw, 38px); }
 .member-edit-heading span, .member-edit-status, .member-edit-help { color: #625d59; line-height: 1.7; }
-.member-edit-panel, .member-profile-form { padding: 26px; background: #fff; border: 1px solid #e7e2df; border-radius: 8px; box-shadow: 0 8px 24px rgba(40, 30, 20, .04); }
+.member-edit-panel, .member-profile-management { padding: 26px; background: #fff; border: 1px solid #e7e2df; border-radius: 8px; box-shadow: 0 8px 24px rgba(40, 30, 20, .04); }
+.member-profile-form { margin: 0; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
 .member-edit-panel { margin-bottom: 18px; }
 .member-edit-login { margin-top: 18px; }
 .member-edit-login label, .member-profile-form label { display: block; margin: 18px 0 7px; font-weight: 700; }
@@ -30,4 +31,4 @@ body { min-height: 100vh; background: #f7f6f4; color: #292624; }
 .member-edit-account-actions { display: flex; justify-content: flex-end; }
 .member-edit-help { margin-top: 24px; font-size: 14px; text-align: center; }
 [hidden] { display: none !important; }
-@media (max-width: 600px) { .member-edit-main { margin-top: 38px; } .member-edit-panel, .member-profile-form { padding: 20px 16px; } .member-edit-login__row { flex-direction: column; } .member-edit-button { width: 100%; } .member-edit-button--secondary { width: auto; } .member-profile-order { flex-direction: column; } }
+@media (max-width: 600px) { .member-edit-main { margin-top: 38px; } .member-edit-panel, .member-profile-management { padding: 20px 16px; } .member-edit-login__row { flex-direction: column; } .member-edit-button { width: 100%; } .member-edit-button--secondary { width: auto; } .member-profile-order { flex-direction: column; } }

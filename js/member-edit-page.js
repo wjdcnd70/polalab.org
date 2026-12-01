@@ -5,6 +5,7 @@ const status = document.querySelector("#member-edit-status");
 const loginForm = document.querySelector("#member-edit-login");
 const loginNotice = document.querySelector("#member-edit-login-notice");
 const logoutButton = document.querySelector("#member-edit-logout");
+const profileManagement = document.querySelector("#member-profile-management");
 const profileForm = document.querySelector("#member-profile-form");
 const profileSelectorWrap = document.querySelector("#member-profile-selector-wrap");
 const profileSelector = document.querySelector("#member-profile-selector");
@@ -81,6 +82,7 @@ function renderProfiles(selectedId = activeProfile?.id) {
     orderControls.hidden = !access.is_admin || creatingProfile || editableProfiles.length < 2;
 
     if (!editableProfiles.length) {
+        profileManagement.hidden = !(access.is_admin && adminApiAvailable);
         profileForm.hidden = true;
         activeProfile = null;
         deleteButton.hidden = true;
@@ -93,6 +95,7 @@ function renderProfiles(selectedId = activeProfile?.id) {
 
     const selectedProfileId = rebuildProfileSelector(editableProfiles, selectedId);
     const selectedProfile = editableProfiles.find(profile => profile.id === selectedProfileId);
+    profileManagement.hidden = false;
     renderProfile(selectedProfile);
     profileForm.hidden = false;
     setStatus(access.is_admin
@@ -179,6 +182,7 @@ async function loadEditor() {
 async function updateSession(session) {
     activeUser = session?.user ?? null;
     access = null;
+    profileManagement.hidden = true;
     profileForm.hidden = true;
     addButton.hidden = true;
     logoutButton.hidden = !activeUser;
