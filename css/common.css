@@ -614,7 +614,8 @@ u-full-width, .u-full-height, [class*=ncss-] * { box-sizing: border-box;}
 .menu_bottom li a:hover   { color:#fff; border-bottom:1px #808080 solid; transition: all 0.3s;  }
 .menu_bottom li a:active  { color:#fff; }
 
-.footer .box { display:block; margin:0 auto 25px;  text-align:left; padding:25px 0; font-size:11px; line-height:1.8em; color:#999; border-top: #333333 solid 1px; border-bottom: #333333 solid 1px;  }
+.footer .box { display:block; margin:0 auto 25px;  text-align:left; padding:12.5px 0; font-size:11px; line-height:1.8em; color:#999; border-top: #333333 solid 1px; border-bottom: #333333 solid 1px;  }
+.footer .box br { display: none }
 .footer .box span { font-weight:100; color:#666; padding:0 5px; font-family:돋움 }
 .footer .box a:link,
 .footer .box a:active,

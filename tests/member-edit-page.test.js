@@ -6,6 +6,8 @@ const page = await readFile(new URL("../member-edit.html", import.meta.url), "ut
 const donationPage = await readFile(new URL("../donation.html", import.meta.url), "utf8");
 const donationReportsScript = await readFile(new URL("../js/donation-reports.js", import.meta.url), "utf8");
 const donationReportsCss = await readFile(new URL("../css/donation-reports.css", import.meta.url), "utf8");
+const commonCss = await readFile(new URL("../css/common.css", import.meta.url), "utf8");
+const styleCss = await readFile(new URL("../css/style.css", import.meta.url), "utf8");
 const editorScript = await readFile(new URL("../js/member-edit-page.js", import.meta.url), "utf8");
 const memberCallback = await readFile(new URL("../js/member-editor.js", import.meta.url), "utf8");
 const editorCss = await readFile(new URL("../css/member-edit.css", import.meta.url), "utf8");
@@ -56,6 +58,13 @@ test("dedicated profile page includes editable member fields and a return link",
     assert.match(page, /data-admin-view="donation-usage"[^>]*>기부금 활용실적/);
     assert.match(page, /data-admin-view="profiles"[^>]*>프로필 관리/);
     assert.match(page, /id="member-profile-delete"[^>]*>선택 구성원 삭제<\/button>/);
+});
+
+test("shared footer details use compact spacing and flow on one line", () => {
+    for (const stylesheet of [commonCss, styleCss]) {
+        assert.match(stylesheet, /\.footer \.box \{[^}]*padding:12\.5px 0/);
+        assert.match(stylesheet, /\.footer \.box br \{\s*display: none\s*\}/);
+    }
 });
 
 test("editor checks account permissions and uses the protected members update flow", () => {
