@@ -91,15 +91,14 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorScript, /deleteDonationUsageReport/);
     assert.match(donationPage, /donation-reports-list/);
     for (const id of [
-        "donation-report-preview-frame",
-        "donation-report-zoom-out",
-        "donation-report-zoom-in"
+        "donation-report-preview-frame"
     ]) {
         assert.match(donationPage, new RegExp(`id="${id}"`));
     }
     assert.match(donationReportsScript, /function selectReport\(/);
     assert.match(donationReportsScript, /\.order\("report_year", \{ ascending: false \}\)/);
-    assert.match(donationReportsScript, /zoomPercent = Math\.min\(250, zoomPercent \+ 25\)/);
+    assert.doesNotMatch(donationPage, /donation-report-zoom-(?:out|in)|aria-label="(?:축소|확대)"/);
+    assert.doesNotMatch(donationReportsScript, /zoomPercent|donation-report-zoom/);
     assert.doesNotMatch(donationPage, /선택된 파일 미리보기|이전 페이지|다음 페이지|>맞춤</);
     assert.ok(donationPage.indexOf('id="donation-reports-status"') < donationPage.indexOf('class="donation-reports-layout"'));
     assert.doesNotMatch(donationPage, /donation-report-download|파일 다운로드/);
@@ -107,7 +106,7 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(donationPage, /class="footer"/);
     assert.match(donationReportsScript, /from\("donation_usage_reports"\)/);
     assert.match(donationReportsScript, /donation-usage-reports/);
-    assert.match(donationReportsCss, /grid-template-columns: minmax\(160px, \.35fr\) minmax\(0, 2\.05fr\)/);
+    assert.match(donationReportsCss, /grid-template-columns: 140px minmax\(0, 760px\)/);
     assert.match(donationReportsCss, /donation-reports > p[^\n]*font-weight: 700/);
     assert.match(donationReportsCss, /donation-reports li a[^\n]*font-weight: 400/);
     assert.match(donationReportsCss, /ico_bullet\.svg/);

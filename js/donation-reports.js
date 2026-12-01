@@ -4,39 +4,22 @@ const status = document.querySelector("#donation-reports-status");
 const list = document.querySelector("#donation-reports-list");
 const previewFrame = document.querySelector("#donation-report-preview-frame");
 const previewEmpty = document.querySelector("#donation-report-preview-empty");
-const zoomOutButton = document.querySelector("#donation-report-zoom-out");
-const zoomInButton = document.querySelector("#donation-report-zoom-in");
 
 let selectedUrl = "";
-let zoomPercent = 100;
 
 function renderPreview() {
     if (!selectedUrl) return;
-    previewFrame.src = `${selectedUrl}#toolbar=1&navpanes=0&zoom=${zoomPercent}`;
+    previewFrame.src = `${selectedUrl}#toolbar=1&navpanes=0`;
     previewFrame.hidden = false;
     previewEmpty.hidden = true;
-    zoomOutButton.disabled = zoomPercent <= 50;
-    zoomInButton.disabled = zoomPercent >= 250;
 }
 
 function selectReport(report, url, selectedLink) {
     for (const link of list.querySelectorAll("a")) link.removeAttribute("aria-current");
     selectedLink.setAttribute("aria-current", "true");
     selectedUrl = url;
-    zoomPercent = 100;
     renderPreview();
 }
-
-zoomOutButton.addEventListener("click", () => {
-    if (!selectedUrl || zoomPercent <= 50) return;
-    zoomPercent = Math.max(50, zoomPercent - 25);
-    renderPreview();
-});
-zoomInButton.addEventListener("click", () => {
-    if (!selectedUrl || zoomPercent >= 250) return;
-    zoomPercent = Math.min(250, zoomPercent + 25);
-    renderPreview();
-});
 
 if (!supabase) {
     status.textContent = "기부금 활용실적을 불러오지 못했습니다.";
