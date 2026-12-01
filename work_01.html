@@ -57,7 +57,7 @@
 </script>
 
 
-<body id="nav">
+<body id="nav" class="research-activity-page">
     <div class="nav-wrap">
         <div class="nav">
             <div class="logo">
@@ -222,7 +222,7 @@
 
 
 <!--컨텐츠내용-->
-<div id="contents">
+    <div id="contents" class="research-activity-content">
     <!-- 3단 이미지 게시판 시작 -->
     <div id="info_box">
        
@@ -240,6 +240,10 @@
                     </div>
                 </div>
                 <div class="research-activity-public__attachment" id="research-activity-public-attachment" hidden>
+                    <div class="research-activity-public__pdf-tools" id="research-activity-public-pdf-tools" aria-label="PDF 미리보기 도구" hidden>
+                        <a id="research-activity-public-pdf-open" href="#" target="_blank" rel="noopener noreferrer">새 창에서 보기</a>
+                        <a id="research-activity-public-pdf-download" href="#" download>다운로드</a>
+                    </div>
                     <iframe id="research-activity-public-pdf" title="입법 분야 활동 PDF 미리보기" hidden></iframe>
                     <img id="research-activity-public-photo" alt="활동 사진 미리보기" hidden>
                 </div>

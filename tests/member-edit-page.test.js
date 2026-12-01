@@ -89,14 +89,14 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.match(legislativeActivitiesPage, /<h3 class="sub_title research-activity-public-heading">입법 분야 활동<\/h3>/);
     assert.doesNotMatch(legislativeActivitiesPage, /<h4>목록<\/h4>/);
     assert.doesNotMatch(legislativeActivitiesPage, /class="paging"/);
-    for (const id of ["research-activity-public-list", "research-activity-public-cover", "research-activity-public-title", "research-activity-public-content", "research-activity-public-pdf"]) {
+    for (const id of ["research-activity-public-list", "research-activity-public-cover", "research-activity-public-title", "research-activity-public-content", "research-activity-public-pdf", "research-activity-public-pdf-tools", "research-activity-public-pdf-open", "research-activity-public-pdf-download"]) {
         assert.match(legislativeActivitiesPage, new RegExp(`id="${id}"`));
     }
     assert.match(legislativeActivitiesPage, /src="\/js\/research-activities-public\.js"/);
     assert.match(publicResearchActivitiesScript, /\.from\("research_activities"\)/);
     assert.match(publicResearchActivitiesScript, /\.eq\("activity_field", "입법"\)/);
     assert.ok(publicResearchActivitiesScript.indexOf('.order("activity_date", { ascending: false })') < publicResearchActivitiesScript.indexOf('.order("display_order", { ascending: true })'));
-    assert.match(publicResearchActivitiesScript, /characters\.length > 25 \? `\$\{characters\.slice\(0, 24\)\.join\(""\)\}…`/);
+    assert.match(publicResearchActivitiesScript, /characters\.length > 20 \? `\$\{characters\.slice\(0, 19\)\.join\(""\)\}…`/);
     assert.match(publicResearchActivitiesScript, /button\.title = activity\.title/);
     assert.match(publicResearchActivitiesScript, /cover_image_path,title,content,attachment_path/);
     assert.match(editorScript, /DEFAULT_RESEARCH_ACTIVITY_ATTACHMENT_URL = "\/output\/pdf\/research-activity-default\.pdf"/);
@@ -105,12 +105,18 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.doesNotMatch(legislativeActivitiesPage, /id="research-activity-attachment"[^>]*required/);
     assert.equal(defaultResearchActivityPdf.subarray(0, 5).toString("ascii"), "%PDF-");
     assert.match(publicResearchActivitiesScript, /pdfPreview\.src = `\$\{attachmentUrl\}#toolbar=1&navpanes=0`/);
+    assert.match(publicResearchActivitiesScript, /pdfOpenLink\.href = attachmentUrl/);
+    assert.match(publicResearchActivitiesScript, /pdfDownloadLink\.href = attachmentUrl/);
     assert.match(legislativeActivitiesPage, /입법 분야 활동/);
     assert.match(commonCss, /\.sub_title\.research-activity-public-heading \{ color: #3059dc; font-size: 20px; font-weight: 700; \}/);
-    assert.match(commonCss, /research-activity-public \{ display: grid; grid-template-columns: 25fr 75fr;/);
+    assert.match(commonCss, /body\.research-activity-page \{ min-width: 0; \}/);
+    assert.match(commonCss, /research-activity-content#contents \{ width: calc\(100vw - 48px\); min-width: 0; max-width: 1200px; \}/);
+    assert.match(commonCss, /research-activity-public \{ display: grid; grid-template-columns: 280px minmax\(0, 1fr\);/);
+    assert.match(commonCss, /research-activity-public__list-panel \{ width: 280px; height: 520px;/);
     assert.match(commonCss, /research-activity-public__main \{ display: grid; grid-template-columns: 42fr 58fr;/);
     assert.match(commonCss, /research-activity-public__list-panel li::before \{[^}]*background: url\("\/images\/common\/ico_bullet\.svg"\)/);
     assert.match(commonCss, /research-activity-public__list-panel button \{[^}]*font-size: 18px/);
+    assert.match(commonCss, /research-activity-public__list-panel button:hover, \.research-activity-public__list-panel button\[aria-pressed="true"\] \{[^}]*text-decoration: none/);
     assert.match(commonCss, /research-activity-public__attachment iframe \{ display: block; width: 100%; height: min\(82vh, 960px\); border: 0; background: #f7f6f4;/);
     assert.match(commonCss, /research-activity-public__attachment iframe \{ height: 76vh; \}/);
 });

@@ -10,6 +10,9 @@ const content = document.querySelector("#research-activity-public-content");
 const attachment = document.querySelector("#research-activity-public-attachment");
 const pdfPreview = document.querySelector("#research-activity-public-pdf");
 const photoPreview = document.querySelector("#research-activity-public-photo");
+const pdfTools = document.querySelector("#research-activity-public-pdf-tools");
+const pdfOpenLink = document.querySelector("#research-activity-public-pdf-open");
+const pdfDownloadLink = document.querySelector("#research-activity-public-pdf-download");
 const DEFAULT_ATTACHMENT_URL = "/output/pdf/research-activity-default.pdf";
 
 function getPublicUrl(path) {
@@ -20,7 +23,7 @@ function getPublicUrl(path) {
 
 function getShortTitle(value) {
     const characters = Array.from(value || "");
-    return characters.length > 25 ? `${characters.slice(0, 24).join("")}…` : value;
+    return characters.length > 20 ? `${characters.slice(0, 19).join("")}…` : value;
 }
 
 function renderActivity(activity, selectedButton) {
@@ -34,12 +37,17 @@ function renderActivity(activity, selectedButton) {
     attachment.hidden = false;
     photoPreview.hidden = true;
     pdfPreview.hidden = true;
+    pdfTools.hidden = true;
 
     const attachmentPath = activity.attachment_path || DEFAULT_ATTACHMENT_URL;
     const attachmentUrl = getPublicUrl(attachmentPath);
     const filePath = attachmentPath.split(/[?#]/, 1)[0].toLowerCase();
     if (filePath.endsWith(".pdf")) {
         pdfPreview.src = `${attachmentUrl}#toolbar=1&navpanes=0`;
+        pdfOpenLink.href = attachmentUrl;
+        pdfDownloadLink.href = attachmentUrl;
+        pdfDownloadLink.download = `${activity.title}.pdf`;
+        pdfTools.hidden = false;
         pdfPreview.hidden = false;
     } else {
         photoPreview.src = attachmentUrl;
