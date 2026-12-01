@@ -68,7 +68,7 @@ test("shared footer details use compact spacing and flow on one line", () => {
         assert.match(stylesheet, /\.menu_bottom li a \{[^}]*color:#aaa/);
         assert.match(stylesheet, /\.footer \.copy \{[^}]*color:#aaa/);
     }
-    assert.match(donationPage, /<div class="box">[^<]*  대표 : 강호정  사업자등록번호/);
+    assert.match(donationPage, /<div class="box">[^<]*   대표 : 강호정   사업자등록번호/);
 });
 
 test("editor checks account permissions and uses the protected members update flow", () => {
