@@ -25,7 +25,7 @@ if (!supabase) {
                 : supabase.storage.from("donation-usage-reports").getPublicUrl(report.statement_pdf_path).data.publicUrl;
             link.target = "_blank";
             link.rel = "noopener noreferrer";
-            link.textContent = `${report.report_year}년 기부금 활용실적 명세서 (PDF)`;
+            link.textContent = `${report.report_year}년 기부금 활용실적`;
             item.append(link);
             list.append(item);
         }
