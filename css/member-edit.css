@@ -10,6 +10,7 @@ body { min-height: 100vh; background: #f7f6f4; color: #292624; }
 .member-edit-panel { margin-bottom: 18px; }
 .member-edit-login { margin-top: 18px; }
 .member-edit-login label, .member-profile-form label { display: block; margin: 18px 0 7px; font-weight: 700; }
+.member-profile-form label { font-size: 1.5em; }
 .member-edit-login__row { display: flex; gap: 10px; }
 .member-edit-login input, .member-profile-form input[type="text"], .member-profile-form input[type="email"], .member-profile-form input[type="file"], .member-profile-form select, .member-profile-form textarea { box-sizing: border-box; width: 100%; padding: 12px; color: inherit; background: #fff; border: 1px solid #d5cfca; border-radius: 4px; font: inherit; }
 .member-edit-login small, .member-profile-form small { display: block; margin-top: 7px; color: #756e69; }
@@ -20,11 +21,11 @@ body { min-height: 100vh; background: #f7f6f4; color: #292624; }
 .member-edit-button--secondary { margin-top: 14px; color: #444; background: #e8e5e3; }
 .member-edit-button--save { width: 100%; margin-top: 8px; }
 .member-profile-form label span { color: #756e69; font-size: 13px; font-weight: 400; }
-.member-profile-form .member-profile-admin { font-weight: 400; }
+.member-profile-form .member-profile-admin { font-size: 1em; font-weight: 400; }
 .member-profile-form textarea { resize: vertical; line-height: 1.6; }
 .member-profile-selector { padding-bottom: 0; }
 .member-profile-list-window { box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 144px; overflow: hidden; border: 1px solid #d5cfca; border-radius: 4px; background: #fff; }
-.member-profile-list-window__item { box-sizing: border-box; display: flex; flex: 1 1 0; align-items: center; min-height: 0; padding: 0 14px; border-bottom: 1px solid #eee9e5; color: inherit; cursor: pointer; font-size: 1.5em; }
+.member-profile-list-window__item { box-sizing: border-box; display: flex; flex: 1 1 0; align-items: center; min-height: 0; padding: 0 14px; border-bottom: 1px solid #eee9e5; color: inherit; cursor: pointer; font-size: 1em; }
 .member-profile-list-window__item:last-child { border-bottom: 0; }
 .member-profile-list-window__item:hover { background: #f7f3f0; }
 .member-profile-list-window__item[aria-selected="true"] { background: #f2e9e4; color: #54392d; font-weight: 700; outline: 2px solid #9a6c58; outline-offset: -2px; }
@@ -34,7 +35,7 @@ body { min-height: 100vh; background: #f7f6f4; color: #292624; }
 .member-profile-order .member-edit-button { flex: 1; }
 #member-profile-move-up { font-weight: 700; }
 #member-profile-photo::file-selector-button { font: inherit; font-weight: 700; }
-.member-profile-selector label { margin-top: 0; font-weight: 700; }
+.member-profile-selector label { margin-top: 0; font-size: 1.5em; font-weight: 700; }
 .member-profile-photo { display: block; width: 112px; height: 112px; margin-top: 12px; object-fit: cover; border-radius: 50%; }
 .member-profile-message { min-height: 1.6em; margin: 14px 0 4px; color: #625d59; }
 .member-edit-account-actions { display: flex; justify-content: center; }
