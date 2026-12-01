@@ -130,7 +130,13 @@
                 <input id="research-activity-date" name="activity_date" type="date" required>
 
                 <label for="research-activity-field">분야</label>
-                <input id="research-activity-field" name="activity_field" type="text" maxlength="120" required>
+                <select id="research-activity-field" name="activity_field" required>
+                    <option value="" selected disabled>분야를 선택해 주세요</option>
+                    <option value="입법">입법</option>
+                    <option value="교육">교육</option>
+                    <option value="연구">연구</option>
+                    <option value="기타">기타</option>
+                </select>
 
                 <label for="research-activity-cover">첫 페이지 이미지</label>
                 <input id="research-activity-cover" name="cover_image" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif" required>

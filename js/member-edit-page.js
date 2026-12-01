@@ -202,6 +202,7 @@ const RESEARCH_ACTIVITY_MIME_BY_EXTENSION = new Map([
 ]);
 const RESEARCH_ACTIVITY_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 const RESEARCH_ACTIVITY_FILE_TYPES = new Set(["application/pdf", ...RESEARCH_ACTIVITY_IMAGE_TYPES]);
+const RESEARCH_ACTIVITY_FIELDS = new Set(["입법", "교육", "연구", "기타"]);
 const RESEARCH_ACTIVITY_MAX_FILE_SIZE = 20 * 1024 * 1024;
 
 function getResearchActivityFileMime(file, allowedTypes) {
@@ -343,8 +344,12 @@ researchActivityForm.addEventListener("submit", async event => {
         researchActivityStatus.textContent = "일자를 YYYY-MM-DD 형식으로 입력해 주세요.";
         return;
     }
-    if (!researchActivityField.value.trim() || !researchActivityTitle.value.trim() || !researchActivityContent.value.trim()) {
-        researchActivityStatus.textContent = "분야, 제목, 내용을 입력해 주세요.";
+    if (!RESEARCH_ACTIVITY_FIELDS.has(researchActivityField.value)) {
+        researchActivityStatus.textContent = "분야를 입법, 교육, 연구, 기타 중에서 선택해 주세요.";
+        return;
+    }
+    if (!researchActivityTitle.value.trim() || !researchActivityContent.value.trim()) {
+        researchActivityStatus.textContent = "제목과 내용을 입력해 주세요.";
         return;
     }
     if (coverFile && !getResearchActivityFileMime(coverFile, RESEARCH_ACTIVITY_IMAGE_TYPES)) {

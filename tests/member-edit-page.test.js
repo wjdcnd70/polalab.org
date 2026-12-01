@@ -71,6 +71,8 @@ test("dedicated profile page includes editable member fields and a return link",
     assert.match(page, /data-admin-view="profiles"[^>]*>프로필/);
     assert.ok(page.indexOf('data-admin-view="research-activities"') < page.indexOf('data-admin-view="donation-usage"'));
     assert.ok(page.indexOf('data-admin-view="donation-usage"') < page.indexOf('data-admin-view="profiles"'));
+    assert.match(page, /<select id="research-activity-field"[^>]*>[\s\S]*<option value="입법">입법<\/option>[\s\S]*<option value="교육">교육<\/option>[\s\S]*<option value="연구">연구<\/option>[\s\S]*<option value="기타">기타<\/option>/);
+    assert.match(editorScript, /RESEARCH_ACTIVITY_FIELDS = new Set\(\["입법", "교육", "연구", "기타"\]\)/);
     assert.match(page, /id="member-profile-delete"[^>]*>선택 구성원 삭제<\/button>/);
 });
 

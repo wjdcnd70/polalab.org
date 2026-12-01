@@ -23,7 +23,7 @@ body { min-height: 100vh; background: #f7f6f4; color: #292624; }
 .donation-usage-delete:hover { border-color: #9a6c58; }
 .research-activity-form { display: grid; gap: 8px; margin: 0 0 20px; padding: 20px; background: #f7f6f4; border-radius: 6px; }
 .research-activity-form label { margin-top: 8px; font-weight: 700; }
-.research-activity-form input, .research-activity-form textarea { box-sizing: border-box; width: 100%; padding: 10px; border: 1px solid #d5cfca; border-radius: 4px; font: inherit; }
+.research-activity-form input, .research-activity-form select, .research-activity-form textarea { box-sizing: border-box; width: 100%; padding: 10px; border: 1px solid #d5cfca; border-radius: 4px; font: inherit; }
 .research-activity-form textarea { resize: vertical; line-height: 1.6; }
 .research-activity-form small { color: #756e69; }
 .research-activity-form__actions { display: flex; gap: 10px; }
