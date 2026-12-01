@@ -12,7 +12,7 @@ let zoomPercent = 100;
 
 function renderPreview() {
     if (!selectedUrl) return;
-    previewFrame.src = `${selectedUrl}#toolbar=0&navpanes=0&zoom=${zoomPercent}`;
+    previewFrame.src = `${selectedUrl}#toolbar=1&navpanes=0&zoom=${zoomPercent}`;
     previewFrame.hidden = false;
     previewEmpty.hidden = true;
     zoomOutButton.disabled = zoomPercent <= 50;
@@ -51,7 +51,10 @@ if (!supabase) {
     } else if (!data?.length) {
         status.textContent = "공개된 기부금 활용실적 명세서가 없습니다.";
     } else {
-        status.textContent = "공익법인법에 따라, 사단법인 정책법령연구소의 해당 연도 연간 기부금 모금액 및 활용실적 명세서를 공개합니다.";
+        status.replaceChildren();
+        const legalNotice = document.createElement("strong");
+        legalNotice.textContent = "공익법인법에 따라, 사단법인 정책법령연구소의 해당 연도 연간 기부금 모금액 및 활용실적 명세서를 공개합니다.";
+        status.append(legalNotice);
         for (const report of data) {
             const item = document.createElement("li");
             const link = document.createElement("a");
