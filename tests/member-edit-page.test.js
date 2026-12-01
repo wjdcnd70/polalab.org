@@ -87,6 +87,7 @@ test("homepage refresh focuses the first top-level menu", () => {
 
 test("legislative activity info reads only legislative records and shows selected details", () => {
     assert.match(legislativeActivitiesPage, /<h3 class="sub_title research-activity-public-heading">입법 분야 활동<\/h3>/);
+    assert.doesNotMatch(legislativeActivitiesPage, /<h4>목록<\/h4>/);
     assert.doesNotMatch(legislativeActivitiesPage, /class="paging"/);
     for (const id of ["research-activity-public-list", "research-activity-public-cover", "research-activity-public-title", "research-activity-public-content", "research-activity-public-pdf"]) {
         assert.match(legislativeActivitiesPage, new RegExp(`id="${id}"`));
@@ -105,7 +106,7 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.equal(defaultResearchActivityPdf.subarray(0, 5).toString("ascii"), "%PDF-");
     assert.match(publicResearchActivitiesScript, /pdfPreview\.src = `\$\{attachmentUrl\}#toolbar=1&navpanes=0`/);
     assert.match(legislativeActivitiesPage, /입법 분야 활동/);
-    assert.match(commonCss, /\.sub_title\.research-activity-public-heading \{ color: #3059dc; font-size: 20px; \}/);
+    assert.match(commonCss, /\.sub_title\.research-activity-public-heading \{ color: #3059dc; font-size: 20px; font-weight: 700; \}/);
     assert.match(commonCss, /research-activity-public \{ display: grid; grid-template-columns: 25fr 75fr;/);
     assert.match(commonCss, /research-activity-public__main \{ display: grid; grid-template-columns: 42fr 58fr;/);
     assert.match(commonCss, /research-activity-public__list-panel li::before \{[^}]*background: url\("\/images\/common\/ico_bullet\.svg"\)/);
