@@ -23,6 +23,7 @@ body { min-height: 100vh; background: #f7f6f4; color: #292624; }
 .member-profile-selector { padding-bottom: 12px; border-bottom: 1px solid #eee9e5; }
 .member-profile-order { display: flex; gap: 8px; margin-top: 10px; }
 .member-profile-order .member-edit-button { flex: 1; }
+.member-profile-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .member-profile-selector label { margin-top: 0; }
 .member-profile-photo { display: block; width: 112px; height: 112px; margin-top: 12px; object-fit: cover; border-radius: 50%; }
 .member-profile-message { min-height: 1.6em; margin: 14px 0 4px; color: #625d59; }
