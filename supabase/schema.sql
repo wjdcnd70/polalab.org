@@ -21,9 +21,15 @@ create table if not exists public.member_contacts (
     email text not null
 );
 
+create table if not exists public.donation_usage_reports (
+    report_year smallint primary key check (report_year between 1900 and 9999),
+    statement_pdf_path text not null check (right(lower(statement_pdf_path), 4) = '.pdf')
+);
+
 alter table public.members enable row level security;
 alter table public.member_access enable row level security;
 alter table public.member_contacts enable row level security;
+alter table public.donation_usage_reports enable row level security;
 
 create or replace function public.is_member_admin()
 returns boolean
@@ -130,6 +136,16 @@ drop policy if exists "Public can read member profiles" on public.members;
 create policy "Public can read member profiles"
     on public.members for select to anon, authenticated using (true);
 
+drop policy if exists "Public can read donation usage reports" on public.donation_usage_reports;
+create policy "Public can read donation usage reports"
+    on public.donation_usage_reports for select to anon, authenticated using (true);
+
+drop policy if exists "Admins can manage donation usage reports" on public.donation_usage_reports;
+create policy "Admins can manage donation usage reports"
+    on public.donation_usage_reports for all to authenticated
+    using (public.is_member_admin())
+    with check (public.is_member_admin());
+
 drop policy if exists "Members and admins can update allowed profiles" on public.members;
 create policy "Members and admins can update allowed profiles"
     on public.members for update to authenticated
@@ -154,11 +170,15 @@ revoke all on public.member_access from anon, authenticated;
 grant select (user_id, member_id, is_admin) on public.member_access to authenticated;
 grant update (is_admin) on public.member_access to authenticated;
 revoke all on public.member_contacts from anon, authenticated;
+revoke all on public.donation_usage_reports from anon, authenticated;
+grant select on public.donation_usage_reports to anon, authenticated;
+grant insert, update, delete on public.donation_usage_reports to authenticated;
 
 -- The server-side Pages Function uses the service_role key for admin profile management.
 grant select, insert, update, delete on public.members to service_role;
 grant select, insert, update, delete on public.member_access to service_role;
 grant select, insert, update, delete on public.member_contacts to service_role;
+grant select, insert, update, delete on public.donation_usage_reports to service_role;
 
 create or replace function public.guard_member_order_change()
 returns trigger
