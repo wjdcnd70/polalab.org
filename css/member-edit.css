@@ -35,7 +35,8 @@ body { min-height: 100vh; background: #f7f6f4; color: #292624; }
 .member-profile-order .member-edit-button { flex: 1; }
 #member-profile-move-up { font-weight: 700; }
 #member-profile-move-up:disabled { opacity: 1; cursor: not-allowed; }
-#member-profile-photo::file-selector-button { font: inherit; font-weight: 700; }
+#member-profile-photo::file-selector-button { padding: 12px 18px; border: 0; border-radius: 4px; color: #444; background: #e8e5e3; cursor: pointer; font: inherit; font-weight: 700; }
+#member-profile-photo::file-selector-button:hover { background: #d7d3d1; }
 .member-profile-selector label { margin-top: 0; font-size: 1.2em; font-weight: 700; }
 .member-profile-selector__hint { margin-left: 8px; color: #756e69; font-size: .72em; font-weight: 400; white-space: nowrap; }
 .member-profile-photo { display: block; width: 112px; height: 112px; margin-top: 12px; object-fit: cover; border-radius: 50%; }
