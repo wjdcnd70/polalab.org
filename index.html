@@ -79,7 +79,7 @@
           
           <ul class="mainmenu">
                 <div class="dropdown">
-                    <li class="dropbtn" onclick="window.location.href='company.html'">연구소 소개</li>
+                    <li class="dropbtn" tabindex="0" onclick="window.location.href='company.html'">연구소 소개</li>
                     <div class="dropdown-content">
                         <a href="company.html">소개 및 설립취지</a>
                         <a href="greeting.html">이사장 인사말</a>
@@ -572,6 +572,15 @@
             }
         }
     });
+</script>
+<script>
+    const firstHomeMenu = document.querySelector(".nav-wrap .mainmenu .dropdown > .dropbtn");
+    if (firstHomeMenu) {
+        firstHomeMenu.addEventListener("keydown", event => {
+            if (event.key === "Enter") firstHomeMenu.click();
+        });
+        requestAnimationFrame(() => firstHomeMenu.focus());
+    }
 </script>
 
 

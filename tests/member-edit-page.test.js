@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const page = await readFile(new URL("../member-edit.html", import.meta.url), "utf8");
+const homePage = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const donationPage = await readFile(new URL("../donation.html", import.meta.url), "utf8");
 const donationReportsScript = await readFile(new URL("../js/donation-reports.js", import.meta.url), "utf8");
 const donationReportsCss = await readFile(new URL("../css/donation-reports.css", import.meta.url), "utf8");
@@ -74,6 +75,11 @@ test("dedicated profile page includes editable member fields and a return link",
     assert.match(page, /<select id="research-activity-field"[^>]*>[\s\S]*<option value="입법">입법<\/option>[\s\S]*<option value="교육">교육<\/option>[\s\S]*<option value="연구">연구<\/option>[\s\S]*<option value="기타">기타<\/option>/);
     assert.match(editorScript, /RESEARCH_ACTIVITY_FIELDS = new Set\(\["입법", "교육", "연구", "기타"\]\)/);
     assert.match(page, /id="member-profile-delete"[^>]*>선택 구성원 삭제<\/button>/);
+});
+
+test("homepage refresh focuses the first top-level menu", () => {
+    assert.match(homePage, /<li class="dropbtn" tabindex="0" onclick="window\.location\.href='company\.html'">연구소 소개<\/li>/);
+    assert.match(homePage, /firstHomeMenu\.addEventListener\("keydown"[\s\S]*?event\.key === "Enter"[\s\S]*?firstHomeMenu\.click\(\)[\s\S]*?requestAnimationFrame\(\(\) => firstHomeMenu\.focus\(\)\)/);
 });
 
 test("shared footer details use compact spacing and flow on one line", () => {
