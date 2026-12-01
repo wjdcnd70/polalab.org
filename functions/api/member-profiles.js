@@ -39,7 +39,10 @@ async function authorizeAdmin(request, config) {
 
     const query = new URLSearchParams({ user_id: `eq.${user.id}`, is_admin: "eq.true", select: "user_id" });
     const { response, data } = await supabaseRequest(config, `/rest/v1/member_access?${query}`);
-    if (!response.ok) return { error: respond({ error: "관리자 권한을 확인하지 못했습니다." }, 500) };
+    if (!response.ok) {
+        const reason = [data?.code, data?.message].filter(Boolean).join(" · ") || `HTTP ${response.status}`;
+        return { error: respond({ error: `관리자 권한을 확인하지 못했습니다. Supabase 응답: ${reason}` }, 500) };
+    }
     if (!data?.length) return { error: respond({ error: "관리자만 구성원 목록을 관리할 수 있습니다." }, 403) };
     return { user, token };
 }
