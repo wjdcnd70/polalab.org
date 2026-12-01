@@ -87,6 +87,7 @@ test("homepage refresh focuses the first top-level menu", () => {
 
 test("legislative activity info reads only legislative records and shows selected details", () => {
     assert.match(legislativeActivitiesPage, /<h3 class="sub_title research-activity-public-heading">입법 분야 활동<\/h3>/);
+    assert.match(legislativeActivitiesPage, /<div class="sub_nav work-activity-field-nav">/);
     assert.doesNotMatch(legislativeActivitiesPage, /<h4>목록<\/h4>/);
     assert.doesNotMatch(legislativeActivitiesPage, /class="paging"/);
     for (const id of ["research-activity-public-list", "research-activity-public-cover", "research-activity-public-title", "research-activity-public-content", "research-activity-public-pdf", "research-activity-public-pdf-tools", "research-activity-public-pdf-open", "research-activity-public-pdf-download"]) {
@@ -111,8 +112,9 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.match(commonCss, /\.sub_title\.research-activity-public-heading \{ color: #3059dc; font-size: 20px; font-weight: 700; \}/);
     assert.match(commonCss, /body\.research-activity-page \{ min-width: 0; \}/);
     assert.match(commonCss, /research-activity-content#contents \{ width: calc\(100vw - 48px\); min-width: 0; max-width: 1200px; \}/);
-    assert.match(commonCss, /#contents\.research-activity-content #research-activity-public \{ display: grid; grid-template-columns: 280px minmax\(0, 1fr\);/);
-    assert.match(commonCss, /#contents\.research-activity-content #research-activity-public \.research-activity-public__list-panel \{ flex: 0 0 280px; width: 280px; min-width: 280px; max-width: 280px; height: 520px; min-height: 520px; max-height: 520px;/);
+    assert.match(commonCss, /\.sub_nav\.work-activity-field-nav \{ width: 180px; height: 280px; padding: 10px 20px;/);
+    assert.match(commonCss, /#contents\.research-activity-content #research-activity-public \{ display: grid; grid-template-columns: minmax\(0, 25fr\) minmax\(0, 75fr\);/);
+    assert.match(commonCss, /#contents\.research-activity-content #research-activity-public \.research-activity-public__list-panel \{ min-width: 0; max-width: none; height: auto;/);
     assert.match(commonCss, /research-activity-public__main \{ display: grid; grid-template-columns: 42fr 58fr;/);
     assert.match(commonCss, /research-activity-public__list-panel li::before \{[^}]*background: url\("\/images\/common\/ico_bullet\.svg"\)/);
     assert.match(commonCss, /research-activity-public__list-panel button \{[^}]*font-size: 18px/);
