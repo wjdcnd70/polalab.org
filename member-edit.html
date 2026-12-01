@@ -104,6 +104,18 @@
             </div>
         </section>
 
+        <nav id="member-admin-menu" class="member-admin-menu" aria-label="관리 메뉴" hidden>
+            <button class="member-admin-menu__item" type="button" data-admin-view="donation-usage" aria-pressed="false">기부금 활용실적</button>
+            <button class="member-admin-menu__item" type="button" data-admin-view="profiles" aria-pressed="true">프로필 관리</button>
+        </nav>
+
+        <section id="member-admin-donation-view" class="member-admin-view" aria-label="기부금 활용실적" hidden>
+            <h2>기부금 활용실적</h2>
+            <p id="donation-usage-status" class="member-edit-status" role="status" aria-live="polite">기부금 활용실적을 불러오고 있습니다.</p>
+            <ul id="donation-usage-list" class="donation-usage-list"></ul>
+        </section>
+
+        <div id="member-admin-profile-view">
         <section id="member-profile-management" class="member-profile-management" aria-label="프로필 관리" hidden>
             <div id="member-profile-selector-wrap" class="member-profile-selector" hidden>
                 <label id="member-profile-selector-label">함께하는 사람들 <span class="member-profile-selector__hint">목록 이동: ↑/↓ · PgUp/PgDn</span></label>
@@ -144,6 +156,7 @@
             <button id="member-profile-save" class="member-edit-button member-edit-button--save" type="submit">변경 내용 저장</button>
             </form>
         </section>
+        </div>
 
         <p class="member-edit-help"><a href="/member.html">함께하는 사람들 페이지로 돌아가기</a></p>
     </main>

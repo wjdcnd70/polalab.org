@@ -13,6 +13,7 @@ const memberMigration = await readFile(new URL("../supabase/migrations/20261130_
 const adminFlagMigration = await readFile(new URL("../supabase/migrations/20261130_member_admin_flag_policy.sql", import.meta.url), "utf8");
 const serviceRoleMigration = await readFile(new URL("../supabase/migrations/20261201_grant_member_profile_service_role.sql", import.meta.url), "utf8");
 const contactMigration = await readFile(new URL("../supabase/migrations/20261201_member_contacts.sql", import.meta.url), "utf8");
+const donationReportsMigration = await readFile(new URL("../supabase/migrations/20261201_donation_usage_reports.sql", import.meta.url), "utf8");
 const moveFunction = editorScript.match(/async function moveSelectedProfile[\s\S]*?\n}\n/)?.[0] || "";
 
 test("dedicated profile page includes editable member fields and a return link", () => {
@@ -23,6 +24,11 @@ test("dedicated profile page includes editable member fields and a return link",
     assert.doesNotMatch(page, /구성원 관리|초대 요청|member-invite|invite-request/);
     for (const id of [
         "member-edit-login",
+        "member-admin-menu",
+        "member-admin-donation-view",
+        "member-admin-profile-view",
+        "donation-usage-status",
+        "donation-usage-list",
         "member-profile-form",
         "member-profile-selector",
         "member-profile-email",
@@ -40,6 +46,8 @@ test("dedicated profile page includes editable member fields and a return link",
         assert.match(page, new RegExp(`id="${id}"`));
     }
     assert.match(page, /href="\/member\.html"/);
+    assert.match(page, /data-admin-view="donation-usage"[^>]*>기부금 활용실적/);
+    assert.match(page, /data-admin-view="profiles"[^>]*>프로필 관리/);
     assert.match(page, /id="member-profile-delete"[^>]*>선택 구성원 삭제<\/button>/);
 });
 
@@ -69,6 +77,10 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorScript, /profileForm\.elements\.role\.value = ""/);
     assert.match(editorScript, /const role = profileForm\.elements\.role\.value\.trim\(\)/);
     assert.match(editorScript, /초대 메일은 보내지 않았습니다/);
+    assert.match(editorScript, /async function showAdminView\(view\)/);
+    assert.match(editorScript, /if \(!access\?\.is_admin\) return/);
+    assert.match(editorScript, /from\("donation_usage_reports"\)/);
+    assert.match(editorScript, /from\("donation-usage-reports"\)/);
     assert.match(editorScript, /validate_only: true/);
     assert.match(editorScript, /polalabMemberSelectedProfileId/);
     assert.match(editorScript, /requestAnimationFrame\(\(\) => profileListWindow\.querySelector/);
@@ -80,6 +92,10 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(contactMigration, /enable row level security/i);
     assert.match(contactMigration, /revoke all on public\.member_contacts from anon, authenticated/i);
     assert.match(contactMigration, /grant select, insert, update, delete on public\.member_contacts to service_role/i);
+    assert.match(donationReportsMigration, /report_year smallint primary key/i);
+    assert.match(donationReportsMigration, /statement_pdf_path text not null/i);
+    assert.match(donationReportsMigration, /Public can read donation usage reports/);
+    assert.match(donationReportsMigration, /Admins can manage donation usage reports/);
     assert.match(profileApi, /sort_order\.desc&limit=1/);
     assert.match(profileApi, /어드민 권한이 있는 구성원은 삭제할 수 없습니다/);
     assert.ok(editorScript.indexOf("validate_only: true") < editorScript.indexOf(".update(payload)"));

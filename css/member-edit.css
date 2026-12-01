@@ -6,6 +6,15 @@ body { min-height: 100vh; background: #f7f6f4; color: #292624; }
 .member-edit-heading h1 { margin-bottom: 10px; font-size: clamp(28px, 5vw, 38px); }
 .member-edit-heading span, .member-edit-status, .member-edit-help { color: #625d59; line-height: 1.7; }
 .member-edit-panel, .member-profile-management { padding: 26px; background: #fff; border: 1px solid #e7e2df; border-radius: 8px; box-shadow: 0 8px 24px rgba(40, 30, 20, .04); }
+.member-admin-menu { display: flex; gap: 8px; margin: 18px 0; padding: 8px; background: #eeeae7; border-radius: 6px; }
+.member-admin-menu__item { flex: 1; min-height: 44px; border: 0; border-radius: 4px; color: #514943; background: transparent; cursor: pointer; font: inherit; font-weight: 600; }
+.member-admin-menu__item[aria-pressed="true"] { color: #fff; background: #9a6c58; }
+.member-admin-menu__item:focus-visible { outline: 2px solid #76503f; outline-offset: 2px; }
+.member-admin-view { padding: 26px; background: #fff; border: 1px solid #e7e2df; border-radius: 8px; box-shadow: 0 8px 24px rgba(40, 30, 20, .04); }
+.member-admin-view h2 { margin: 0 0 18px; font-size: 1.3em; }
+.donation-usage-list { margin: 0; padding: 0; list-style: none; }
+.donation-usage-list li { padding: 14px 0; border-top: 1px solid #eee9e5; }
+.donation-usage-list a { color: #76503f; font-weight: 700; text-underline-offset: 3px; }
 .member-profile-form { margin: 0; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
 .member-edit-panel { margin-bottom: 18px; }
 .member-edit-login { margin-top: 18px; }
@@ -46,4 +55,4 @@ body { min-height: 100vh; background: #f7f6f4; color: #292624; }
 .member-edit-account-actions { display: flex; justify-content: center; }
 .member-edit-help { margin-top: 24px; font-size: 14px; text-align: center; }
 [hidden] { display: none !important; }
-@media (max-width: 600px) { .member-edit-main { margin-top: 38px; } .member-edit-panel, .member-profile-management { padding: 20px 16px; } .member-edit-login__row { flex-direction: column; } .member-edit-button { width: 100%; } .member-edit-button--secondary { width: auto; } .member-profile-order { flex-direction: column; } }
+@media (max-width: 600px) { .member-edit-main { margin-top: 38px; } .member-edit-panel, .member-profile-management, .member-admin-view { padding: 20px 16px; } .member-admin-menu { gap: 4px; padding: 5px; } .member-admin-menu__item { padding: 8px 4px; font-size: .92em; } .member-edit-login__row { flex-direction: column; } .member-edit-button { width: 100%; } .member-edit-button--secondary { width: auto; } .member-profile-order { flex-direction: column; } }

@@ -21,6 +21,12 @@ const moveDownButton = document.querySelector("#member-profile-move-down");
 const saveButton = document.querySelector("#member-profile-save");
 const photoPreview = document.querySelector("#member-profile-photo-preview");
 const message = document.querySelector("#member-profile-message");
+const adminMenu = document.querySelector("#member-admin-menu");
+const adminProfileView = document.querySelector("#member-admin-profile-view");
+const adminDonationView = document.querySelector("#member-admin-donation-view");
+const donationUsageStatus = document.querySelector("#donation-usage-status");
+const donationUsageList = document.querySelector("#donation-usage-list");
+const adminMenuButtons = [...document.querySelectorAll("[data-admin-view]")];
 
 let profiles = [];
 let activeProfile = null;
@@ -38,6 +44,49 @@ function setStatus(value) {
 
 function canEdit() {
     return Boolean(access?.is_admin || access?.member_id);
+}
+
+async function showAdminView(view) {
+    if (!access?.is_admin) return;
+    const showDonationUsage = view === "donation-usage";
+    adminMenu.hidden = false;
+    adminProfileView.hidden = showDonationUsage;
+    adminDonationView.hidden = !showDonationUsage;
+    for (const button of adminMenuButtons) {
+        button.setAttribute("aria-pressed", String(button.dataset.adminView === view));
+    }
+    if (showDonationUsage) await loadDonationUsageReports();
+}
+
+async function loadDonationUsageReports() {
+    donationUsageStatus.textContent = "기부금 활용실적을 불러오고 있습니다.";
+    donationUsageList.replaceChildren();
+    const { data, error } = await supabase
+        .from("donation_usage_reports")
+        .select("report_year,statement_pdf_path")
+        .order("report_year", { ascending: false });
+    if (error) {
+        donationUsageStatus.textContent = `기부금 활용실적을 불러오지 못했습니다: ${error.message}`;
+        return;
+    }
+    if (!data?.length) {
+        donationUsageStatus.textContent = "등록된 기부금 활용실적이 없습니다.";
+        return;
+    }
+
+    donationUsageStatus.textContent = "연도를 선택해 PDF 명세서를 열 수 있습니다.";
+    for (const report of data) {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = /^https?:\/\//i.test(report.statement_pdf_path)
+            ? report.statement_pdf_path
+            : supabase.storage.from("donation-usage-reports").getPublicUrl(report.statement_pdf_path).data.publicUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = `${report.report_year}년 기부금 활용실적 PDF`;
+        item.append(link);
+        donationUsageList.append(item);
+    }
 }
 
 function getRememberedProfileId() {
@@ -228,7 +277,10 @@ async function loadEditor() {
     }
     creatingProfile = false;
     renderProfiles();
-    if (access.is_admin) requestAnimationFrame(() => profileListWindow.querySelector('[aria-selected="true"]')?.focus());
+    if (access.is_admin) {
+        await showAdminView("profiles");
+        requestAnimationFrame(() => profileListWindow.querySelector('[aria-selected="true"]')?.focus());
+    }
 }
 
 async function updateSession(session) {
@@ -236,6 +288,9 @@ async function updateSession(session) {
     access = null;
     profileManagement.hidden = true;
     profileForm.hidden = true;
+    adminMenu.hidden = true;
+    adminProfileView.hidden = false;
+    adminDonationView.hidden = true;
     addButton.hidden = true;
     logoutButton.hidden = !activeUser;
 
@@ -255,6 +310,10 @@ async function updateSession(session) {
         loginForm.hidden = true;
         setStatus("보안을 위해 지정된 네트워크에서만 구성원 로그인을 시작할 수 있습니다.");
     }
+}
+
+for (const button of adminMenuButtons) {
+    button.addEventListener("click", () => showAdminView(button.dataset.adminView));
 }
 
 async function checkLoginAllowed() {
