@@ -216,7 +216,7 @@
 <div class="line_box">&nbsp;</div>
 
 
-<h3 class="sub_title">활동정보</h3>
+<h3 class="sub_title">입법 분야 활동</h3>
 
 
 
@@ -226,61 +226,26 @@
     <!-- 3단 이미지 게시판 시작 -->
     <div id="info_box">
        
-        <!-- 관리자만 보이는부분 -->
-                
-        <!--  공지사항 리스트 -->
-        <div class="section_newslist_3rd work-activity-title-list">
-            <ul>
-                                <li>
-                    <a href="view.html?idx=47">
-                        <div class="section_info">
-                            <p class="section_title">2025년 경찰청 「사기범죄자 신상공개 제도에 관한 연구」연구용역 수행</p>
-                        </div>
-                    </a>
-                </li>
-                <li>
-                    <a href="view.html?idx=46">
-                        <div class="section_info">
-                            <p class="section_title">2025년 법무부「외국인의 한글성명 병기 필요성에 관한 연구」연구용역 수행</p>
-                        </div>
-                    </a>
-                </li>
-                <li>
-                    <a href="view.html?idx=43">
-                        <div class="section_info">
-                            <p class="section_title">2025년 법제처 「과도한 영업정지처분 부담 완화를 위한  법령 정비방안」연구용역 수행</p>
-                        </div>
-                    </a>
-                </li>
-                <li>
-                    <a href="view.html?idx=36">
-                        <div class="section_info">
-                            <p class="section_title">2024년 국세청 「조세법상 채무의 효율적인 검증·관리방안 연구」연구용역 수행</p>
-                        </div>
-                    </a>
-                </li>
-                <li>
-                    <a href="view.html?idx=28">
-                        <div class="section_info">
-                            <p class="section_title">2022년 공정거래위원회 「전속고발권 및 고발요청제도 개선방안에 관한 연구」수행</p>
-                        </div>
-                    </a>
-                </li>
-
-
-            </ul>
+        <p id="research-activity-public-status" class="research-activity-public__status" role="status" aria-live="polite">입법 분야 활동을 불러오고 있습니다.</p>
+        <div class="research-activity-public" id="research-activity-public" hidden>
+            <aside class="research-activity-public__list-panel" aria-label="입법 분야 활동 목록">
+                <h4>목록</h4>
+                <ul id="research-activity-public-list"></ul>
+            </aside>
+            <div class="research-activity-public__detail" id="research-activity-public-detail" hidden>
+                <div class="research-activity-public__main">
+                    <img id="research-activity-public-cover" alt="">
+                    <div class="research-activity-public__text">
+                        <h4 id="research-activity-public-title"></h4>
+                        <p id="research-activity-public-content"></p>
+                    </div>
+                </div>
+                <div class="research-activity-public__attachment" id="research-activity-public-attachment" hidden>
+                    <iframe id="research-activity-public-pdf" title="입법 분야 활동 PDF 미리보기" hidden></iframe>
+                    <img id="research-activity-public-photo" alt="활동 사진 미리보기" hidden>
+                </div>
+            </div>
         </div>
-        <div class="paging">
-    <div class="paging_align">
-        <a href="work_01.html?page=1"  class="paging_arrow_left"></a><a href="work_01.html?page=1" class="active">1</a><a href="work_01.html?page=1"  class="paging_arrow_right"> </a>    </div>
-</div>
-
-
-
-
-
-
-        <!--  공지사항 리스트 // -->
     </div>
 </div>
 
@@ -344,6 +309,7 @@
 </div>
 <!--하단 정보 끝-->
     <script type="module" src="/js/member-login-menu.js"></script>
+    <script type="module" src="/js/research-activities-public.js"></script>
 </body>
 <script>
     $(function() {

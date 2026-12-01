@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node --check functions/api/member-login-access.js && node --check functions/api/member-profiles.js && node --check js/member-editor.js && node --check js/member-edit-page.js && node --check js/member-session-timeout.js && node --check js/member-login-menu.js && node --check js/member-home.js && node --check js/donation-reports.js && node --check js/supabase-client.js && node --check js/supabase-config.js && node --check tests/member-login-access.test.js && node --check tests/member-profile-api.test.js && node --check tests/member-login-ui.test.js && node --check tests/member-edit-page.test.js"
+    "check": "node --check functions/api/member-login-access.js && node --check functions/api/member-profiles.js && node --check js/member-editor.js && node --check js/member-edit-page.js && node --check js/member-session-timeout.js && node --check js/member-login-menu.js && node --check js/member-home.js && node --check js/donation-reports.js && node --check js/research-activities-public.js && node --check js/supabase-client.js && node --check js/supabase-config.js && node --check tests/member-login-access.test.js && node --check tests/member-profile-api.test.js && node --check tests/member-login-ui.test.js && node --check tests/member-edit-page.test.js"
   }
 }

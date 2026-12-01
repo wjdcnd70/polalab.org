@@ -5,6 +5,7 @@ import test from "node:test";
 const page = await readFile(new URL("../member-edit.html", import.meta.url), "utf8");
 const homePage = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const legislativeActivitiesPage = await readFile(new URL("../work_01.html", import.meta.url), "utf8");
+const publicResearchActivitiesScript = await readFile(new URL("../js/research-activities-public.js", import.meta.url), "utf8");
 const donationPage = await readFile(new URL("../donation.html", import.meta.url), "utf8");
 const donationReportsScript = await readFile(new URL("../js/donation-reports.js", import.meta.url), "utf8");
 const donationReportsCss = await readFile(new URL("../css/donation-reports.css", import.meta.url), "utf8");
@@ -83,11 +84,21 @@ test("homepage refresh focuses the first top-level menu", () => {
     assert.match(homePage, /firstHomeMenu\.addEventListener\("keydown"[\s\S]*?event\.key === "Enter"[\s\S]*?firstHomeMenu\.click\(\)[\s\S]*?requestAnimationFrame\(\(\) => firstHomeMenu\.focus\(\)\)/);
 });
 
-test("legislative activity information list shows titles only", () => {
-    const activityInfo = legislativeActivitiesPage.match(/<div class="section_newslist_3rd work-activity-title-list">([\s\S]*?)<div class="paging">/)?.[1] || "";
-    assert.equal((activityInfo.match(/class="section_title"/g) || []).length, 5);
-    assert.doesNotMatch(activityInfo, /section_img|section_category|section_date/);
-    assert.equal((activityInfo.match(/href="view\.html\?idx=/g) || []).length, 5);
+test("legislative activity info reads only legislative records and shows selected details", () => {
+    assert.match(legislativeActivitiesPage, /<h3 class="sub_title">입법 분야 활동<\/h3>/);
+    assert.doesNotMatch(legislativeActivitiesPage, /class="paging"/);
+    for (const id of ["research-activity-public-list", "research-activity-public-cover", "research-activity-public-title", "research-activity-public-content", "research-activity-public-pdf"]) {
+        assert.match(legislativeActivitiesPage, new RegExp(`id="${id}"`));
+    }
+    assert.match(legislativeActivitiesPage, /src="\/js\/research-activities-public\.js"/);
+    assert.match(publicResearchActivitiesScript, /\.from\("research_activities"\)/);
+    assert.match(publicResearchActivitiesScript, /\.eq\("activity_field", "입법"\)/);
+    assert.match(publicResearchActivitiesScript, /characters\.length > 15 \? `\$\{characters\.slice\(0, 14\)\.join\(""\)\}…`/);
+    assert.match(publicResearchActivitiesScript, /button\.title = activity\.title/);
+    assert.match(publicResearchActivitiesScript, /cover_image_path,title,content,attachment_path/);
+    assert.match(publicResearchActivitiesScript, /pdfPreview\.src = `\$\{attachmentUrl\}#toolbar=1&navpanes=0`/);
+    assert.match(commonCss, /research-activity-public__main \{ display: grid; grid-template-columns:/);
+    assert.match(commonCss, /research-activity-public__attachment iframe \{ display: block; width: 100%/);
 });
 
 test("shared footer details use compact spacing and flow on one line", () => {

@@ -1,0 +1,80 @@
+import { supabase } from "./supabase-client.js";
+
+const status = document.querySelector("#research-activity-public-status");
+const browser = document.querySelector("#research-activity-public");
+const list = document.querySelector("#research-activity-public-list");
+const detail = document.querySelector("#research-activity-public-detail");
+const cover = document.querySelector("#research-activity-public-cover");
+const title = document.querySelector("#research-activity-public-title");
+const content = document.querySelector("#research-activity-public-content");
+const attachment = document.querySelector("#research-activity-public-attachment");
+const pdfPreview = document.querySelector("#research-activity-public-pdf");
+const photoPreview = document.querySelector("#research-activity-public-photo");
+
+function getPublicUrl(path) {
+    if (/^https?:\/\//i.test(path)) return path;
+    return supabase.storage.from("research-activity-assets").getPublicUrl(path).data.publicUrl;
+}
+
+function getShortTitle(value) {
+    const characters = Array.from(value || "");
+    return characters.length > 15 ? `${characters.slice(0, 14).join("")}…` : value;
+}
+
+function renderActivity(activity, selectedButton) {
+    for (const button of list.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button === selectedButton));
+
+    cover.src = getPublicUrl(activity.cover_image_path);
+    cover.alt = `${activity.title} 첫 페이지 이미지`;
+    title.textContent = activity.title;
+    content.textContent = activity.content || "";
+    detail.hidden = false;
+    attachment.hidden = false;
+    photoPreview.hidden = true;
+    pdfPreview.hidden = true;
+
+    const attachmentUrl = getPublicUrl(activity.attachment_path);
+    const filePath = activity.attachment_path.split(/[?#]/, 1)[0].toLowerCase();
+    if (filePath.endsWith(".pdf")) {
+        pdfPreview.src = `${attachmentUrl}#toolbar=1&navpanes=0`;
+        pdfPreview.hidden = false;
+    } else {
+        photoPreview.src = attachmentUrl;
+        photoPreview.alt = `${activity.title} 활동 사진`;
+        photoPreview.hidden = false;
+    }
+}
+
+if (!supabase) {
+    status.textContent = "입법 분야 활동을 불러오지 못했습니다.";
+} else {
+    const { data, error } = await supabase
+        .from("research_activities")
+        .select("activity_id,activity_date,cover_image_path,title,content,attachment_path,display_order")
+        .eq("activity_field", "입법")
+        .order("display_order", { ascending: true })
+        .order("activity_date", { ascending: false });
+
+    if (error) {
+        status.textContent = "입법 분야 활동을 불러오지 못했습니다.";
+    } else if (!data?.length) {
+        status.textContent = "등록된 입법 분야 활동이 없습니다.";
+    } else {
+        status.hidden = true;
+        browser.hidden = false;
+        for (const activity of data) {
+            const item = document.createElement("li");
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = getShortTitle(activity.title);
+            button.title = activity.title;
+            button.setAttribute("aria-label", activity.title);
+            button.setAttribute("aria-pressed", "false");
+            button.addEventListener("click", () => renderActivity(activity, button));
+            item.append(button);
+            list.append(item);
+        }
+        const firstButton = list.querySelector("button");
+        if (firstButton) firstButton.click();
+    }
+}
