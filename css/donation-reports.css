@@ -7,7 +7,7 @@
 .donation-reports ul { margin: 0; padding: 0; list-style: none; }
 .donation-reports li { position: relative; padding: 14px 16px 14px 34px; border-top: 1px solid #e7e2df; }
 .donation-reports li::before { position: absolute; top: 50%; left: 16px; width: 8px; height: 8px; transform: translateY(-50%); background: url("/images/common/ico_bullet.svg") center / contain no-repeat; content: ""; }
-.donation-reports li a { color: #76503f; font-size: 20px; font-weight: 400; text-underline-offset: 3px; }
+.donation-reports li a { color: #76503f; font-size: 18px; font-weight: 400; text-underline-offset: 3px; }
 .donation-reports li a[aria-current="true"] { color: #543729; text-decoration-thickness: 2px; }
 .donation-report-preview { min-width: 0; padding: 16px; border: 1px solid #e7e2df; border-radius: 6px; background: #fff; }
 .donation-report-preview iframe { display: block; width: 100%; height: min(82vh, 960px); border: 0; background: #f7f6f4; }
