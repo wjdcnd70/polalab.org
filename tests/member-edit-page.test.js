@@ -20,6 +20,8 @@ const serviceRoleMigration = await readFile(new URL("../supabase/migrations/2026
 const contactMigration = await readFile(new URL("../supabase/migrations/20261201_member_contacts.sql", import.meta.url), "utf8");
 const donationReportsMigration = await readFile(new URL("../supabase/migrations/20261201_donation_usage_reports.sql", import.meta.url), "utf8");
 const donationReportStorageMigration = await readFile(new URL("../supabase/migrations/20261201_donation_usage_report_storage.sql", import.meta.url), "utf8");
+const researchActivitiesMigration = await readFile(new URL("../supabase/migrations/20261201_research_activities.sql", import.meta.url), "utf8");
+const researchActivityStorageMigration = await readFile(new URL("../supabase/migrations/20261201_research_activity_storage.sql", import.meta.url), "utf8");
 const moveFunction = editorScript.match(/async function moveSelectedProfile[\s\S]*?\n}\n/)?.[0] || "";
 
 test("dedicated profile page includes editable member fields and a return link", () => {
@@ -69,6 +71,19 @@ test("shared footer details use compact spacing and flow on one line", () => {
         assert.match(stylesheet, /\.footer \.copy \{[^}]*color:#aaa/);
     }
     assert.match(donationPage, /<div class="box">[^<]*   대표 : 강호정   사업자등록번호/);
+});
+
+test("research activity migrations include date-first fields and admin-only editing", () => {
+    assert.match(researchActivitiesMigration, /create table if not exists public\.research_activities \(\s*activity_date date not null,\s*activity_id uuid/);
+    for (const column of ["activity_field", "cover_image_path", "title", "content", "attachment_path", "display_order"]) {
+        assert.match(researchActivitiesMigration, new RegExp(`\\b${column}\\b`));
+    }
+    assert.match(researchActivitiesMigration, /Public can read research activities/);
+    assert.match(researchActivitiesMigration, /Admins can manage research activities/);
+    assert.match(researchActivityStorageMigration, /research-activity-assets/);
+    assert.match(researchActivityStorageMigration, /application\/pdf/);
+    assert.match(researchActivityStorageMigration, /image\/jpeg/);
+    assert.match(researchActivityStorageMigration, /Admins can upload research activity assets/);
 });
 
 test("editor checks account permissions and uses the protected members update flow", () => {
