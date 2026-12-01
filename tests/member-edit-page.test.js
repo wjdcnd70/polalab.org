@@ -34,12 +34,21 @@ test("dedicated profile page includes editable member fields and a return link",
         "member-edit-login",
         "member-admin-menu",
         "member-admin-donation-view",
+        "member-admin-research-view",
         "member-admin-profile-view",
         "donation-usage-status",
         "donation-usage-list",
         "donation-usage-form",
         "donation-usage-year",
         "donation-usage-pdf",
+        "research-activity-form",
+        "research-activity-date",
+        "research-activity-field",
+        "research-activity-cover",
+        "research-activity-title",
+        "research-activity-content",
+        "research-activity-attachment",
+        "research-activity-list",
         "member-profile-form",
         "member-profile-selector",
         "member-profile-email",
@@ -58,7 +67,10 @@ test("dedicated profile page includes editable member fields and a return link",
     }
     assert.match(page, /href="\/member\.html"/);
     assert.match(page, /data-admin-view="donation-usage"[^>]*>기부금 활용실적/);
-    assert.match(page, /data-admin-view="profiles"[^>]*>프로필 관리/);
+    assert.match(page, /data-admin-view="research-activities"[^>]*>연구소 활동/);
+    assert.match(page, /data-admin-view="profiles"[^>]*>프로필/);
+    assert.ok(page.indexOf('data-admin-view="research-activities"') < page.indexOf('data-admin-view="donation-usage"'));
+    assert.ok(page.indexOf('data-admin-view="donation-usage"') < page.indexOf('data-admin-view="profiles"'));
     assert.match(page, /id="member-profile-delete"[^>]*>선택 구성원 삭제<\/button>/);
 });
 
@@ -117,6 +129,11 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorScript, /from\("donation_usage_reports"\)/);
     assert.match(editorScript, /from\("donation-usage-reports"\)/);
     assert.match(editorScript, /deleteDonationUsageReport/);
+    assert.match(editorScript, /async function loadResearchActivities\(\)/);
+    assert.match(editorScript, /from\("research_activities"\)/);
+    assert.match(editorScript, /from\("research-activity-assets"\)\.upload/);
+    assert.match(editorScript, /function editResearchActivity\(/);
+    assert.match(editorScript, /async function deleteResearchActivity\(/);
     assert.match(donationPage, /donation-reports-list/);
     for (const id of [
         "donation-report-preview-frame"
@@ -151,8 +168,8 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(donationReportStorageMigration, /Admins can upload donation usage report PDFs/);
     assert.match(donationReportStorageMigration, /Admins can delete donation usage report PDFs/);
     assert.match(donationReportStorageMigration, /Public can view donation usage report PDFs/);
-    assert.match(page, /data-admin-view="profiles"[^>]*aria-pressed="true">프로필 관리/);
-    assert.ok(page.indexOf('data-admin-view="profiles"') < page.indexOf('data-admin-view="donation-usage"'));
+    assert.match(page, /data-admin-view="profiles"[^>]*aria-pressed="true">프로필</);
+    assert.ok(page.indexOf('data-admin-view="research-activities"') < page.indexOf('data-admin-view="donation-usage"'));
     assert.match(editorScript, /validate_only: true/);
     assert.match(editorScript, /polalabMemberSelectedProfileId/);
     assert.match(editorScript, /requestAnimationFrame\(\(\) => profileListWindow\.querySelector/);

@@ -105,8 +105,9 @@
         </section>
 
         <nav id="member-admin-menu" class="member-admin-menu" aria-label="관리 메뉴" hidden>
-            <button class="member-admin-menu__item" type="button" data-admin-view="profiles" aria-pressed="true">프로필 관리</button>
+            <button class="member-admin-menu__item" type="button" data-admin-view="research-activities" aria-pressed="false">연구소 활동</button>
             <button class="member-admin-menu__item" type="button" data-admin-view="donation-usage" aria-pressed="false">기부금 활용실적</button>
+            <button class="member-admin-menu__item" type="button" data-admin-view="profiles" aria-pressed="true">프로필</button>
         </nav>
 
         <section id="member-admin-donation-view" class="member-admin-view" aria-label="기부금 활용실적" hidden>
@@ -120,6 +121,39 @@
             </form>
             <p id="donation-usage-status" class="member-edit-status" role="status" aria-live="polite">기부금 활용실적을 불러오고 있습니다.</p>
             <ul id="donation-usage-list" class="donation-usage-list"></ul>
+        </section>
+
+        <section id="member-admin-research-view" class="member-admin-view" aria-label="연구소 활동" hidden>
+            <h2>연구소 활동</h2>
+            <form id="research-activity-form" class="research-activity-form" hidden>
+                <label for="research-activity-date">일자</label>
+                <input id="research-activity-date" name="activity_date" type="date" required>
+
+                <label for="research-activity-field">분야</label>
+                <input id="research-activity-field" name="activity_field" type="text" maxlength="120" required>
+
+                <label for="research-activity-cover">첫 페이지 이미지</label>
+                <input id="research-activity-cover" name="cover_image" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif" required>
+                <small>JPG, PNG, WebP 또는 GIF · 최대 20MB</small>
+
+                <label for="research-activity-title">제목</label>
+                <input id="research-activity-title" name="title" type="text" maxlength="240" required>
+
+                <label for="research-activity-content">내용</label>
+                <textarea id="research-activity-content" name="content" rows="8" required></textarea>
+
+                <label for="research-activity-attachment">PDF 또는 활동 사진 (한 파일)</label>
+                <input id="research-activity-attachment" name="attachment" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif,.pdf,.jpg,.jpeg,.png,.webp,.gif" required>
+                <small>PDF, JPG, PNG, WebP 또는 GIF · 최대 20MB</small>
+
+                <p id="research-activity-status" class="member-edit-status" role="status" aria-live="polite"></p>
+                <div class="research-activity-form__actions">
+                    <button id="research-activity-save" class="member-edit-button member-edit-button--save" type="submit">활동 추가</button>
+                    <button id="research-activity-cancel" class="member-edit-button member-edit-button--secondary" type="button" hidden>수정 취소</button>
+                </div>
+            </form>
+            <p id="research-activity-list-status" class="member-edit-status" role="status" aria-live="polite">연구소 활동을 불러오고 있습니다.</p>
+            <ul id="research-activity-list" class="research-activity-list"></ul>
         </section>
 
         <div id="member-admin-profile-view">

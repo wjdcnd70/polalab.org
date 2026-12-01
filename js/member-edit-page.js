@@ -24,11 +24,24 @@ const message = document.querySelector("#member-profile-message");
 const adminMenu = document.querySelector("#member-admin-menu");
 const adminProfileView = document.querySelector("#member-admin-profile-view");
 const adminDonationView = document.querySelector("#member-admin-donation-view");
+const adminResearchView = document.querySelector("#member-admin-research-view");
 const donationUsageStatus = document.querySelector("#donation-usage-status");
 const donationUsageList = document.querySelector("#donation-usage-list");
 const donationUsageForm = document.querySelector("#donation-usage-form");
 const donationUsageYear = document.querySelector("#donation-usage-year");
 const donationUsagePdf = document.querySelector("#donation-usage-pdf");
+const researchActivityForm = document.querySelector("#research-activity-form");
+const researchActivityDate = document.querySelector("#research-activity-date");
+const researchActivityField = document.querySelector("#research-activity-field");
+const researchActivityCover = document.querySelector("#research-activity-cover");
+const researchActivityTitle = document.querySelector("#research-activity-title");
+const researchActivityContent = document.querySelector("#research-activity-content");
+const researchActivityAttachment = document.querySelector("#research-activity-attachment");
+const researchActivityStatus = document.querySelector("#research-activity-status");
+const researchActivityListStatus = document.querySelector("#research-activity-list-status");
+const researchActivityList = document.querySelector("#research-activity-list");
+const researchActivitySaveButton = document.querySelector("#research-activity-save");
+const researchActivityCancelButton = document.querySelector("#research-activity-cancel");
 const adminMenuButtons = [...document.querySelectorAll("[data-admin-view]")];
 
 let profiles = [];
@@ -40,6 +53,8 @@ let creatingProfile = false;
 let adminApiAvailable = false;
 let adminApiError = "";
 let orderDirty = false;
+let researchActivities = [];
+let editingResearchActivity = null;
 
 function setStatus(value) {
     status.textContent = value;
@@ -52,13 +67,16 @@ function canEdit() {
 async function showAdminView(view) {
     if (!access?.is_admin) return;
     const showDonationUsage = view === "donation-usage";
+    const showResearchActivities = view === "research-activities";
     adminMenu.hidden = false;
-    adminProfileView.hidden = showDonationUsage;
+    adminProfileView.hidden = showDonationUsage || showResearchActivities;
     adminDonationView.hidden = !showDonationUsage;
+    adminResearchView.hidden = !showResearchActivities;
     for (const button of adminMenuButtons) {
         button.setAttribute("aria-pressed", String(button.dataset.adminView === view));
     }
     if (showDonationUsage) await loadDonationUsageReports();
+    if (showResearchActivities) await loadResearchActivities();
 }
 
 async function loadDonationUsageReports() {
@@ -172,6 +190,240 @@ async function deleteDonationUsageReport(report) {
     donationUsageStatus.textContent = storageError
         ? `목록은 삭제했지만 PDF 파일 삭제에 실패했습니다: ${storageError.message}`
         : `${report.report_year}년 기부금 활용실적을 삭제했습니다.`;
+}
+
+const RESEARCH_ACTIVITY_MIME_BY_EXTENSION = new Map([
+    ["pdf", "application/pdf"],
+    ["jpg", "image/jpeg"],
+    ["jpeg", "image/jpeg"],
+    ["png", "image/png"],
+    ["webp", "image/webp"],
+    ["gif", "image/gif"]
+]);
+const RESEARCH_ACTIVITY_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
+const RESEARCH_ACTIVITY_FILE_TYPES = new Set(["application/pdf", ...RESEARCH_ACTIVITY_IMAGE_TYPES]);
+const RESEARCH_ACTIVITY_MAX_FILE_SIZE = 20 * 1024 * 1024;
+
+function getResearchActivityFileMime(file, allowedTypes) {
+    const fileMime = file.type.toLowerCase();
+    if (allowedTypes.has(fileMime)) return fileMime;
+    const extension = file.name.split(".").pop()?.toLowerCase() || "";
+    const inferredMime = RESEARCH_ACTIVITY_MIME_BY_EXTENSION.get(extension);
+    return allowedTypes.has(inferredMime) ? inferredMime : "";
+}
+
+function getResearchActivityFileUrl(path) {
+    return /^https?:\/\//i.test(path)
+        ? path
+        : supabase.storage.from("research-activity-assets").getPublicUrl(path).data.publicUrl;
+}
+
+function renderResearchActivities() {
+    researchActivityList.replaceChildren();
+    for (const activity of researchActivities) {
+        const item = document.createElement("li");
+        item.className = "research-activity-item";
+
+        const details = document.createElement("div");
+        details.className = "research-activity-item__details";
+        const title = document.createElement("strong");
+        title.className = "research-activity-item__title";
+        title.textContent = `${activity.activity_date} · ${activity.activity_field} · ${activity.title}`;
+        const content = document.createElement("p");
+        content.textContent = activity.content;
+        const files = document.createElement("div");
+        files.className = "research-activity-item__files";
+        for (const [label, path] of [["첫 페이지 이미지", activity.cover_image_path], ["첨부 파일", activity.attachment_path]]) {
+            const link = document.createElement("a");
+            link.href = getResearchActivityFileUrl(path);
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = label;
+            files.append(link);
+        }
+        details.append(title, content, files);
+
+        const actions = document.createElement("div");
+        actions.className = "research-activity-item__actions";
+        const editButton = document.createElement("button");
+        editButton.className = "research-activity-item__button";
+        editButton.type = "button";
+        editButton.textContent = "수정";
+        editButton.addEventListener("click", () => editResearchActivity(activity));
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "research-activity-item__button research-activity-item__button--delete";
+        deleteButton.type = "button";
+        deleteButton.textContent = "삭제";
+        deleteButton.addEventListener("click", () => deleteResearchActivity(activity));
+        actions.append(editButton, deleteButton);
+        item.append(details, actions);
+        researchActivityList.append(item);
+    }
+}
+
+async function loadResearchActivities() {
+    if (!access?.is_admin || !supabase) return;
+    researchActivityForm.hidden = false;
+    researchActivityForm.querySelectorAll("button").forEach(button => { button.disabled = false; });
+    researchActivityListStatus.textContent = "연구소 활동을 불러오는 중입니다.";
+    researchActivityList.replaceChildren();
+    const { data, error } = await supabase
+        .from("research_activities")
+        .select("activity_id,activity_date,activity_field,cover_image_path,title,content,attachment_path,display_order")
+        .order("display_order", { ascending: true })
+        .order("activity_date", { ascending: false });
+    if (error) {
+        researchActivityListStatus.textContent = `연구소 활동을 불러오지 못했습니다: ${error.message}`;
+        return;
+    }
+    researchActivities = data || [];
+    renderResearchActivities();
+    researchActivityListStatus.textContent = researchActivities.length
+        ? `${researchActivities.length}건의 연구소 활동이 등록되어 있습니다.`
+        : "등록된 연구소 활동이 없습니다.";
+}
+
+function resetResearchActivityForm() {
+    editingResearchActivity = null;
+    researchActivityForm.reset();
+    researchActivityCover.required = true;
+    researchActivityAttachment.required = true;
+    researchActivitySaveButton.textContent = "활동 추가";
+    researchActivityCancelButton.hidden = true;
+    researchActivityStatus.textContent = "";
+}
+
+function editResearchActivity(activity) {
+    if (!access?.is_admin) return;
+    editingResearchActivity = activity;
+    researchActivityDate.value = activity.activity_date;
+    researchActivityField.value = activity.activity_field;
+    researchActivityTitle.value = activity.title;
+    researchActivityContent.value = activity.content;
+    researchActivityCover.value = "";
+    researchActivityAttachment.value = "";
+    researchActivityCover.required = false;
+    researchActivityAttachment.required = false;
+    researchActivitySaveButton.textContent = "변경 내용 저장";
+    researchActivityCancelButton.hidden = false;
+    researchActivityStatus.textContent = "파일을 새로 선택하지 않으면 기존 파일을 유지합니다.";
+    researchActivityForm.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function uploadResearchActivityFile(file, folder, allowedTypes) {
+    if (file.size > RESEARCH_ACTIVITY_MAX_FILE_SIZE) {
+        throw new Error("파일은 20MB 이하로 선택해 주세요.");
+    }
+    const mime = getResearchActivityFileMime(file, allowedTypes);
+    if (!mime) throw new Error("지원되는 파일 형식을 선택해 주세요.");
+    const extension = [...RESEARCH_ACTIVITY_MIME_BY_EXTENSION.entries()].find(([, value]) => value === mime)?.[0] || "bin";
+    const path = `${folder}/${crypto.randomUUID()}.${extension}`;
+    const { error } = await supabase.storage.from("research-activity-assets").upload(path, file, {
+        contentType: mime,
+        upsert: false
+    });
+    if (error) throw error;
+    return path;
+}
+
+researchActivityForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!access?.is_admin || !supabase) return;
+    const coverFile = researchActivityCover.files[0] || null;
+    const attachmentFile = researchActivityAttachment.files[0] || null;
+    const previousActivity = editingResearchActivity;
+    if ((!previousActivity && !coverFile) || (!previousActivity && !attachmentFile)) {
+        researchActivityStatus.textContent = "첫 페이지 이미지와 첨부 파일을 선택해 주세요.";
+        return;
+    }
+    const date = researchActivityDate.value;
+    const parsedDate = /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(`${date}T00:00:00.000Z`) : null;
+    const validDate = parsedDate && Number.isFinite(parsedDate.getTime()) && parsedDate.toISOString().slice(0, 10) === date;
+    if (!validDate) {
+        researchActivityStatus.textContent = "일자를 YYYY-MM-DD 형식으로 입력해 주세요.";
+        return;
+    }
+    if (!researchActivityField.value.trim() || !researchActivityTitle.value.trim() || !researchActivityContent.value.trim()) {
+        researchActivityStatus.textContent = "분야, 제목, 내용을 입력해 주세요.";
+        return;
+    }
+    if (coverFile && !getResearchActivityFileMime(coverFile, RESEARCH_ACTIVITY_IMAGE_TYPES)) {
+        researchActivityStatus.textContent = "첫 페이지 이미지는 JPG, PNG, WebP 또는 GIF 파일이어야 합니다.";
+        return;
+    }
+    if (attachmentFile && !getResearchActivityFileMime(attachmentFile, RESEARCH_ACTIVITY_FILE_TYPES)) {
+        researchActivityStatus.textContent = "첨부 파일은 PDF, JPG, PNG, WebP 또는 GIF 파일이어야 합니다.";
+        return;
+    }
+
+    researchActivitySaveButton.disabled = true;
+    researchActivityCancelButton.disabled = true;
+    researchActivityStatus.textContent = previousActivity ? "연구소 활동을 수정하고 있습니다." : "연구소 활동을 등록하고 있습니다.";
+    const uploadedPaths = [];
+    try {
+        const payload = {
+            activity_date: date,
+            activity_field: researchActivityField.value.trim(),
+            title: researchActivityTitle.value.trim(),
+            content: researchActivityContent.value.trim()
+        };
+        if (coverFile) {
+            payload.cover_image_path = await uploadResearchActivityFile(coverFile, "cover", RESEARCH_ACTIVITY_IMAGE_TYPES);
+            uploadedPaths.push(payload.cover_image_path);
+        } else if (previousActivity) {
+            payload.cover_image_path = previousActivity.cover_image_path;
+        }
+        if (attachmentFile) {
+            payload.attachment_path = await uploadResearchActivityFile(attachmentFile, "attachments", RESEARCH_ACTIVITY_FILE_TYPES);
+            uploadedPaths.push(payload.attachment_path);
+        } else if (previousActivity) {
+            payload.attachment_path = previousActivity.attachment_path;
+        }
+
+        const result = previousActivity
+            ? await supabase.from("research_activities").update({ ...payload }).eq("activity_id", previousActivity.activity_id)
+            : await supabase.from("research_activities").insert(payload);
+        if (result.error) throw result.error;
+
+        const oldPaths = previousActivity ? [
+            coverFile ? previousActivity.cover_image_path : null,
+            attachmentFile ? previousActivity.attachment_path : null
+        ].filter(path => path && !/^https?:\/\//i.test(path)) : [];
+        let cleanupError = null;
+        if (oldPaths.length) cleanupError = (await supabase.storage.from("research-activity-assets").remove(oldPaths)).error;
+        resetResearchActivityForm();
+        await loadResearchActivities();
+        researchActivityStatus.textContent = cleanupError
+            ? "활동은 저장했지만 교체 전 파일을 삭제하지 못했습니다."
+            : previousActivity ? "연구소 활동을 수정했습니다." : "연구소 활동을 등록했습니다.";
+    } catch (error) {
+        if (uploadedPaths.length) await supabase.storage.from("research-activity-assets").remove(uploadedPaths);
+        researchActivityStatus.textContent = `저장하지 못했습니다: ${error.message}`;
+    } finally {
+        researchActivitySaveButton.disabled = false;
+        researchActivityCancelButton.disabled = false;
+    }
+});
+
+researchActivityCancelButton.addEventListener("click", resetResearchActivityForm);
+
+async function deleteResearchActivity(activity) {
+    if (!access?.is_admin || !supabase) return;
+    if (!window.confirm(`“${activity.title}” 활동을 삭제할까요? 이미지와 첨부 파일도 함께 삭제됩니다.`)) return;
+    researchActivityListStatus.textContent = `“${activity.title}” 활동을 삭제하고 있습니다.`;
+    const { error } = await supabase.from("research_activities").delete().eq("activity_id", activity.activity_id);
+    if (error) {
+        researchActivityListStatus.textContent = `삭제하지 못했습니다: ${error.message}`;
+        return;
+    }
+    const assetPaths = [activity.cover_image_path, activity.attachment_path].filter(path => path && !/^https?:\/\//i.test(path));
+    const cleanupError = assetPaths.length
+        ? (await supabase.storage.from("research-activity-assets").remove(assetPaths)).error
+        : null;
+    await loadResearchActivities();
+    researchActivityListStatus.textContent = cleanupError
+        ? `활동은 삭제했지만 파일 삭제에 실패했습니다: ${cleanupError.message}`
+        : `“${activity.title}” 활동을 삭제했습니다.`;
 }
 
 function getRememberedProfileId() {
@@ -376,6 +628,7 @@ async function updateSession(session) {
     adminMenu.hidden = true;
     adminProfileView.hidden = false;
     adminDonationView.hidden = true;
+    adminResearchView.hidden = true;
     addButton.hidden = true;
     logoutButton.hidden = !activeUser;
 
