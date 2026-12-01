@@ -148,6 +148,10 @@ revoke all on public.member_access from anon, authenticated;
 grant select (user_id, member_id, is_admin) on public.member_access to authenticated;
 grant update (is_admin) on public.member_access to authenticated;
 
+-- The server-side Pages Function uses the service_role key for admin profile management.
+grant select, insert, update, delete on public.members to service_role;
+grant select, insert, update, delete on public.member_access to service_role;
+
 create or replace function public.guard_member_order_change()
 returns trigger
 language plpgsql

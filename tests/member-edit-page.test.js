@@ -11,6 +11,7 @@ const sessionTimeout = await readFile(new URL("../js/member-session-timeout.js",
 const memberSchema = await readFile(new URL("../supabase/schema.sql", import.meta.url), "utf8");
 const memberMigration = await readFile(new URL("../supabase/migrations/20261130_admin_reorder_members.sql", import.meta.url), "utf8");
 const adminFlagMigration = await readFile(new URL("../supabase/migrations/20261130_member_admin_flag_policy.sql", import.meta.url), "utf8");
+const serviceRoleMigration = await readFile(new URL("../supabase/migrations/20261201_grant_member_profile_service_role.sql", import.meta.url), "utf8");
 const moveFunction = editorScript.match(/async function moveSelectedProfile[\s\S]*?\n}\n/)?.[0] || "";
 
 test("dedicated profile page includes editable member fields and a return link", () => {
@@ -69,6 +70,8 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(memberMigration, /Admins can update member admin flags/);
     assert.match(memberMigration, /grant update \(is_admin\)/);
     assert.match(adminFlagMigration, /grant update \(is_admin\)/);
+    assert.match(serviceRoleMigration, /grant select, insert, update, delete on public\.members to service_role/i);
+    assert.match(serviceRoleMigration, /grant select, insert, update, delete on public\.member_access to service_role/i);
     assert.match(sessionTimeout, /60 \* 60 \* 1000/);
 });
 
