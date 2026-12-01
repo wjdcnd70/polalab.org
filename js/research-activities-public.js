@@ -18,7 +18,7 @@ function getPublicUrl(path) {
 
 function getShortTitle(value) {
     const characters = Array.from(value || "");
-    return characters.length > 15 ? `${characters.slice(0, 14).join("")}…` : value;
+    return characters.length > 25 ? `${characters.slice(0, 24).join("")}…` : value;
 }
 
 function renderActivity(activity, selectedButton) {

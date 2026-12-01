@@ -94,12 +94,13 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.match(publicResearchActivitiesScript, /\.from\("research_activities"\)/);
     assert.match(publicResearchActivitiesScript, /\.eq\("activity_field", "입법"\)/);
     assert.ok(publicResearchActivitiesScript.indexOf('.order("activity_date", { ascending: false })') < publicResearchActivitiesScript.indexOf('.order("display_order", { ascending: true })'));
-    assert.match(publicResearchActivitiesScript, /characters\.length > 15 \? `\$\{characters\.slice\(0, 14\)\.join\(""\)\}…`/);
+    assert.match(publicResearchActivitiesScript, /characters\.length > 25 \? `\$\{characters\.slice\(0, 24\)\.join\(""\)\}…`/);
     assert.match(publicResearchActivitiesScript, /button\.title = activity\.title/);
     assert.match(publicResearchActivitiesScript, /cover_image_path,title,content,attachment_path/);
     assert.match(publicResearchActivitiesScript, /pdfPreview\.src = `\$\{attachmentUrl\}#toolbar=1&navpanes=0`/);
     assert.match(commonCss, /research-activity-public__main \{ display: grid; grid-template-columns:/);
-    assert.match(commonCss, /research-activity-public__attachment iframe \{ display: block; width: 100%/);
+    assert.match(commonCss, /research-activity-public__attachment iframe \{ display: block; width: 100%; height: min\(82vh, 960px\); border: 0; background: #f7f6f4;/);
+    assert.match(commonCss, /research-activity-public__attachment iframe \{ height: 76vh; \}/);
 });
 
 test("shared footer details use compact spacing and flow on one line", () => {
