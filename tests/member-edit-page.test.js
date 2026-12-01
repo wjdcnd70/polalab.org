@@ -92,6 +92,9 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(donationReportsScript, /from\("donation_usage_reports"\)/);
     assert.match(donationReportsScript, /donation-usage-reports/);
     assert.match(editorScript, /donationUsageForm\.addEventListener\("submit"/);
+    assert.match(editorScript, /\.eq\("report_year", year\)/);
+    assert.match(editorScript, /중복 등록은 할 수 없습니다/);
+    assert.ok(editorScript.indexOf('.maybeSingle()') < editorScript.indexOf('.from("donation-usage-reports")\n            .upload'));
     assert.match(donationReportStorageMigration, /Admins can upload donation usage report PDFs/);
     assert.match(donationReportStorageMigration, /Admins can delete donation usage report PDFs/);
     assert.match(donationReportStorageMigration, /Public can view donation usage report PDFs/);

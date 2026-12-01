@@ -122,6 +122,17 @@ donationUsageForm.addEventListener("submit", async event => {
     const path = `${year}/${crypto.randomUUID()}.pdf`;
     let uploaded = false;
     try {
+        const { data: existingReport, error: lookupError } = await supabase
+            .from("donation_usage_reports")
+            .select("report_year")
+            .eq("report_year", year)
+            .maybeSingle();
+        if (lookupError) throw lookupError;
+        if (existingReport) {
+            donationUsageStatus.textContent = `${year}년 실적이 이미 등록되어 있습니다. 중복 등록은 할 수 없습니다.`;
+            return;
+        }
+
         const { error: uploadError } = await supabase.storage
             .from("donation-usage-reports")
             .upload(path, file, { contentType: "application/pdf", upsert: false });
@@ -137,7 +148,9 @@ donationUsageForm.addEventListener("submit", async event => {
         donationUsageStatus.textContent = `${year}년 기부금 활용실적을 추가했습니다.`;
     } catch (error) {
         if (uploaded) await supabase.storage.from("donation-usage-reports").remove([path]);
-        donationUsageStatus.textContent = `추가하지 못했습니다: ${error.message}`;
+        donationUsageStatus.textContent = error.code === "23505"
+            ? `${year}년 실적이 이미 등록되어 있습니다. 중복 등록은 할 수 없습니다.`
+            : `추가하지 못했습니다: ${error.message}`;
     } finally {
         submit.disabled = false;
     }
