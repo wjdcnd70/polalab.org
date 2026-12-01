@@ -123,7 +123,7 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(donationReportsCss, /donation-reports > p[^\n]*font-weight: 400/);
     assert.match(donationReportsCss, /#contents #info_box \{ margin-bottom: 20px; \}/);
     assert.match(donationReportsCss, /donation-reports > p[^\n]*color: #e95519; font-size: 20px/);
-    assert.match(donationReportsCss, /donation-reports li a[^\n]*font-size: 16px/);
+    assert.match(donationReportsCss, /donation-reports li a[^\n]*font-size: 20px/);
     assert.match(donationReportsCss, /donation-reports li a[^\n]*font-weight: 400/);
     assert.match(donationReportsCss, /ico_bullet\.svg/);
     assert.match(donationReportsScript, /\$\{report\.report_year\}년 기부금 활용실적/);
