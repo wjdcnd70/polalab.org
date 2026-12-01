@@ -1,7 +1,7 @@
 .donation-reports { width: min(1280px, calc(100% - 32px)); margin: 0 auto 36px; }
 .donation-reports p { color: #625d59; line-height: 1.7; }
 .donation-reports > p { margin: 0 0 18px; font-weight: 700; }
-.donation-reports-layout { display: grid; grid-template-columns: 140px minmax(0, 760px); gap: 12px; align-items: start; }
+.donation-reports-layout { display: grid; grid-template-columns: 140px minmax(0, 760px); gap: 12px; align-items: start; justify-content: space-between; }
 .donation-reports-list-panel { min-width: 0; }
 .donation-reports ul { margin: 0; padding: 0; list-style: none; }
 .donation-reports li { position: relative; padding: 14px 16px 14px 34px; border-top: 1px solid #e7e2df; }
