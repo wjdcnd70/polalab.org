@@ -21,8 +21,15 @@ body { min-height: 100vh; background: #f7f6f4; color: #292624; }
 .member-edit-button--save { width: 100%; margin-top: 8px; }
 .member-profile-form label span { color: #756e69; font-size: 13px; font-weight: 400; }
 .member-profile-form textarea { resize: vertical; line-height: 1.6; }
-.member-profile-selector { padding-bottom: 12px; border-bottom: 1px solid #eee9e5; }
-.member-profile-order { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.member-profile-selector { padding-bottom: 0; }
+.member-profile-list-window { box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 144px; overflow: hidden; border: 1px solid #d5cfca; border-radius: 4px; background: #fff; }
+.member-profile-list-window__item { box-sizing: border-box; display: flex; flex: 1 1 0; align-items: center; min-height: 0; padding: 0 14px; border-bottom: 1px solid #eee9e5; color: inherit; cursor: pointer; }
+.member-profile-list-window__item:last-child { border-bottom: 0; }
+.member-profile-list-window__item:hover { background: #f7f3f0; }
+.member-profile-list-window__item[aria-selected="true"] { background: #f2e9e4; color: #54392d; font-weight: 700; outline: 2px solid #9a6c58; outline-offset: -2px; }
+.member-profile-list-window__item--empty { cursor: default; }
+.member-profile-list-window__item--empty:hover { background: #fff; }
+.member-profile-order { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding-bottom: 12px; border-bottom: 1px solid #eee9e5; }
 .member-profile-order .member-edit-button { flex: 1; }
 .member-profile-selector label { margin-top: 0; }
 .member-profile-photo { display: block; width: 112px; height: 112px; margin-top: 12px; object-fit: cover; border-radius: 50%; }

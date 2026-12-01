@@ -9,6 +9,7 @@ const profileManagement = document.querySelector("#member-profile-management");
 const profileForm = document.querySelector("#member-profile-form");
 const profileSelectorWrap = document.querySelector("#member-profile-selector-wrap");
 const profileSelector = document.querySelector("#member-profile-selector");
+const profileListWindow = document.querySelector("#member-profile-list-window");
 const addButton = document.querySelector("#member-profile-add");
 const deleteButton = document.querySelector("#member-profile-delete");
 const emailInput = document.querySelector("#member-profile-email");
@@ -124,7 +125,36 @@ function rebuildProfileSelector(editableProfiles, selectedId) {
     const selectedIndex = editableProfiles.findIndex(profile => profile.id === selectedProfileId);
     moveUpButton.disabled = selectedIndex <= 0;
     moveDownButton.disabled = selectedIndex < 0 || selectedIndex >= editableProfiles.length - 1;
+    renderProfileListWindow(editableProfiles, selectedIndex);
     return selectedProfileId;
+}
+
+function renderProfileListWindow(editableProfiles, selectedIndex) {
+    profileListWindow.replaceChildren();
+    for (let offset = -1; offset <= 1; offset += 1) {
+        const profile = editableProfiles[selectedIndex + offset];
+        const item = document.createElement("div");
+        item.className = "member-profile-list-window__item";
+        if (!profile) {
+            item.classList.add("member-profile-list-window__item--empty");
+            item.setAttribute("aria-hidden", "true");
+        } else {
+            item.setAttribute("role", "option");
+            item.setAttribute("aria-selected", String(offset === 0));
+            item.tabIndex = offset === 0 ? 0 : -1;
+            item.dataset.profileId = profile.id;
+            item.textContent = `${profile.name} · ${profile.role || "구성원"}`;
+        }
+        profileListWindow.append(item);
+    }
+}
+
+function selectProfile(profileId) {
+    creatingProfile = false;
+    saveButton.textContent = "변경 내용 저장";
+    profileSelector.value = profileId;
+    renderProfiles(profileId);
+    profileListWindow.querySelector('[aria-selected="true"]')?.focus();
 }
 
 async function loadEditor() {
@@ -332,9 +362,29 @@ async function uploadPhoto(profileId, photo) {
 }
 
 profileSelector.addEventListener("change", () => {
-    creatingProfile = false;
-    saveButton.textContent = "변경 내용 저장";
-    renderProfiles(profileSelector.value);
+    selectProfile(profileSelector.value);
+});
+
+profileListWindow.addEventListener("click", event => {
+    const item = event.target.closest("[data-profile-id]");
+    if (item) selectProfile(item.dataset.profileId);
+});
+
+profileListWindow.addEventListener("keydown", event => {
+    const editableProfiles = access?.is_admin
+        ? profiles
+        : profiles.filter(profile => profile.id === access?.member_id);
+    const selectedIndex = editableProfiles.findIndex(profile => profile.id === profileSelector.value);
+    let nextIndex = selectedIndex;
+    if (event.key === "ArrowUp") nextIndex -= 1;
+    else if (event.key === "ArrowDown") nextIndex += 1;
+    else if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = editableProfiles.length - 1;
+    else return;
+
+    event.preventDefault();
+    const nextProfile = editableProfiles[nextIndex];
+    if (nextProfile) selectProfile(nextProfile.id);
 });
 
 addButton.addEventListener("click", startNewProfile);
