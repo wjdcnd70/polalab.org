@@ -40,6 +40,14 @@ function canEdit() {
     return Boolean(access?.is_admin || access?.member_id);
 }
 
+function getRememberedProfileId() {
+    try { return sessionStorage.getItem("polalabMemberSelectedProfileId"); } catch { return null; }
+}
+
+function rememberProfileId(profileId) {
+    try { sessionStorage.setItem("polalabMemberSelectedProfileId", profileId); } catch { /* optional */ }
+}
+
 async function callProfileApi(method, body) {
     const { data: { session } } = await supabase.auth.getSession();
     const response = await fetch("/api/member-profiles", {
@@ -71,10 +79,14 @@ function renderProfile(profile) {
     adminRoleInput.checked = profile.is_admin === true;
     adminRoleWrap.hidden = !access?.is_admin || creatingProfile;
     deleteButton.hidden = !access?.is_admin || creatingProfile || !adminApiAvailable;
+    deleteButton.disabled = access?.member_id === profile.id || profile.is_admin === true;
+    deleteButton.title = access?.member_id === profile.id
+        ? "현재 로그인한 계정의 구성원은 삭제할 수 없습니다."
+        : profile.is_admin ? "어드민 권한이 있는 구성원은 삭제할 수 없습니다." : "";
     message.textContent = "";
 }
 
-function renderProfiles(selectedId = activeProfile?.id) {
+function renderProfiles(selectedId = activeProfile?.id || getRememberedProfileId()) {
     const editableProfiles = access.is_admin
         ? profiles
         : profiles.filter(profile => profile.id === access.member_id);
@@ -100,6 +112,7 @@ function renderProfiles(selectedId = activeProfile?.id) {
     }
 
     const selectedProfileId = rebuildProfileSelector(editableProfiles, selectedId);
+    if (access.is_admin && selectedProfileId) rememberProfileId(selectedProfileId);
     const selectedProfile = editableProfiles.find(profile => profile.id === selectedProfileId);
     profileManagement.hidden = false;
     renderProfile(selectedProfile);
@@ -215,6 +228,7 @@ async function loadEditor() {
     }
     creatingProfile = false;
     renderProfiles();
+    if (access.is_admin) requestAnimationFrame(() => profileListWindow.querySelector('[aria-selected="true"]')?.focus());
 }
 
 async function updateSession(session) {
@@ -400,16 +414,16 @@ moveDownButton.addEventListener("click", () => moveSelectedProfile(1));
 
 deleteButton.addEventListener("click", async () => {
     if (!access?.is_admin || !activeProfile || !adminApiAvailable) return;
-    if (!window.confirm(`${activeProfile.name} 프로필을 목록에서 삭제할까요? 로그인 계정은 유지되고 프로필 편집 권한만 해제됩니다.`)) return;
+    if (!window.confirm(`${activeProfile.name} 구성원을 목록에서 삭제할까요? 프로필과 로그인 계정 연결만 해제되며 로그인 계정 자체는 삭제되지 않습니다. 어드민 권한이 있는 구성원과 현재 로그인한 계정은 삭제할 수 없습니다.`)) return;
     deleteButton.disabled = true;
-    message.textContent = "프로필을 삭제하고 있습니다.";
+    message.textContent = "구성원을 삭제하고 있습니다.";
     const deletedId = activeProfile.id;
     try {
         await callProfileApi("DELETE", { id: deletedId });
         profiles = profiles.filter(profile => profile.id !== deletedId);
         activeProfile = null;
         renderProfiles();
-        message.textContent = "프로필을 삭제했습니다.";
+        message.textContent = "구성원을 삭제했습니다.";
     } catch (error) {
         message.textContent = `삭제하지 못했습니다: ${error.message}`;
     } finally {
@@ -504,6 +518,22 @@ profileForm.addEventListener("submit", async event => {
 
         if (!activeProfile) throw new Error("수정할 프로필을 선택해 주세요.");
         const currentProfile = activeProfile;
+        const emailChanged = email && email.toLowerCase() !== (currentProfile.email || "").toLowerCase();
+        const nextIsAdmin = access.is_admin ? adminRoleInput.checked : currentProfile.is_admin === true;
+        if (access.is_admin && nextIsAdmin && !currentProfile.is_admin
+            && currentProfile.email_is_placeholder && !emailChanged) {
+            throw new Error("어드민 계정을 연결하려면 실제 로그인 이메일 주소를 입력해 주세요.");
+        }
+        if (access.is_admin) {
+            if (!adminApiAvailable) throw new Error("이메일 중복을 확인할 수 없습니다. 서버 설정 및 최신 Preview 배포를 확인해 주세요.");
+            await callProfileApi("PATCH", {
+                id: currentProfile.id,
+                email,
+                is_admin: nextIsAdmin,
+                validate_only: true
+            });
+        }
+
         let photoUrl = currentProfile.photo_url || DEFAULT_MEMBER_PHOTO;
         if (photo) {
             photoUrl = await uploadPhoto(currentProfile.id, photo);
@@ -520,23 +550,19 @@ profileForm.addEventListener("submit", async event => {
         rowSaved = true;
         if (orderDirty) await persistProfileOrder();
 
-        const emailChanged = email && email.toLowerCase() !== (currentProfile.email || "").toLowerCase();
         let accountNotice = "";
-        let nextIsAdmin = currentProfile.is_admin === true;
-        if (access.is_admin && adminRoleInput.checked && !nextIsAdmin
-            && currentProfile.email_is_placeholder && !emailChanged) {
-            throw new Error("어드민 계정을 연결하려면 실제 로그인 이메일 주소를 입력해 주세요.");
-        }
-        if (access.is_admin && (emailChanged || adminRoleInput.checked !== nextIsAdmin)) {
+        if (access.is_admin && (emailChanged || nextIsAdmin !== (currentProfile.is_admin === true))) {
             const result = await callProfileApi("PATCH", {
                 id: currentProfile.id,
                 email: emailChanged ? email : "",
-                is_admin: adminRoleInput.checked
+                is_admin: nextIsAdmin
             });
             nextIsAdmin = result.is_admin;
-            accountNotice = result.invited
-                ? " 로그인 초대 메일을 발송했습니다."
-                : emailChanged ? " 로그인 이메일을 변경했습니다." : " 어드민 권한을 변경했습니다.";
+            accountNotice = result.linked === true
+                ? " 기존 로그인 계정을 초대 없이 연결했습니다."
+                : result.linked === false && emailChanged
+                    ? " 이메일 정보를 저장했습니다. 초대 메일은 보내지 않았습니다."
+                    : emailChanged ? " 로그인 이메일을 변경했습니다." : " 어드민 권한을 변경했습니다.";
         } else if (!access.is_admin && emailChanged) {
             const { error: emailError } = await supabase.auth.updateUser(
                 { email },

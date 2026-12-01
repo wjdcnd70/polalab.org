@@ -40,6 +40,7 @@ test("dedicated profile page includes editable member fields and a return link",
         assert.match(page, new RegExp(`id="${id}"`));
     }
     assert.match(page, /href="\/member\.html"/);
+    assert.match(page, /id="member-profile-delete"[^>]*>선택 구성원 삭제<\/button>/);
 });
 
 test("editor checks account permissions and uses the protected members update flow", () => {
@@ -68,6 +69,11 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorScript, /profileForm\.elements\.role\.value = ""/);
     assert.match(editorScript, /const role = profileForm\.elements\.role\.value\.trim\(\)/);
     assert.match(editorScript, /초대 메일은 보내지 않았습니다/);
+    assert.match(editorScript, /validate_only: true/);
+    assert.match(editorScript, /polalabMemberSelectedProfileId/);
+    assert.match(editorScript, /requestAnimationFrame\(\(\) => profileListWindow\.querySelector/);
+    assert.match(editorScript, /현재 로그인한 계정의 구성원은 삭제할 수 없습니다/);
+    assert.match(profileApi, /현재 로그인한 계정의 구성원 프로필은 삭제할 수 없습니다/);
     assert.match(profileApi, /example@domain\.com/);
     assert.match(profileApi, /is_admin=eq\.true/);
     assert.match(profileApi, /member_contacts/);
@@ -75,7 +81,10 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(contactMigration, /revoke all on public\.member_contacts from anon, authenticated/i);
     assert.match(contactMigration, /grant select, insert, update, delete on public\.member_contacts to service_role/i);
     assert.match(profileApi, /sort_order\.desc&limit=1/);
-    assert.match(profileApi, /마지막 어드민 프로필은 삭제할 수 없습니다/);
+    assert.match(profileApi, /어드민 권한이 있는 구성원은 삭제할 수 없습니다/);
+    assert.ok(editorScript.indexOf("validate_only: true") < editorScript.indexOf(".update(payload)"));
+    assert.match(editorScript, /어드민 권한이 있는 구성원은 삭제할 수 없습니다/);
+    assert.match(editorCss, /#member-profile-delete:disabled[^}]*cursor:\s*not-allowed/);
     assert.match(memberSchema, /admin_reorder_members/);
     assert.match(memberMigration, /Admins can update member admin flags/);
     assert.match(memberMigration, /grant update \(is_admin\)/);
@@ -83,6 +92,7 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(serviceRoleMigration, /grant select, insert, update, delete on public\.members to service_role/i);
     assert.match(serviceRoleMigration, /grant select, insert, update, delete on public\.member_access to service_role/i);
     assert.match(sessionTimeout, /60 \* 60 \* 1000/);
+    assert.match(editorCss, /#member-profile-move-up:disabled[^}]*background:\s*#d9d5d2/);
 });
 
 test("magic links return through the existing member callback then continue to the editor", () => {
