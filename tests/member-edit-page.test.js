@@ -89,6 +89,8 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorScript, /from\("donation-usage-reports"\)/);
     assert.match(editorScript, /deleteDonationUsageReport/);
     assert.match(donationPage, /donation-reports-list/);
+    assert.doesNotMatch(donationPage, /view\.html\?idx=(?:121|51|50)/);
+    assert.match(donationPage, /class="footer"/);
     assert.match(donationReportsScript, /from\("donation_usage_reports"\)/);
     assert.match(donationReportsScript, /donation-usage-reports/);
     assert.match(donationReportsScript, /공익법인법에 따라, 사단법인 정책법령연구소의 해당 연도 연간 기부금 모금액 및 활용실적 명세서를 공개합니다/);
