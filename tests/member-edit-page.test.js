@@ -63,8 +63,12 @@ test("dedicated profile page includes editable member fields and a return link",
 test("shared footer details use compact spacing and flow on one line", () => {
     for (const stylesheet of [commonCss, styleCss]) {
         assert.match(stylesheet, /\.footer \.box \{[^}]*padding:12\.5px 0/);
-        assert.match(stylesheet, /\.footer \.box br \{\s*display: none\s*\}/);
+        assert.match(stylesheet, /\.footer \.box \{[^}]*white-space:pre-wrap/);
+        assert.match(stylesheet, /\.line_box2, \.line_box3 \{[^}]*margin:20px 0/);
+        assert.match(stylesheet, /\.menu_bottom li a \{[^}]*color:#aaa/);
+        assert.match(stylesheet, /\.footer \.copy \{[^}]*color:#aaa/);
     }
+    assert.match(donationPage, /<div class="box">[^<]*  대표 : 강호정  사업자등록번호/);
 });
 
 test("editor checks account permissions and uses the protected members update flow", () => {

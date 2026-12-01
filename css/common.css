@@ -175,8 +175,7 @@ h3.sub_title { width: 1200px; font-size:18px; color:#333; padding:0; margin:50px
 
 
 .line_box { clear: both; display: block; width: 100%; height: 1px; background-color: #ebebeb; margin:1px 0}
-.line_box2 { clear: both; display: block; width: 100%; height: 1px; background-color: #ebebeb; margin:40px 0}
-.line_box3 { clear: both; display: block; width: 100%; height: 1px; background-color: #ebebeb; margin:100px 0}
+.line_box2, .line_box3 { clear: both; display: block; width: 100%; height: 1px; background-color: #ebebeb; margin:20px 0}
 .blank_box { clear: both; display: block; width: 100%; height: 100px; background-color:transparent; margin:0}
 
 
@@ -609,27 +608,27 @@ u-full-width, .u-full-height, [class*=ncss-] * { box-sizing: border-box;}
 .menu_bottom ul { position: relative; display:inline-block; margin-bottom: 10px; }
 .menu_bottom li {display:inline-block; padding:15px 60px 15px 0; text-align: left; vertical-align: top;  }
 .menu_bottom li h1  { color:#fff; font-size: 12px; margin: 20px 0; font-weight:600;  }
-.menu_bottom li a { display:block; color:#808080; font-size:12px; font-weight:500; letter-spacing:0em; text-decoration:none; text-transform:uppercase;  padding:0px 3px 4px 0; margin:0; font-weight:400; line-height:1.6em;  border-bottom:1px #222222 solid; transition: all 0.3s;  }
+.menu_bottom li a { display:block; color:#aaa; font-size:12px; font-weight:500; letter-spacing:0em; text-decoration:none; text-transform:uppercase;  padding:0px 3px 4px 0; margin:0; font-weight:400; line-height:1.6em;  border-bottom:1px #222222 solid; transition: all 0.3s;  }
 .menu_bottom li a:visited {}
 .menu_bottom li a:hover   { color:#fff; border-bottom:1px #808080 solid; transition: all 0.3s;  }
 .menu_bottom li a:active  { color:#fff; }
 
-.footer .box { display:block; margin:0 auto 25px;  text-align:left; padding:12.5px 0; font-size:11px; line-height:1.8em; color:#999; border-top: #333333 solid 1px; border-bottom: #333333 solid 1px;  }
+.footer .box { display:block; margin:0 auto 25px;  text-align:left; padding:12.5px 0; font-size:11px; line-height:1.8em; color:#b0b0b0; white-space:pre-wrap; border-top: #333333 solid 1px; border-bottom: #333333 solid 1px;  }
 .footer .box br { display: none }
-.footer .box span { font-weight:100; color:#666; padding:0 5px; font-family:돋움 }
+.footer .box span { font-weight:100; color:#aaa; padding:0 5px; font-family:돋움 }
 .footer .box a:link,
 .footer .box a:active,
-.footer .box a:visited {color:#444;  }
-.footer .box a:hover {color:#000; }
-.footer .box .footer_logo { display:inline-block; width:250px; margin-top:40px; vertical-align:top; color: #999999 }
+.footer .box a:visited {color:#aaa;  }
+.footer .box a:hover {color:#fff; }
+.footer .box .footer_logo { display:inline-block; width:250px; margin-top:40px; vertical-align:top; color: #b0b0b0 }
 .footer .box .footer_logo img  { height: 30px; margin-bottom: 30px;  }
 
 .footer .box .privacy_box { float:right; margin-top:-70px; }
-.footer .box .privacy_box a { color:#919090; font-size:13px; text-decoration:none    }
+.footer .box .privacy_box a { color:#b0b0b0; font-size:13px; text-decoration:none    }
 .footer .box .privacy_box .line { font-weight:100; color:#bdbdbd; padding:0 5px; font-family:돋움 }
 
-.footer .copy { margin: 0 auto;  color:#808080; line-height:1em; font-size:12px; text-align: left; padding-bottom: 25px; }
-.footer .copy a { margin: 0; color: #808080; }
+.footer .copy { margin: 0 auto;  color:#aaa; line-height:1em; font-size:12px; text-align: left; padding-bottom: 25px; }
+.footer .copy a { margin: 0; color: #aaa; }
 .footer .copy a:first-child {  }
 
 
@@ -1640,8 +1639,7 @@ h3.sub_title { width: 100%; font-size:18px; color:#333; padding:0; margin:30px a
     
 
     .line_box { clear: both; display: block; width: 100%; height: 1px; background-color: #ebebeb; margin:1px 0}
-    .line_box2 { clear: both; display: block; width: 100%; height: 1px; background-color: #ebebeb; margin:40px 0}
-     .line_box3 { clear: both; display: block; width: 100%; height: 1px; background-color: #ebebeb; margin:60px 0}
+    .line_box2, .line_box3 { clear: both; display: block; width: 100%; height: 1px; background-color: #ebebeb; margin:20px 0}
 .blank_box { clear: both; display: block; width: 100%; height: 40px; background-color:transparent; margin:0}
 
 
@@ -2153,7 +2151,7 @@ h3.sub_title { width: 100%; font-size:18px; color:#333; padding:0; margin:30px a
 
     .footer .box br { display: none }
 
-    .footer .copy { margin: 0 auto;  color:#808080; line-height:1em; font-size:10px; text-align: left; padding-bottom: 25px; }
+    .footer .copy { margin: 0 auto;  color:#aaa; line-height:1em; font-size:10px; text-align: left; padding-bottom: 25px; }
 
 
 
