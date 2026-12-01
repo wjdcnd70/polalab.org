@@ -26,6 +26,9 @@ const adminProfileView = document.querySelector("#member-admin-profile-view");
 const adminDonationView = document.querySelector("#member-admin-donation-view");
 const donationUsageStatus = document.querySelector("#donation-usage-status");
 const donationUsageList = document.querySelector("#donation-usage-list");
+const donationUsageForm = document.querySelector("#donation-usage-form");
+const donationUsageYear = document.querySelector("#donation-usage-year");
+const donationUsagePdf = document.querySelector("#donation-usage-pdf");
 const adminMenuButtons = [...document.querySelectorAll("[data-admin-view]")];
 
 let profiles = [];
@@ -61,6 +64,7 @@ async function showAdminView(view) {
 async function loadDonationUsageReports() {
     donationUsageStatus.textContent = "기부금 활용실적을 불러오고 있습니다.";
     donationUsageList.replaceChildren();
+    donationUsageForm.hidden = !access?.is_admin;
     const { data, error } = await supabase
         .from("donation_usage_reports")
         .select("report_year,statement_pdf_path")
@@ -69,14 +73,10 @@ async function loadDonationUsageReports() {
         donationUsageStatus.textContent = `기부금 활용실적을 불러오지 못했습니다: ${error.message}`;
         return;
     }
-    if (!data?.length) {
-        donationUsageStatus.textContent = "등록된 기부금 활용실적이 없습니다.";
-        return;
-    }
-
-    donationUsageStatus.textContent = "연도를 선택해 PDF 명세서를 열 수 있습니다.";
+    donationUsageStatus.textContent = data?.length ? "연도를 선택해 PDF 명세서를 열 수 있습니다." : "등록된 기부금 활용실적이 없습니다.";
     for (const report of data) {
         const item = document.createElement("li");
+        item.className = "donation-usage-item";
         const link = document.createElement("a");
         link.href = /^https?:\/\//i.test(report.statement_pdf_path)
             ? report.statement_pdf_path
@@ -85,8 +85,80 @@ async function loadDonationUsageReports() {
         link.rel = "noopener noreferrer";
         link.textContent = `${report.report_year}년 기부금 활용실적 PDF`;
         item.append(link);
+        if (access?.is_admin) {
+            const removeButton = document.createElement("button");
+            removeButton.className = "donation-usage-delete";
+            removeButton.type = "button";
+            removeButton.textContent = "삭제";
+            removeButton.setAttribute("aria-label", `${report.report_year}년 기부금 활용실적 삭제`);
+            removeButton.addEventListener("click", () => deleteDonationUsageReport(report));
+            item.append(removeButton);
+        }
         donationUsageList.append(item);
     }
+}
+
+donationUsageForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!access?.is_admin || !supabase) return;
+    const year = Number(donationUsageYear.value);
+    const file = donationUsagePdf.files[0];
+    if (!Number.isInteger(year) || year < 1900 || year > 9999) {
+        donationUsageStatus.textContent = "해당년도를 올바르게 입력해 주세요.";
+        return;
+    }
+    if (!file || (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf")) {
+        donationUsageStatus.textContent = "PDF 명세서 파일을 선택해 주세요.";
+        return;
+    }
+    if (file.size > 20 * 1024 * 1024) {
+        donationUsageStatus.textContent = "PDF 파일은 20MB 이하로 선택해 주세요.";
+        return;
+    }
+
+    const submit = donationUsageForm.querySelector("button[type=submit]");
+    submit.disabled = true;
+    donationUsageStatus.textContent = `${year}년 실적을 추가하고 있습니다.`;
+    const path = `${year}/${crypto.randomUUID()}.pdf`;
+    let uploaded = false;
+    try {
+        const { error: uploadError } = await supabase.storage
+            .from("donation-usage-reports")
+            .upload(path, file, { contentType: "application/pdf", upsert: false });
+        if (uploadError) throw uploadError;
+        uploaded = true;
+        const { error: insertError } = await supabase.from("donation_usage_reports").insert({
+            report_year: year,
+            statement_pdf_path: path
+        });
+        if (insertError) throw insertError;
+        donationUsageForm.reset();
+        await loadDonationUsageReports();
+        donationUsageStatus.textContent = `${year}년 기부금 활용실적을 추가했습니다.`;
+    } catch (error) {
+        if (uploaded) await supabase.storage.from("donation-usage-reports").remove([path]);
+        donationUsageStatus.textContent = `추가하지 못했습니다: ${error.message}`;
+    } finally {
+        submit.disabled = false;
+    }
+});
+
+async function deleteDonationUsageReport(report) {
+    if (!access?.is_admin || !supabase) return;
+    if (!window.confirm(`${report.report_year}년 기부금 활용실적을 삭제할까요? PDF 파일과 목록에서 모두 제거됩니다.`)) return;
+    donationUsageStatus.textContent = `${report.report_year}년 실적을 삭제하고 있습니다.`;
+    const { error } = await supabase.from("donation_usage_reports").delete().eq("report_year", report.report_year);
+    if (error) {
+        donationUsageStatus.textContent = `삭제하지 못했습니다: ${error.message}`;
+        return;
+    }
+    const storageError = /^https?:\/\//i.test(report.statement_pdf_path)
+        ? null
+        : (await supabase.storage.from("donation-usage-reports").remove([report.statement_pdf_path])).error;
+    await loadDonationUsageReports();
+    donationUsageStatus.textContent = storageError
+        ? `목록은 삭제했지만 PDF 파일 삭제에 실패했습니다: ${storageError.message}`
+        : `${report.report_year}년 기부금 활용실적을 삭제했습니다.`;
 }
 
 function getRememberedProfileId() {
@@ -168,7 +240,7 @@ function renderProfiles(selectedId = activeProfile?.id || getRememberedProfileId
     profileForm.hidden = false;
     setStatus(access.is_admin
         ? adminApiAvailable
-            ? "관리자 로그인됨 · 프로필 추가, 수정, 삭제와 순서 변경을 할 수 있습니다."
+            ? "관리자 로그인됨 · 홈페이지 프로필과 기부금 활용실적을 관리할 수 있습니다."
             : `관리자 로그인됨 · 서버 API 확인 실패${adminApiError ? `: ${adminApiError}` : "."}`
         : "구성원 로그인됨 · 본인 프로필을 수정할 수 있습니다.");
 }

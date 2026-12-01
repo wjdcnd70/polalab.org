@@ -14,13 +14,14 @@ const adminFlagMigration = await readFile(new URL("../supabase/migrations/202611
 const serviceRoleMigration = await readFile(new URL("../supabase/migrations/20261201_grant_member_profile_service_role.sql", import.meta.url), "utf8");
 const contactMigration = await readFile(new URL("../supabase/migrations/20261201_member_contacts.sql", import.meta.url), "utf8");
 const donationReportsMigration = await readFile(new URL("../supabase/migrations/20261201_donation_usage_reports.sql", import.meta.url), "utf8");
+const donationReportStorageMigration = await readFile(new URL("../supabase/migrations/20261201_donation_usage_report_storage.sql", import.meta.url), "utf8");
 const moveFunction = editorScript.match(/async function moveSelectedProfile[\s\S]*?\n}\n/)?.[0] || "";
 
 test("dedicated profile page includes editable member fields and a return link", () => {
     assert.match(page, /class="nav-wrap"/);
     assert.match(page, /class="mainmenu"/);
     assert.match(page, /src="\/js\/member-login-menu\.js"/);
-    assert.match(page, /<h1>프로필 관리<\/h1>/);
+    assert.match(page, /<h1>홈페이지 관리<\/h1>/);
     assert.doesNotMatch(page, /구성원 관리|초대 요청|member-invite|invite-request/);
     for (const id of [
         "member-edit-login",
@@ -29,6 +30,9 @@ test("dedicated profile page includes editable member fields and a return link",
         "member-admin-profile-view",
         "donation-usage-status",
         "donation-usage-list",
+        "donation-usage-form",
+        "donation-usage-year",
+        "donation-usage-pdf",
         "member-profile-form",
         "member-profile-selector",
         "member-profile-email",
@@ -81,6 +85,13 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorScript, /if \(!access\?\.is_admin\) return/);
     assert.match(editorScript, /from\("donation_usage_reports"\)/);
     assert.match(editorScript, /from\("donation-usage-reports"\)/);
+    assert.match(editorScript, /deleteDonationUsageReport/);
+    assert.match(editorScript, /donationUsageForm\.addEventListener\("submit"/);
+    assert.match(donationReportStorageMigration, /Admins can upload donation usage report PDFs/);
+    assert.match(donationReportStorageMigration, /Admins can delete donation usage report PDFs/);
+    assert.match(donationReportStorageMigration, /Public can view donation usage report PDFs/);
+    assert.match(page, /data-admin-view="profiles"[^>]*aria-pressed="true">프로필 관리/);
+    assert.ok(page.indexOf('data-admin-view="profiles"') < page.indexOf('data-admin-view="donation-usage"'));
     assert.match(editorScript, /validate_only: true/);
     assert.match(editorScript, /polalabMemberSelectedProfileId/);
     assert.match(editorScript, /requestAnimationFrame\(\(\) => profileListWindow\.querySelector/);

@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="구성원 프로필 관리">
-    <title>구성원 프로필 관리 | 정책법령연구소</title>
+    <meta name="description" content="홈페이지 관리">
+    <title>홈페이지 관리 | 정책법령연구소</title>
     <link rel="shortcut icon" type="image/png" href="/images/favicon.png">
     <link href="/css/common.css" rel="stylesheet" type="text/css">
     <link href="/css/member-edit.css" rel="stylesheet" type="text/css">
@@ -84,8 +84,8 @@
 
     <main class="member-edit-main">
         <div class="member-edit-heading">
-            <h1>프로필 관리</h1>
-            <span>이름, 직책, 사진과 학력 및 경력을 수정할 수 있습니다.</span>
+            <h1>홈페이지 관리</h1>
+            <span>홈페이지 구성원 프로필과 기부금 활용실적을 관리합니다.</span>
         </div>
 
         <section class="member-edit-panel" aria-label="로그인 및 프로필 편집">
@@ -105,12 +105,19 @@
         </section>
 
         <nav id="member-admin-menu" class="member-admin-menu" aria-label="관리 메뉴" hidden>
-            <button class="member-admin-menu__item" type="button" data-admin-view="donation-usage" aria-pressed="false">기부금 활용실적</button>
             <button class="member-admin-menu__item" type="button" data-admin-view="profiles" aria-pressed="true">프로필 관리</button>
+            <button class="member-admin-menu__item" type="button" data-admin-view="donation-usage" aria-pressed="false">기부금 활용실적</button>
         </nav>
 
         <section id="member-admin-donation-view" class="member-admin-view" aria-label="기부금 활용실적" hidden>
             <h2>기부금 활용실적</h2>
+            <form id="donation-usage-form" class="donation-usage-form" hidden>
+                <label for="donation-usage-year">해당년도</label>
+                <input id="donation-usage-year" name="report_year" type="number" min="1900" max="9999" step="1" required>
+                <label for="donation-usage-pdf">명세서 파일 (PDF)</label>
+                <input id="donation-usage-pdf" name="statement_pdf" type="file" accept="application/pdf,.pdf" required>
+                <button class="member-edit-button member-edit-button--save" type="submit">실적 추가</button>
+            </form>
             <p id="donation-usage-status" class="member-edit-status" role="status" aria-live="polite">기부금 활용실적을 불러오고 있습니다.</p>
             <ul id="donation-usage-list" class="donation-usage-list"></ul>
         </section>
