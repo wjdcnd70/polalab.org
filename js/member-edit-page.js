@@ -59,6 +59,7 @@ async function callProfileApi(method, body) {
 function renderProfile(profile) {
     if (!profile) return;
     activeProfile = profile;
+    saveButton.textContent = creatingProfile ? "구성원 추가" : "변경 내용 저장";
     profileForm.elements.email.value = profile.email || (profile.id === access?.member_id ? activeUser?.email || "" : "");
     profileForm.elements.email.required = creatingProfile || !access?.is_admin;
     profileForm.elements.name.value = profile.name;
@@ -115,7 +116,7 @@ function rebuildProfileSelector(editableProfiles, selectedId) {
     for (const profile of editableProfiles) {
         const option = document.createElement("option");
         option.value = profile.id;
-        option.textContent = `${profile.name} · ${profile.role || "구성원"}`;
+        option.textContent = profile.role ? `${profile.name} · ${profile.role}` : profile.name;
         profileSelector.append(option);
     }
     const selectedProfileId = editableProfiles.some(profile => profile.id === selectedId)
@@ -146,7 +147,7 @@ function renderProfileListWindow(editableProfiles, selectedIndex) {
             item.setAttribute("aria-selected", String(selected));
             item.tabIndex = selected ? 0 : -1;
             item.dataset.profileId = profile.id;
-            item.textContent = `${profile.name} · ${profile.role || "구성원"}`;
+            item.textContent = profile.role ? `${profile.name} · ${profile.role}` : profile.name;
         }
         profileListWindow.append(item);
     }
@@ -262,12 +263,12 @@ function startNewProfile() {
     profileForm.hidden = false;
     profileForm.reset();
     profileForm.elements.email.required = true;
-    profileForm.elements.role.value = "구성원";
+    profileForm.elements.role.value = "";
     photoPreview.src = DEFAULT_MEMBER_PHOTO;
     photoPreview.hidden = false;
     adminRoleWrap.hidden = true;
     deleteButton.hidden = true;
-    saveButton.textContent = "구성원 추가 및 초대 보내기";
+    saveButton.textContent = "구성원 추가";
     message.textContent = "이름과 이메일은 필수입니다. 사진을 선택하지 않으면 기본 이미지가 사용됩니다.";
     setStatus("새 구성원 프로필을 입력해 주세요.");
 }
@@ -460,7 +461,7 @@ profileForm.addEventListener("submit", async event => {
 
     const submit = profileForm.querySelector("button[type=submit]");
     submit.disabled = true;
-    message.textContent = creatingProfile ? "구성원 계정을 초대하고 있습니다." : "저장 중입니다.";
+    message.textContent = creatingProfile ? "구성원 프로필을 추가하고 있습니다." : "저장 중입니다.";
     const photo = profileForm.elements.photo.files[0];
     let uploadedObjectPath = null;
     let rowSaved = false;
@@ -468,7 +469,7 @@ profileForm.addEventListener("submit", async event => {
     try {
         const email = profileForm.elements.email.value.trim().toLowerCase();
         const name = profileForm.elements.name.value.trim();
-        const role = profileForm.elements.role.value.trim() || "구성원";
+        const role = profileForm.elements.role.value.trim();
         const careerItems = profileForm.elements.career_items.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
 
         if (!creatingProfile && access.is_admin && activeProfile) {
@@ -481,7 +482,7 @@ profileForm.addEventListener("submit", async event => {
 
         if (creatingProfile) {
             if (!access.is_admin || !adminApiAvailable) throw new Error("관리자 서버 설정이 필요합니다.");
-            const { profile, invited } = await callProfileApi("POST", { email, name, role, career_items: careerItems });
+            const { profile, linked } = await callProfileApi("POST", { email, name, role, career_items: careerItems });
             activeProfile = profile;
             rowSaved = true;
             let photoUrl = DEFAULT_MEMBER_PHOTO;
@@ -495,9 +496,9 @@ profileForm.addEventListener("submit", async event => {
             creatingProfile = false;
             if (orderDirty) await persistProfileOrder();
             renderProfiles(profile.id);
-            message.textContent = invited
-                ? `구성원을 추가하고 ${email} 주소로 초대 메일을 보냈습니다.`
-                : `구성원을 추가하고 기존 ${email} 로그인 계정에 연결했습니다.`;
+            message.textContent = linked
+                ? `구성원을 추가하고 기존 ${email} 로그인 계정에 연결했습니다. 초대 메일은 보내지 않았습니다.`
+                : "구성원 프로필을 추가했습니다. 초대 메일은 보내지 않았습니다.";
             return;
         }
 

@@ -12,6 +12,7 @@ const memberSchema = await readFile(new URL("../supabase/schema.sql", import.met
 const memberMigration = await readFile(new URL("../supabase/migrations/20261130_admin_reorder_members.sql", import.meta.url), "utf8");
 const adminFlagMigration = await readFile(new URL("../supabase/migrations/20261130_member_admin_flag_policy.sql", import.meta.url), "utf8");
 const serviceRoleMigration = await readFile(new URL("../supabase/migrations/20261201_grant_member_profile_service_role.sql", import.meta.url), "utf8");
+const contactMigration = await readFile(new URL("../supabase/migrations/20261201_member_contacts.sql", import.meta.url), "utf8");
 const moveFunction = editorScript.match(/async function moveSelectedProfile[\s\S]*?\n}\n/)?.[0] || "";
 
 test("dedicated profile page includes editable member fields and a return link", () => {
@@ -64,8 +65,15 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorScript, /polalabMemberDirectoryOrderUpdatedAt/);
     assert.match(editorScript, /supabase\.auth\.updateUser\(/);
     assert.match(editorScript, /DEFAULT_MEMBER_PHOTO/);
+    assert.match(editorScript, /profileForm\.elements\.role\.value = ""/);
+    assert.match(editorScript, /const role = profileForm\.elements\.role\.value\.trim\(\)/);
+    assert.match(editorScript, /초대 메일은 보내지 않았습니다/);
     assert.match(profileApi, /example@domain\.com/);
     assert.match(profileApi, /is_admin=eq\.true/);
+    assert.match(profileApi, /member_contacts/);
+    assert.match(contactMigration, /enable row level security/i);
+    assert.match(contactMigration, /revoke all on public\.member_contacts from anon, authenticated/i);
+    assert.match(contactMigration, /grant select, insert, update, delete on public\.member_contacts to service_role/i);
     assert.match(profileApi, /sort_order\.desc&limit=1/);
     assert.match(profileApi, /마지막 어드민 프로필은 삭제할 수 없습니다/);
     assert.match(memberSchema, /admin_reorder_members/);

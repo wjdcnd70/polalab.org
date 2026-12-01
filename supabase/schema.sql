@@ -16,8 +16,14 @@ create table if not exists public.member_access (
     constraint member_access_role_target check (is_admin or member_id is not null)
 );
 
+create table if not exists public.member_contacts (
+    member_id text primary key references public.members(id) on delete cascade,
+    email text not null
+);
+
 alter table public.members enable row level security;
 alter table public.member_access enable row level security;
+alter table public.member_contacts enable row level security;
 
 create or replace function public.is_member_admin()
 returns boolean
@@ -147,10 +153,12 @@ grant update (name, role, photo_url, career_items, sort_order) on public.members
 revoke all on public.member_access from anon, authenticated;
 grant select (user_id, member_id, is_admin) on public.member_access to authenticated;
 grant update (is_admin) on public.member_access to authenticated;
+revoke all on public.member_contacts from anon, authenticated;
 
 -- The server-side Pages Function uses the service_role key for admin profile management.
 grant select, insert, update, delete on public.members to service_role;
 grant select, insert, update, delete on public.member_access to service_role;
+grant select, insert, update, delete on public.member_contacts to service_role;
 
 create or replace function public.guard_member_order_change()
 returns trigger

@@ -86,26 +86,42 @@ async function getProfiles(config) {
     );
     if (!accessResponse.ok) throw new Error(accessRows?.message || "구성원 계정 연결을 확인하지 못했습니다.");
 
+    const { response: contactResponse, data: contactRows } = await supabaseRequest(
+        config,
+        "/rest/v1/member_contacts?select=member_id,email"
+    );
+    if (!contactResponse.ok) throw new Error(contactRows?.message || "구성원 연락처를 확인하지 못했습니다.");
+
     const users = await listUsers(config);
     const emailByUser = new Map(users.map(user => [user.id, user.email || ""]));
     const accessByMember = new Map((accessRows || []).map(row => [row.member_id, row]));
+    const contactByMember = new Map((contactRows || []).map(row => [row.member_id, row.email || ""]));
     return (profiles || []).map(profile => {
         const accountEmail = emailByUser.get(accessByMember.get(profile.id)?.user_id) || "";
+        const email = accountEmail || contactByMember.get(profile.id) || "";
         return {
             ...profile,
-            email: accountEmail || "example@domain.com",
-            email_is_placeholder: !accountEmail,
+            email: email || "example@domain.com",
+            email_is_placeholder: !email,
             is_admin: accessByMember.get(profile.id)?.is_admin === true
         };
     });
 }
 
-async function createProfile(config, request, body) {
+async function createProfile(config, body) {
     const name = String(body.name || "").trim();
     const email = String(body.email || "").trim().toLowerCase();
     if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         return respond({ error: "이름과 올바른 이메일을 입력해 주세요." }, 400);
     }
+
+    const duplicateQuery = new URLSearchParams({ email: `eq.${email}`, select: "member_id", limit: "1" });
+    const { response: duplicateResponse, data: duplicateRows } = await supabaseRequest(
+        config,
+        `/rest/v1/member_contacts?${duplicateQuery}`
+    );
+    if (!duplicateResponse.ok) return respond({ error: "기존 구성원 이메일을 확인하지 못했습니다." }, 500);
+    if (duplicateRows?.length) return respond({ error: "이미 다른 구성원 프로필에서 사용하는 이메일입니다." }, 409);
 
     const { response: sortResponse, data: sortRows } = await supabaseRequest(
         config,
@@ -116,26 +132,22 @@ async function createProfile(config, request, body) {
     const profile = {
         id: crypto.randomUUID(),
         name,
-        role: String(body.role || "구성원").trim() || "구성원",
+        role: String(body.role || "").trim(),
         photo_url: DEFAULT_PHOTO,
         career_items: Array.isArray(body.career_items) ? body.career_items : [],
         sort_order: Number(sortRows?.[0]?.sort_order || 0) + 1
     };
 
-    let invitedUser;
+    let existingUser = null;
     let existingAccess = null;
-    let newlyInvited = false;
     try {
-        invitedUser = (await listUsers(config)).find(user => user.email?.toLowerCase() === email);
-        if (invitedUser) {
-            const userQuery = new URLSearchParams({ user_id: `eq.${invitedUser.id}`, select: "user_id,member_id,is_admin" });
+        existingUser = (await listUsers(config)).find(user => user.email?.toLowerCase() === email) || null;
+        if (existingUser) {
+            const userQuery = new URLSearchParams({ user_id: `eq.${existingUser.id}`, select: "user_id,member_id,is_admin" });
             const { response, data } = await supabaseRequest(config, `/rest/v1/member_access?${userQuery}`);
             if (!response.ok) throw new Error("기존 계정 권한을 확인하지 못했습니다.");
             existingAccess = data?.[0] || null;
             if (existingAccess?.member_id) throw new Error("이 이메일은 이미 다른 구성원 프로필에 연결되어 있습니다.");
-        } else {
-            invitedUser = await inviteMember(config, request, email, profile.id);
-            newlyInvited = true;
         }
     } catch (error) {
         return respond({ error: error.message }, 400);
@@ -147,27 +159,41 @@ async function createProfile(config, request, body) {
         prefer: "return=representation"
     });
     if (!profileResponse.ok) {
-        if (newlyInvited) await supabaseRequest(config, `/auth/v1/admin/users/${invitedUser.id}`, { method: "DELETE" });
         return respond({ error: profileData?.message || "프로필을 생성하지 못했습니다." }, 500);
     }
 
-    const accessPath = existingAccess
-        ? `/rest/v1/member_access?user_id=eq.${encodeURIComponent(invitedUser.id)}`
-        : "/rest/v1/member_access";
-    const { response: accessResponse, data: accessData } = await supabaseRequest(config, accessPath, {
-        method: existingAccess ? "PATCH" : "POST",
-        body: { user_id: invitedUser.id, member_id: profile.id, is_admin: existingAccess?.is_admin === true },
+    const { response: contactResponse, data: contactData } = await supabaseRequest(config, "/rest/v1/member_contacts", {
+        method: "POST",
+        body: { member_id: profile.id, email },
         prefer: "return=minimal"
     });
-    if (!accessResponse.ok) {
+    if (!contactResponse.ok) {
         await supabaseRequest(config, `/rest/v1/members?id=eq.${encodeURIComponent(profile.id)}`, { method: "DELETE" });
-        if (newlyInvited) await supabaseRequest(config, `/auth/v1/admin/users/${invitedUser.id}`, { method: "DELETE" });
-        return respond({ error: accessData?.message || "구성원 로그인 권한을 연결하지 못했습니다." }, 500);
+        return respond({ error: contactData?.message || "구성원 이메일을 저장하지 못했습니다." }, 500);
+    }
+
+    let linked = false;
+    if (existingUser) {
+        const accessPath = existingAccess
+            ? `/rest/v1/member_access?user_id=eq.${encodeURIComponent(existingUser.id)}`
+            : "/rest/v1/member_access";
+        const { response: accessResponse, data: accessData } = await supabaseRequest(config, accessPath, {
+            method: existingAccess ? "PATCH" : "POST",
+            body: { user_id: existingUser.id, member_id: profile.id, is_admin: existingAccess?.is_admin === true },
+            prefer: "return=minimal"
+        });
+        if (!accessResponse.ok) {
+            await supabaseRequest(config, `/rest/v1/member_contacts?member_id=eq.${encodeURIComponent(profile.id)}`, { method: "DELETE" });
+            await supabaseRequest(config, `/rest/v1/members?id=eq.${encodeURIComponent(profile.id)}`, { method: "DELETE" });
+            return respond({ error: accessData?.message || "기존 구성원 계정을 연결하지 못했습니다." }, 500);
+        }
+        linked = true;
     }
 
     return respond({
         profile: { ...profile, email, is_admin: existingAccess?.is_admin === true },
-        invited: newlyInvited
+        invited: false,
+        linked
     }, 201);
 }
 
@@ -180,7 +206,7 @@ export async function onRequest({ request, env }) {
 
     try {
         if (request.method === "GET") return respond({ profiles: await getProfiles(config) });
-        if (request.method === "POST") return createProfile(config, request, await request.json());
+        if (request.method === "POST") return createProfile(config, await request.json());
 
         const body = await request.json();
         const id = String(body.id || "");

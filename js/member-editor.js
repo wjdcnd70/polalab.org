@@ -42,7 +42,7 @@ function createPopup(profile) {
     text.className = "popup_text";
     const heading = document.createElement("h3");
     const role = document.createElement("span");
-    role.textContent = profile.role || "구성원";
+    role.textContent = profile.role || "";
     heading.append(role, document.createTextNode(profile.name));
     const career = document.createElement("div");
     career.className = "career";
@@ -65,7 +65,7 @@ function createCard(profile) {
     image.alt = `${profile.name} 사진`;
     const heading = document.createElement("h3");
     const role = document.createElement("span");
-    role.textContent = profile.role || "구성원";
+    role.textContent = profile.role || "";
     heading.append(role, document.createTextNode(profile.name));
     const career = document.createElement("div");
     career.className = "career";
