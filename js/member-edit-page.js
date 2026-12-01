@@ -409,8 +409,9 @@ profileForm.addEventListener("submit", async event => {
 
         if (!creatingProfile && access.is_admin && activeProfile) {
             const emailChanged = email && email.toLowerCase() !== (activeProfile.email || "").toLowerCase();
-            if (emailChanged && !adminApiAvailable) {
-                throw new Error("프로필과 로그인 이메일을 변경하지 않았습니다. Cloudflare Pages 스테이징 Preview 환경 변수에 SUPABASE_URL과 SUPABASE_SECRET_KEY를 설정한 뒤 다시 시도해 주세요.");
+            const adminRoleChanged = adminRoleInput.checked !== (activeProfile.is_admin === true);
+            if ((emailChanged || adminRoleChanged) && !adminApiAvailable) {
+                throw new Error("로그인 계정이나 어드민 권한을 변경할 수 없습니다. Cloudflare Pages의 SUPABASE_URL과 SUPABASE_SECRET_KEY 설정 및 최신 Preview 배포를 확인한 뒤 다시 시도해 주세요.");
             }
         }
 
@@ -462,28 +463,15 @@ profileForm.addEventListener("submit", async event => {
             throw new Error("어드민 계정을 연결하려면 실제 로그인 이메일 주소를 입력해 주세요.");
         }
         if (access.is_admin && (emailChanged || adminRoleInput.checked !== nextIsAdmin)) {
-            if (adminApiAvailable) {
-                const result = await callProfileApi("PATCH", {
-                    id: currentProfile.id,
-                    email: emailChanged ? email : "",
-                    is_admin: adminRoleInput.checked
-                });
-                nextIsAdmin = result.is_admin;
-                accountNotice = result.invited
-                    ? " 로그인 초대 메일을 발송했습니다."
-                    : emailChanged ? " 로그인 이메일을 변경했습니다." : " 어드민 권한을 변경했습니다.";
-            } else {
-                const { data: accessRow, error: accessUpdateError } = await supabase
-                    .from("member_access")
-                    .update({ is_admin: adminRoleInput.checked })
-                    .eq("member_id", currentProfile.id)
-                    .select("user_id")
-                    .maybeSingle();
-                if (accessUpdateError) throw accessUpdateError;
-                if (!accessRow) throw new Error("연결된 로그인 계정이 없습니다. 실제 이메일로 계정을 먼저 연결해 주세요.");
-                nextIsAdmin = adminRoleInput.checked;
-                accountNotice = " 어드민 권한을 변경했습니다.";
-            }
+            const result = await callProfileApi("PATCH", {
+                id: currentProfile.id,
+                email: emailChanged ? email : "",
+                is_admin: adminRoleInput.checked
+            });
+            nextIsAdmin = result.is_admin;
+            accountNotice = result.invited
+                ? " 로그인 초대 메일을 발송했습니다."
+                : emailChanged ? " 로그인 이메일을 변경했습니다." : " 어드민 권한을 변경했습니다.";
         } else if (!access.is_admin && emailChanged) {
             const { error: emailError } = await supabase.auth.updateUser(
                 { email },

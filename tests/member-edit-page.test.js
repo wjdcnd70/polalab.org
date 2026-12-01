@@ -52,7 +52,9 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorScript, /callProfileApi\("PATCH"/);
     assert.match(editorScript, /adminRoleInput\.checked/);
     assert.match(editorScript, /adminRoleWrap\.hidden = !access\?\.is_admin \|\| creatingProfile/);
-    assert.match(editorScript, /\.update\(\{ is_admin: adminRoleInput\.checked \}\)/);
+    assert.match(editorScript, /const adminRoleChanged = adminRoleInput\.checked !== \(activeProfile\.is_admin === true\)/);
+    assert.match(editorScript, /if \(\(emailChanged \|\| adminRoleChanged\) && !adminApiAvailable\)/);
+    assert.doesNotMatch(editorScript, /\.update\(\{ is_admin: adminRoleInput\.checked \}\)/);
     assert.match(editorScript, /admin_reorder_members/);
     assert.match(editorScript, /access\.is_admin \? "example@domain\.com"/);
     assert.match(editorScript, /saveProfileOrderDirectly/);
