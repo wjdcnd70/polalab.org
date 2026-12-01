@@ -93,6 +93,7 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.match(legislativeActivitiesPage, /src="\/js\/research-activities-public\.js"/);
     assert.match(publicResearchActivitiesScript, /\.from\("research_activities"\)/);
     assert.match(publicResearchActivitiesScript, /\.eq\("activity_field", "입법"\)/);
+    assert.ok(publicResearchActivitiesScript.indexOf('.order("activity_date", { ascending: false })') < publicResearchActivitiesScript.indexOf('.order("display_order", { ascending: true })'));
     assert.match(publicResearchActivitiesScript, /characters\.length > 15 \? `\$\{characters\.slice\(0, 14\)\.join\(""\)\}…`/);
     assert.match(publicResearchActivitiesScript, /button\.title = activity\.title/);
     assert.match(publicResearchActivitiesScript, /cover_image_path,title,content,attachment_path/);
