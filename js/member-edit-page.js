@@ -131,8 +131,10 @@ function rebuildProfileSelector(editableProfiles, selectedId) {
 
 function renderProfileListWindow(editableProfiles, selectedIndex) {
     profileListWindow.replaceChildren();
-    for (let offset = -1; offset <= 1; offset += 1) {
-        const profile = editableProfiles[selectedIndex + offset];
+    const firstVisibleIndex = Math.max(0, Math.min(selectedIndex - 1, editableProfiles.length - 3));
+    for (let row = 0; row < 3; row += 1) {
+        const profileIndex = firstVisibleIndex + row;
+        const profile = editableProfiles[profileIndex];
         const item = document.createElement("div");
         item.className = "member-profile-list-window__item";
         if (!profile) {
@@ -140,8 +142,9 @@ function renderProfileListWindow(editableProfiles, selectedIndex) {
             item.setAttribute("aria-hidden", "true");
         } else {
             item.setAttribute("role", "option");
-            item.setAttribute("aria-selected", String(offset === 0));
-            item.tabIndex = offset === 0 ? 0 : -1;
+            const selected = profileIndex === selectedIndex;
+            item.setAttribute("aria-selected", String(selected));
+            item.tabIndex = selected ? 0 : -1;
             item.dataset.profileId = profile.id;
             item.textContent = `${profile.name} · ${profile.role || "구성원"}`;
         }
@@ -378,12 +381,15 @@ profileListWindow.addEventListener("keydown", event => {
     let nextIndex = selectedIndex;
     if (event.key === "ArrowUp") nextIndex -= 1;
     else if (event.key === "ArrowDown") nextIndex += 1;
+    else if (event.key === "PageUp") nextIndex -= 3;
+    else if (event.key === "PageDown") nextIndex += 3;
     else if (event.key === "Home") nextIndex = 0;
     else if (event.key === "End") nextIndex = editableProfiles.length - 1;
     else return;
 
     event.preventDefault();
-    const nextProfile = editableProfiles[nextIndex];
+    const boundedIndex = Math.max(0, Math.min(editableProfiles.length - 1, nextIndex));
+    const nextProfile = editableProfiles[boundedIndex];
     if (nextProfile) selectProfile(nextProfile.id);
 });
 
