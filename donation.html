@@ -244,20 +244,14 @@
 <h1 class="sub_title">기부금 활용실적</h1>
 
     <section class="donation-reports" aria-label="기부금 활용실적 명세서">
+        <p id="donation-reports-status" role="status" aria-live="polite">기부금 활용실적을 불러오고 있습니다.</p>
         <div class="donation-reports-layout">
             <div class="donation-reports-list-panel">
-                <p id="donation-reports-status" role="status" aria-live="polite">기부금 활용실적을 불러오고 있습니다.</p>
                 <ul id="donation-reports-list"></ul>
             </div>
-            <section class="donation-report-preview" aria-label="선택된 실적 미리보기">
-                <h2>선택된 파일 미리보기</h2>
+            <section class="donation-report-preview" aria-label="PDF 미리보기">
                 <div class="donation-report-preview__controls" aria-label="PDF 보기 기능">
-                    <button id="donation-report-previous" type="button" disabled>이전 페이지</button>
-                    <span id="donation-report-page" aria-live="polite">페이지 1</span>
-                    <button id="donation-report-next" type="button" disabled>다음 페이지</button>
-                    <span class="donation-report-preview__separator" aria-hidden="true"></span>
                     <button id="donation-report-zoom-out" type="button" disabled aria-label="축소">−</button>
-                    <button id="donation-report-zoom-fit" type="button" disabled>맞춤</button>
                     <button id="donation-report-zoom-in" type="button" disabled aria-label="확대">+</button>
                 </div>
                 <iframe id="donation-report-preview-frame" title="기부금 활용실적 PDF 미리보기" hidden></iframe>

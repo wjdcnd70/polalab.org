@@ -5,6 +5,7 @@ import test from "node:test";
 const page = await readFile(new URL("../member-edit.html", import.meta.url), "utf8");
 const donationPage = await readFile(new URL("../donation.html", import.meta.url), "utf8");
 const donationReportsScript = await readFile(new URL("../js/donation-reports.js", import.meta.url), "utf8");
+const donationReportsCss = await readFile(new URL("../css/donation-reports.css", import.meta.url), "utf8");
 const editorScript = await readFile(new URL("../js/member-edit-page.js", import.meta.url), "utf8");
 const memberCallback = await readFile(new URL("../js/member-editor.js", import.meta.url), "utf8");
 const editorCss = await readFile(new URL("../css/member-edit.css", import.meta.url), "utf8");
@@ -91,22 +92,23 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(donationPage, /donation-reports-list/);
     for (const id of [
         "donation-report-preview-frame",
-        "donation-report-previous",
-        "donation-report-next",
         "donation-report-zoom-out",
-        "donation-report-zoom-fit",
         "donation-report-zoom-in"
     ]) {
         assert.match(donationPage, new RegExp(`id="${id}"`));
     }
     assert.match(donationReportsScript, /function selectReport\(/);
-    assert.match(donationReportsScript, /currentPage \+= 1/);
     assert.match(donationReportsScript, /zoomPercent = Math\.min\(250, zoomPercent \+ 25\)/);
+    assert.doesNotMatch(donationPage, /선택된 파일 미리보기|이전 페이지|다음 페이지|>맞춤</);
+    assert.ok(donationPage.indexOf('id="donation-reports-status"') < donationPage.indexOf('class="donation-reports-layout"'));
     assert.doesNotMatch(donationPage, /donation-report-download|파일 다운로드/);
     assert.doesNotMatch(donationPage, /view\.html\?idx=(?:121|51|50)/);
     assert.match(donationPage, /class="footer"/);
     assert.match(donationReportsScript, /from\("donation_usage_reports"\)/);
     assert.match(donationReportsScript, /donation-usage-reports/);
+    assert.match(donationReportsCss, /donation-reports > p[^\n]*font-weight: 700/);
+    assert.match(donationReportsCss, /donation-reports li a[^\n]*font-weight: 400/);
+    assert.match(donationReportsCss, /ico_bullet\.svg/);
     assert.match(donationReportsScript, /\$\{report\.report_year\}년 기부금 활용실적/);
     assert.doesNotMatch(donationReportsScript, /명세서 \(PDF\)/);
     assert.match(donationReportsScript, /공익법인법에 따라, 사단법인 정책법령연구소의 해당 연도 연간 기부금 모금액 및 활용실적 명세서를 공개합니다/);

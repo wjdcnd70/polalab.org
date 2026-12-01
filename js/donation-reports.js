@@ -4,57 +4,32 @@ const status = document.querySelector("#donation-reports-status");
 const list = document.querySelector("#donation-reports-list");
 const previewFrame = document.querySelector("#donation-report-preview-frame");
 const previewEmpty = document.querySelector("#donation-report-preview-empty");
-const previousPageButton = document.querySelector("#donation-report-previous");
-const nextPageButton = document.querySelector("#donation-report-next");
 const zoomOutButton = document.querySelector("#donation-report-zoom-out");
-const zoomFitButton = document.querySelector("#donation-report-zoom-fit");
 const zoomInButton = document.querySelector("#donation-report-zoom-in");
-const pageLabel = document.querySelector("#donation-report-page");
 
 let selectedUrl = "";
-let currentPage = 1;
 let zoomPercent = 100;
 
 function renderPreview() {
     if (!selectedUrl) return;
-    previewFrame.src = `${selectedUrl}#toolbar=1&navpanes=0&page=${currentPage}&zoom=${zoomPercent}`;
+    previewFrame.src = `${selectedUrl}#toolbar=0&navpanes=0&zoom=${zoomPercent}`;
     previewFrame.hidden = false;
     previewEmpty.hidden = true;
-    pageLabel.textContent = `페이지 ${currentPage} · ${zoomPercent}%`;
-    previousPageButton.disabled = currentPage <= 1;
-    nextPageButton.disabled = false;
     zoomOutButton.disabled = zoomPercent <= 50;
     zoomInButton.disabled = zoomPercent >= 250;
-    zoomFitButton.disabled = zoomPercent === 100;
 }
 
 function selectReport(report, url, selectedLink) {
     for (const link of list.querySelectorAll("a")) link.removeAttribute("aria-current");
     selectedLink.setAttribute("aria-current", "true");
     selectedUrl = url;
-    currentPage = 1;
     zoomPercent = 100;
     renderPreview();
 }
 
-previousPageButton.addEventListener("click", () => {
-    if (currentPage <= 1) return;
-    currentPage -= 1;
-    renderPreview();
-});
-nextPageButton.addEventListener("click", () => {
-    if (!selectedUrl) return;
-    currentPage += 1;
-    renderPreview();
-});
 zoomOutButton.addEventListener("click", () => {
     if (!selectedUrl || zoomPercent <= 50) return;
     zoomPercent = Math.max(50, zoomPercent - 25);
-    renderPreview();
-});
-zoomFitButton.addEventListener("click", () => {
-    if (!selectedUrl) return;
-    zoomPercent = 100;
     renderPreview();
 });
 zoomInButton.addEventListener("click", () => {

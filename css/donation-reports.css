@@ -1,18 +1,17 @@
 .donation-reports { width: min(1100px, calc(100% - 32px)); margin: 0 auto 36px; }
 .donation-reports p { color: #625d59; line-height: 1.7; }
+.donation-reports > p { margin: 0 0 18px; font-weight: 700; }
 .donation-reports-layout { display: grid; grid-template-columns: minmax(250px, .75fr) minmax(0, 1.5fr); gap: 24px; align-items: start; }
 .donation-reports-list-panel { min-width: 0; }
 .donation-reports ul { margin: 0; padding: 0; list-style: none; }
-.donation-reports li { padding: 14px 16px; border-top: 1px solid #e7e2df; }
-.donation-reports li a { color: #76503f; font-weight: 700; text-underline-offset: 3px; }
+.donation-reports li { position: relative; padding: 14px 16px 14px 34px; border-top: 1px solid #e7e2df; }
+.donation-reports li::before { position: absolute; top: 50%; left: 16px; width: 8px; height: 8px; transform: translateY(-50%); background: url("/images/common/ico_bullet.svg") center / contain no-repeat; content: ""; }
+.donation-reports li a { color: #76503f; font-weight: 400; text-underline-offset: 3px; }
 .donation-reports li a[aria-current="true"] { color: #543729; text-decoration-thickness: 2px; }
 .donation-report-preview { min-width: 0; padding: 16px; border: 1px solid #e7e2df; border-radius: 6px; background: #fff; }
-.donation-report-preview h2 { margin: 0 0 14px; font-size: 1.2em; }
 .donation-report-preview__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; }
 .donation-report-preview__controls button { min-height: 36px; padding: 6px 11px; border: 1px solid #d5cfca; border-radius: 4px; color: #514943; background: #f7f6f4; cursor: pointer; font: inherit; }
 .donation-report-preview__controls button:disabled { opacity: .45; cursor: not-allowed; }
-.donation-report-preview__controls span { color: #625d59; font-size: .9em; }
-.donation-report-preview__separator { width: 1px; height: 24px; margin: 0 5px; background: #e7e2df; }
 .donation-report-preview iframe { display: block; width: 100%; height: min(72vh, 820px); border: 0; background: #f7f6f4; }
 #donation-report-preview-empty { display: grid; min-height: 320px; margin: 0; place-items: center; background: #f7f6f4; }
 [hidden] { display: none !important; }
