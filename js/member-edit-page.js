@@ -77,9 +77,13 @@ function renderProfiles(selectedId = activeProfile?.id) {
         ? profiles
         : profiles.filter(profile => profile.id === access.member_id);
 
-    addButton.hidden = !access.is_admin || !adminApiAvailable;
+    addButton.hidden = !access.is_admin || !adminApiAvailable || creatingProfile;
     profileSelectorWrap.hidden = !access.is_admin || creatingProfile || editableProfiles.length === 0;
-    orderControls.hidden = !access.is_admin || creatingProfile || editableProfiles.length < 2;
+    const canReorderProfiles = access.is_admin && !creatingProfile && editableProfiles.length >= 2;
+    const canManageProfiles = access.is_admin && !creatingProfile && adminApiAvailable;
+    moveUpButton.hidden = !canReorderProfiles;
+    moveDownButton.hidden = !canReorderProfiles;
+    orderControls.hidden = !(canReorderProfiles || canManageProfiles);
 
     if (!editableProfiles.length) {
         profileManagement.hidden = !(access.is_admin && adminApiAvailable);

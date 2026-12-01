@@ -105,21 +105,18 @@
         </section>
 
         <section id="member-profile-management" class="member-profile-management" aria-label="프로필 관리" hidden>
-            <div class="member-profile-actions" aria-label="프로필 작업">
+            <div id="member-profile-selector-wrap" class="member-profile-selector" hidden>
+                <label for="member-profile-selector">수정할 구성원</label>
+                <select id="member-profile-selector" name="profile"></select>
+            </div>
+            <div id="member-profile-order-controls" class="member-profile-order" aria-label="프로필 작업" hidden>
+                <button class="member-edit-button member-edit-button--secondary" id="member-profile-move-up" type="button">목록에서 위로</button>
+                <button class="member-edit-button member-edit-button--secondary" id="member-profile-move-down" type="button">목록에서 아래로</button>
                 <button class="member-edit-button member-edit-button--secondary" id="member-profile-add" type="button" hidden>새 구성원 추가</button>
                 <button class="member-edit-button member-edit-button--secondary" id="member-profile-delete" type="button" hidden>선택 프로필 삭제</button>
             </div>
 
             <form id="member-profile-form" class="member-profile-form" hidden>
-            <div id="member-profile-selector-wrap" class="member-profile-selector" hidden>
-                <label for="member-profile-selector">수정할 구성원</label>
-                <select id="member-profile-selector" name="profile"></select>
-                <div id="member-profile-order-controls" class="member-profile-order" hidden>
-                    <button class="member-edit-button member-edit-button--secondary" id="member-profile-move-up" type="button">목록에서 위로</button>
-                    <button class="member-edit-button member-edit-button--secondary" id="member-profile-move-down" type="button">목록에서 아래로</button>
-                </div>
-            </div>
-
             <label for="member-profile-email">이메일</label>
             <input id="member-profile-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="example@domain.com" required>
 
