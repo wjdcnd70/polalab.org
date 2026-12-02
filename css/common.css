@@ -776,6 +776,7 @@ u-full-width, .u-full-height, [class*=ncss-] * { box-sizing: border-box;}
 .research-activity-public__list-panel button { display: block; width: 100%; padding: 0 0 0 15px; border: 0; color: #76503f; background: transparent; text-align: left; text-decoration: none; font: inherit; font-size: 18px; font-weight: 700; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 .research-activity-public__list-panel button:hover { color: #543729; text-decoration: none; }
 .research-activity-public__list-panel button[aria-pressed="true"] { color: #543729; text-decoration: none; }
+#contents.research-activity-content #research-activity-public .research-activity-public__list-panel button { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .research-activity-public__detail { min-width: 0; }
 .research-activity-public__main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
 .research-activity-public__text h4 { margin: 0 0 16px; font-size: 22px; line-height: 1.45; color: #292624; }
