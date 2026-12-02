@@ -52,6 +52,9 @@ function renderActivity(activity, selectedButton) {
     } else {
         photoPreview.src = attachmentUrl;
         photoPreview.alt = `${activity.title} 활동 사진`;
+        photoPreview.onerror = () => {
+            if (photoPreview.src === attachmentUrl) photoPreview.hidden = true;
+        };
         photoPreview.hidden = false;
     }
 }
