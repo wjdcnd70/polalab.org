@@ -57,7 +57,7 @@
 </script>
 
 
-<body id="nav">
+<body id="nav" class="research-activity-page" data-activity-field="연구" data-activity-label="연구 분야">
     <div class="nav-wrap">
         <div class="nav">
             <div class="logo">
@@ -216,99 +216,38 @@
 
 
 <div class="line_box">&nbsp;</div>
-<h3 class="sub_title">활동정보</h3>
+<h3 class="sub_title research-activity-public-heading">연구 분야 활동</h3>
 
 
 <!--컨텐츠내용-->
-<div id="contents">
+<div id="contents" class="research-activity-content">
     <!-- 3단 이미지 게시판 시작 -->
     <div id="info_box">
-       
-        <!-- 관리자만 보이는부분 -->
-                <!-- 관리자만 보이는부분 // -->
-        
-        <!--  공지사항 리스트 -->
-        <div class="section_newslist_3rd">
-            <ul>
-
-
-                                <li>
-                    <a href="view.html?idx=40">
-                        <div class="section_img"><img src="/uploadImg/20260312212338346690307.jpg" alt=""></div>
-                        <div class="section_info">
-                            <p class="section_category">연구분야</p>
-                            <p class="section_title">2025년 기획재정부 「급여지급주기 해외사례와 국내 다양화 방안 연구」</p>
-                            <p class="section_date">2025-09-13</p>
-                        </div>
-                    </a>
-                </li>
-                                <li>
-                    <a href="view.html?idx=37">
-                        <div class="section_img"><img src="/uploadImg/20260312212314347788314.png" alt=""></div>
-                        <div class="section_info">
-                            <p class="section_category">연구분야</p>
-                            <p class="section_title">2024년 식약처「마약류 취급업자 등의 과징금 부과체계의 합리적 개선을 위한 연구」 수행</p>
-                            <p class="section_date">2025-04-23</p>
-                        </div>
-                    </a>
-                </li>
-                                <li>
-                    <a href="view.html?idx=34">
-                        <div class="section_img"><img src="/uploadImg/20260312212241153399245.png" alt=""></div>
-                        <div class="section_info">
-                            <p class="section_category">연구분야</p>
-                            <p class="section_title">2023년 법무연수원 「형사사건 전자소송 도입에 따른 수사, 공판 환경의 변화 연구」수행</p>
-                            <p class="section_date">2023-12-06</p>
-                        </div>
-                    </a>
-                </li>
-                                <li>
-                    <a href="view.html?idx=33">
-                        <div class="section_img"><img src="/uploadImg/20260312212228547304800.bmp" alt=""></div>
-                        <div class="section_info">
-                            <p class="section_category">연구분야</p>
-                            <p class="section_title">2023년 법제처「법제교육(사례로 보는 지방자치법) 교재 개발」연구용역 수행</p>
-                            <p class="section_date">2023-12-06</p>
-                        </div>
-                    </a>
-                </li>
-                                <li>
-                    <a href="view.html?idx=32">
-                        <div class="section_img"><img src="/uploadImg/202603122121581516532920.png" alt=""></div>
-                        <div class="section_info">
-                            <p class="section_category">연구분야</p>
-                            <p class="section_title">2022년 법제처 「영미법계 입법례 검토를 통한 규제 입법 방식 전환 연구」수행</p>
-                            <p class="section_date">2023-12-06</p>
-                        </div>
-                    </a>
-                </li>
-                                <li>
-                    <a href="view.html?idx=31">
-                        <div class="section_img"><img src="/uploadImg/202603122121391885629079.png" alt=""></div>
-                        <div class="section_info">
-                            <p class="section_category">연구분야</p>
-                            <p class="section_title">2022년 공정거래위원회 「전속고발권 및 고발요청제도 개선방안에 관한 연구」수행</p>
-                            <p class="section_date">2023-12-06</p>
-                        </div>
-                    </a>
-                </li>
-                
-            </ul>
+        <p id="research-activity-public-status" class="research-activity-public__status" role="status" aria-live="polite">연구 분야 활동을 불러오고 있습니다.</p>
+        <div class="research-activity-public" id="research-activity-public" hidden>
+            <aside class="research-activity-public__list-panel" aria-label="연구 분야 활동 목록">
+                <ul id="research-activity-public-list"></ul>
+            </aside>
+            <div class="research-activity-public__detail" id="research-activity-public-detail" hidden>
+                <div class="research-activity-public__main">
+                    <div class="research-activity-public__text">
+                        <h4 id="research-activity-public-title"></h4>
+                        <p id="research-activity-public-content"></p>
+                        <a id="research-activity-public-source-link" class="research-activity-public__source-link" href="#" target="_blank" rel="noopener noreferrer" hidden>기존 활동 상세 보기</a>
+                    </div>
+                </div>
+                <div class="research-activity-public__attachment" id="research-activity-public-attachment" hidden>
+                    <div class="research-activity-public__pdf-tools" id="research-activity-public-pdf-tools" aria-label="PDF 미리보기 도구" hidden>
+                        <a id="research-activity-public-pdf-open" href="#" target="_blank" rel="noopener noreferrer">새 창에서 보기</a>
+                        <a id="research-activity-public-pdf-download" href="#" download>다운로드</a>
+                    </div>
+                    <iframe id="research-activity-public-pdf" title="연구 분야 활동 PDF 미리보기" hidden></iframe>
+                    <img id="research-activity-public-photo" alt="활동 사진 미리보기" hidden>
+                </div>
+            </div>
         </div>
-        <div class="paging">
-    <div class="paging_align">
-        <a href="work_03.html?page=1"  class="paging_arrow_left"></a><a href="work_03.html?page=1" class="active">1</a><a href="work_03.html?page=2">2</a><a href="work_03.html?page=2"  class="paging_arrow_right"> </a>    </div>
-</div>
-
-
-
-
-
-
-        <!--  공지사항 리스트 // -->
     </div>
 </div>
-
 
 <!--하단 정보 시작-->
 <div class="footer">
@@ -369,6 +308,7 @@
 </div>
 <!--하단 정보 끝-->
     <script type="module" src="/js/member-login-menu.js"></script>
+    <script type="module" src="/js/research-activities-public.js"></script>
 </body>
 <script>
     $(function() {
