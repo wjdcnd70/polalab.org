@@ -778,7 +778,7 @@ u-full-width, .u-full-height, [class*=ncss-] * { box-sizing: border-box;}
 .research-activity-public__main { display: grid; grid-template-columns: 42fr 58fr; gap: 24px; align-items: start; }
 .research-activity-public__main > img { display: block; width: 100%; max-height: 430px; object-fit: contain; object-position: center top; background: #f4f2f0; }
 .research-activity-public__text h4 { margin: 0 0 16px; font-size: 22px; line-height: 1.45; color: #292624; }
-.research-activity-public__text p { margin: 0; color: #49433f; font-size: 16px; line-height: 1.8; white-space: pre-wrap; }
+.research-activity-public__text p { margin: 0; color: #49433f; font-size: 17px; line-height: 1.8; white-space: pre-wrap; }
 .research-activity-public__attachment { min-width: 0; width: 100%; margin-top: 24px; padding: 16px; border: 1px solid #e7e2df; border-radius: 6px; background: #fff; box-sizing: border-box; }
 .research-activity-public__attachment iframe { display: block; width: 100%; height: min(82vh, 960px); border: 0; background: #f7f6f4; }
 .research-activity-public__pdf-tools { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 10px; }
