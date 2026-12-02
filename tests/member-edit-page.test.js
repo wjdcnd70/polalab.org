@@ -129,6 +129,10 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.match(commonCss, /body\.research-activity-page \.work_info::before \{[^}]*book-rings\.svg[^}]*repeat-y/);
     assert.match(commonCss, /body\.research-activity-page \.work_info_l \{ display: grid; grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\); align-items: center; gap: 76px;/);
     assert.match(commonCss, /body\.research-activity-page \.work_info_l \.work_img_t img \{ float: none; display: block; width: 100%; height: auto; aspect-ratio: 5 \/ 3; object-fit: cover; border-radius: 16px;/);
+    assert.match(commonCss, /body\.research-activity-page \.work_info_l \.text_t \{ width: auto; margin-right: 2em; padding: 0; \}/);
+    assert.match(commonCss, /body\.research-activity-page \.work_info_l \.work_img_t img \{[^}]*transform: translateX\(2em\); \}/);
+    assert.match(commonCss, /body\.research-activity-page \.work_info_l \.text_t \{ margin-right: 0; \}/);
+    assert.match(commonCss, /body\.research-activity-page \.work_info_l \.work_img_t img \{ transform: none; \}/);
     assert.match(commonCss, /body\.research-activity-page #work_01 \.work_img_t::after \{ display: none; \}/);
     assert.match(commonCss, /body\.research-activity-page \.work_info::before \{[^}]*width: 44px;[^}]*book-rings\.svg[^}]*44px 72px repeat-y/);
     assert.match(bookRingsImage, /<svg[^>]+viewBox="0 0 44 72"/);

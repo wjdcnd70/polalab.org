@@ -240,11 +240,11 @@ body.research-activity-page .sub_nav.work-activity-field-nav li a.checked::befor
 body.research-activity-page .work_info { position: relative; width: min(1200px, calc(100% - 48px)); margin: 0 auto; box-sizing: border-box; border: 1px solid #d9cfc0; border-radius: 0 0 5px 5px; background: linear-gradient(90deg, #fffdf8 0%, #fffdf8 46%, #e5dccd 49%, #d7ccbb 50%, #f4eee3 51%, #fffdf8 54%, #fffdf8 100%); box-shadow: 0 18px 36px rgba(69, 54, 35, .12); }
 body.research-activity-page .work_info::before { position: absolute; z-index: 2; top: 12px; bottom: 12px; left: 50%; width: 44px; transform: translateX(-50%); background: url('/images/common/book-rings.svg') center top / 44px 72px repeat-y; content: ''; pointer-events: none; }
 body.research-activity-page .work_info_l { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 76px; width: 100%; max-width: none; margin: 0; padding: 54px 48px; box-sizing: border-box; }
-body.research-activity-page .work_info_l .text_t { width: auto; padding: 0; }
+body.research-activity-page .work_info_l .text_t { width: auto; margin-right: 2em; padding: 0; }
 body.research-activity-page .work_info .text_t h3 { margin: 18px 0 38px; font-size: 46px; line-height: 1.25; }
 body.research-activity-page .work_info .text_t h3 span { padding-bottom: 22px; }
 body.research-activity-page .work_info_l .work_img_t { float: none; width: auto; margin: 0; text-align: center; }
-body.research-activity-page .work_info_l .work_img_t img { float: none; display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; border-radius: 16px; box-shadow: 0 12px 28px rgba(55, 45, 35, .16); }
+body.research-activity-page .work_info_l .work_img_t img { float: none; display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; border-radius: 16px; box-shadow: 0 12px 28px rgba(55, 45, 35, .16); transform: translateX(2em); }
 body.research-activity-page #work_01 .work_img_t::after { display: none; }
 body.research-activity-page .line_box { width: min(1200px, calc(100% - 48px)); height: 1px; margin: 0 auto; background: #d9cfc0; }
 body.research-activity-page h3.sub_title.research-activity-public-heading { width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 38px 40px 20px; box-sizing: border-box; border-left: 1px solid #d9cfc0; border-right: 1px solid #d9cfc0; color: #3059dc; background: #fffdf8; text-align: left; }
@@ -261,6 +261,8 @@ body.research-activity-page .research-activity-public__attachment { border-color
     body.research-activity-page .work_info { width: calc(100% - 32px); background: #fffdf8; }
     body.research-activity-page .work_info::before { display: none; }
     body.research-activity-page .work_info_l { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 30px 22px; }
+    body.research-activity-page .work_info_l .text_t { margin-right: 0; }
+    body.research-activity-page .work_info_l .work_img_t img { transform: none; }
     body.research-activity-page .work_info .text_t h3 { margin-bottom: 28px; font-size: 38px; }
     body.research-activity-page .line_box { width: calc(100% - 32px); }
     body.research-activity-page h3.sub_title.research-activity-public-heading { width: calc(100% - 32px); padding: 30px 22px 16px; }
