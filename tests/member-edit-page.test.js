@@ -118,8 +118,8 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.match(commonCss, /\.sub_title\.research-activity-public-heading \{ color: #3059dc; font-size: 20px; font-weight: 700; \}/);
     assert.match(commonCss, /body\.research-activity-page \{ min-width: 0; \}/);
     assert.match(commonCss, /body\.research-activity-page \{ background: #fff; \}/);
-    assert.match(commonCss, /body\.research-activity-page \.work_info \.text_t h3 \{ margin: 18px 0 38px; font-size: 39px; line-height: 1\.25; \}/);
-    assert.match(commonCss, /body\.research-activity-page \.work_info \.text_t h3 \{ margin-bottom: 28px; font-size: 31px; \}/);
+    assert.match(commonCss, /body\.research-activity-page \.work_info \.text_t h3 \{ margin: 18px 0 38px; font-size: 34px; line-height: 1\.25; \}/);
+    assert.match(commonCss, /body\.research-activity-page \.work_info \.text_t h3 \{ margin-bottom: 28px; font-size: 26px; \}/);
     assert.match(commonCss, /research-activity-content#contents \{ width: calc\(100vw - 48px\); min-width: 0; max-width: 1200px; \}/);
     assert.match(commonCss, /\.sub_nav\.work-activity-field-nav \{ position: static; display: block; width: min\(1200px, calc\(100% - 48px\)\); max-width: 1200px; height: auto;/);
     assert.match(commonCss, /\.sub_nav\.work-activity-field-nav ul \{ display: flex; width: 100%/);
