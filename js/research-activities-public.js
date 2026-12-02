@@ -68,7 +68,7 @@ function renderActivity(activity, selectedButton) {
         photoPreview.onerror = () => {
             if (previewGeneration === attachmentPreviewGeneration) {
                 photoPreview.onerror = null;
-                showPdfPreview(DEFAULT_ATTACHMENT_URL, "연구소 활동 기본 미리보기.pdf");
+                photoPreview.hidden = true;
             }
         };
         photoPreview.hidden = false;
