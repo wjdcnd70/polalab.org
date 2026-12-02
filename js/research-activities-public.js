@@ -13,11 +13,9 @@ const photoPreview = document.querySelector("#research-activity-public-photo");
 const pdfTools = document.querySelector("#research-activity-public-pdf-tools");
 const pdfOpenLink = document.querySelector("#research-activity-public-pdf-open");
 const pdfDownloadLink = document.querySelector("#research-activity-public-pdf-download");
-const DEFAULT_ATTACHMENT_URL = "/output/pdf/research-activity-default.pdf";
 let attachmentPreviewGeneration = 0;
 
 function getPublicUrl(path) {
-    if (!path) return DEFAULT_ATTACHMENT_URL;
     if (/^https?:\/\//i.test(path)) return path;
     return supabase.storage.from("research-activity-assets").getPublicUrl(path).data.publicUrl;
 }
@@ -58,7 +56,7 @@ function renderActivity(activity, selectedButton) {
     detail.hidden = false;
     attachment.hidden = false;
 
-    const attachmentPath = activity.attachment_path || DEFAULT_ATTACHMENT_URL;
+    const attachmentPath = activity.attachment_path;
     const attachmentUrl = getPublicUrl(attachmentPath);
     const filePath = attachmentPath.split(/[?#]/, 1)[0].toLowerCase();
     if (filePath.endsWith(".pdf")) {
