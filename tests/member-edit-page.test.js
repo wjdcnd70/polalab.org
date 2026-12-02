@@ -128,6 +128,7 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li a\.checked \{ height: 54px; font-size: 14px; \}/);
     assert.match(commonCss, /body\.research-activity-page \.work_info::before \{[^}]*book-rings\.svg[^}]*repeat-y/);
     assert.match(commonCss, /body\.research-activity-page \.work_info_l \{ display: grid; grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\); align-items: center; gap: 76px;/);
+    assert.match(commonCss, /body\.research-activity-page \.work_info_l \.work_img_t img \{ float: none; display: block; width: 100%; height: auto; aspect-ratio: 5 \/ 3; object-fit: cover; border-radius: 16px;/);
     assert.match(commonCss, /body\.research-activity-page \.work_info::before \{[^}]*width: 44px;[^}]*book-rings\.svg[^}]*44px 72px repeat-y/);
     assert.match(bookRingsImage, /<svg[^>]+viewBox="0 0 44 72"/);
     assert.match(bookRingsImage, /stroke="url\(#steel\)"/);
