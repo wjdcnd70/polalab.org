@@ -228,6 +228,7 @@ body.research-activity-page { min-width: 0; }
 
 /* Research activity pages styled as an open book with ribbon bookmarks. */
 body.research-activity-page { background: #f2eee7; }
+body.research-activity-page > .nav-wrap { background: #fff; }
 body.research-activity-page .sub_nav.work-activity-field-nav { width: min(1200px, calc(100% - 48px)); margin: 38px auto 0; border: 0; }
 body.research-activity-page .sub_nav.work-activity-field-nav ul { align-items: flex-end; gap: 10px; }
 body.research-activity-page .sub_nav.work-activity-field-nav li a { position: relative; min-height: 62px; box-sizing: border-box; padding: 22px 34px 16px 16px; overflow: hidden; border: 1px solid #d9cfc0; border-bottom: 0; border-radius: 9px 9px 0 0; color: #72685d; background: linear-gradient(145deg, #fffdf8, #f4eee3); box-shadow: 0 -3px 8px rgba(78, 61, 40, .06); font-family: 'Noto Sans KR', sans-serif; font-size: 17px; font-weight: 500; text-decoration: none; transition: color .2s ease, background .2s ease, transform .2s ease; }
