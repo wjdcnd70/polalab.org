@@ -19,11 +19,6 @@ function getPublicUrl(path) {
     return supabase.storage.from("research-activity-assets").getPublicUrl(path).data.publicUrl;
 }
 
-function getShortTitle(value) {
-    const characters = Array.from(value || "");
-    return characters.length > 20 ? `${characters.slice(0, 19).join("")}…` : value;
-}
-
 function showPdfPreview(url, filename) {
     photoPreview.hidden = true;
     pdfPreview.src = `${url}#toolbar=1&navpanes=0`;
@@ -93,7 +88,7 @@ if (!supabase) {
             const item = document.createElement("li");
             const button = document.createElement("button");
             button.type = "button";
-            button.textContent = getShortTitle(activity.title);
+            button.textContent = activity.title;
             button.title = activity.title;
             button.setAttribute("aria-label", activity.title);
             button.setAttribute("aria-pressed", "false");
