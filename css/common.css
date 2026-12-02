@@ -100,6 +100,7 @@ body, input, textarea, select, button, table, h1, h2, h3, h4 { font-family:'Noto
 .nav-wrap .nav ul.mainmenu .dropdown {float: left;overflow: hidden;  }
 
 .nav-wrap .nav ul.mainmenu .dropdown li {display:inline-block;  color:#1a1a1a; font-size:18px; font-weight:400; letter-spacing:-0.03em; text-decoration:none; text-transform:uppercase;   padding:1px 20px 15px; margin:0 10px; transition: all 0.3s;   }
+.nav-wrap .nav ul.mainmenu .dropdown li.checked { font-weight: 700; }
 .nav-wrap .nav ul.mainmenu .dropdown li:visited {}
 .nav-wrap .nav ul.mainmenu .dropdown li:hover  {color:#0e50c8; text-decoration:none;  text-shadow:none; cursor: pointer}
 
