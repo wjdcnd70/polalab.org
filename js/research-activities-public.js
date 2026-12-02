@@ -10,14 +10,9 @@ const attachment = document.querySelector("#research-activity-public-attachment"
 const pdfPreview = document.querySelector("#research-activity-public-pdf");
 const photoPreview = document.querySelector("#research-activity-public-photo");
 const pdfTools = document.querySelector("#research-activity-public-pdf-tools");
-const pdfPreviousButton = document.querySelector("#research-activity-public-pdf-previous");
-const pdfNextButton = document.querySelector("#research-activity-public-pdf-next");
-const pdfPageInput = document.querySelector("#research-activity-public-pdf-page");
 const pdfOpenLink = document.querySelector("#research-activity-public-pdf-open");
 const pdfDownloadLink = document.querySelector("#research-activity-public-pdf-download");
 let attachmentPreviewGeneration = 0;
-let selectedPdfUrl = "";
-let currentPdfPage = 1;
 
 function getPublicUrl(path) {
     if (/^https?:\/\//i.test(path)) return path;
@@ -29,28 +24,9 @@ function getShortTitle(value) {
     return characters.length > 20 ? `${characters.slice(0, 19).join("")}…` : value;
 }
 
-function goToPdfPage(value) {
-    if (!selectedPdfUrl) return;
-    const page = Number.parseInt(value, 10);
-    if (!Number.isInteger(page) || page < 1) {
-        pdfPageInput.value = String(currentPdfPage);
-        return;
-    }
-    currentPdfPage = page;
-    pdfPageInput.value = String(page);
-    pdfPreviousButton.disabled = page === 1;
-    pdfPreview.src = `${selectedPdfUrl}#page=${page}&toolbar=1&navpanes=0`;
-}
-
-pdfPreviousButton.addEventListener("click", () => goToPdfPage(currentPdfPage - 1));
-pdfNextButton.addEventListener("click", () => goToPdfPage(currentPdfPage + 1));
-pdfPageInput.addEventListener("change", () => goToPdfPage(pdfPageInput.value));
-
 function showPdfPreview(url, filename) {
     photoPreview.hidden = true;
-    selectedPdfUrl = url;
-    currentPdfPage = 1;
-    goToPdfPage(1);
+    pdfPreview.src = `${url}#toolbar=1&navpanes=0`;
     pdfOpenLink.href = url;
     pdfDownloadLink.href = url;
     pdfDownloadLink.download = filename;
@@ -68,10 +44,6 @@ function renderActivity(activity, selectedButton) {
     photoPreview.onerror = null;
     photoPreview.removeAttribute("src");
     pdfTools.hidden = true;
-    selectedPdfUrl = "";
-    currentPdfPage = 1;
-    pdfPageInput.value = "1";
-    pdfPreviousButton.disabled = true;
     pdfOpenLink.removeAttribute("href");
     pdfDownloadLink.removeAttribute("href");
     pdfDownloadLink.removeAttribute("download");
