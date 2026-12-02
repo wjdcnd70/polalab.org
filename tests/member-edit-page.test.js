@@ -115,7 +115,8 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.match(commonCss, /\.sub_nav\.work-activity-field-nav \{ position: static; display: block; width: min\(1200px, calc\(100% - 48px\)\); max-width: 1200px; height: auto;/);
     assert.match(commonCss, /\.sub_nav\.work-activity-field-nav ul \{ display: flex; width: 100%/);
     assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li \{ flex: 0 0 auto; \}/);
-    assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li a\.checked \{ height: 72px; color: #292724; background: linear-gradient\(180deg, #eeece8 0%, #d8d5cf 100%\)/);
+    assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav ul \{ align-items: flex-end; justify-content: flex-start; gap: 10px; \}/);
+    assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li a\.checked::before \{ display: inline-block; flex: 0 0 22px; width: 22px; height: 28px; background: currentColor;/);
     assert.match(commonCss, /body\.research-activity-page \.work_info \{[^}]*background: linear-gradient\(90deg, #fffdf8 0%, #fffdf8 49\.35%, #e5dccd 49\.8%, #d7ccbb 50%, #f4eee3 50\.2%, #fffdf8 50\.65%, #fffdf8 100%\)/);
     assert.match(commonCss, /#contents\.research-activity-content #research-activity-public \{ display: grid; grid-template-columns: minmax\(0, 25fr\) minmax\(0, 75fr\);/);
     assert.match(commonCss, /#contents\.research-activity-content #research-activity-public \.research-activity-public__list-panel \{ min-width: 0; max-width: none; height: auto;/);
