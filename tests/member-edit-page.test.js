@@ -119,6 +119,7 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li \{ flex: 0 0 auto; \}/);
     assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav ul \{ align-items: flex-end; justify-content: flex-start; gap: 10px; \}/);
     assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li a\.checked::before \{ display: inline-block; flex: 0 0 30px; width: 30px; height: 30px; background: url\('\/images\/common\/field-bookmark\.svg'\) center \/ contain no-repeat;/);
+    assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li a\.checked \{ color: #292724; background: #fffdf8; border-bottom-color: #fffdf8;/);
     assert.match(commonCss, /body\.research-activity-page \.work_info::before \{[^}]*book-rings\.svg[^}]*repeat-y/);
     assert.match(commonCss, /body\.research-activity-page \.work_info_l \{ display: grid; grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\); align-items: center; gap: 76px;/);
     assert.match(commonCss, /body\.research-activity-page \.work_info::before \{[^}]*width: 44px;[^}]*book-rings\.svg[^}]*44px 72px repeat-y/);
