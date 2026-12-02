@@ -4,9 +4,9 @@ import { startMemberSessionTimeout } from "./member-session-timeout.js";
 startMemberSessionTimeout(supabase);
 
 const mainMenu = document.querySelector(".nav-wrap .nav ul.mainmenu");
-const normalizePath = path => path.replace(/\/+$/, "") || "/";
+const normalizePath = path => path.replace(/\/+$/, "").replace(/\.html?$/i, "") || "/";
 const currentPath = normalizePath(window.location.pathname);
-const mainDropdowns = [...(mainMenu?.querySelectorAll(":scope > .dropdown") || [])];
+const mainDropdowns = [...(mainMenu?.querySelectorAll(".dropdown") || [])];
 const activeDropdown = mainDropdowns.find(dropdown => {
     const item = dropdown.querySelector(":scope > .dropbtn");
     const destination = item?.getAttribute("onclick")?.match(/window\.location\.href\s*=\s*['"]([^'"]+)['"]/);
@@ -18,13 +18,15 @@ const activeDropdown = mainDropdowns.find(dropdown => {
     return destinations.some(path => normalizePath(path) === currentPath);
 });
 
-mainDropdowns.forEach(dropdown => {
-    const item = dropdown.querySelector(":scope > .dropbtn");
-    const isActive = dropdown === activeDropdown;
-    item?.classList.toggle("checked", isActive);
-    if (isActive) item?.setAttribute("aria-current", "page");
-    else item?.removeAttribute("aria-current");
-});
+if (activeDropdown) {
+    mainDropdowns.forEach(dropdown => {
+        const item = dropdown.querySelector(":scope > .dropbtn");
+        const isActive = dropdown === activeDropdown;
+        item?.classList.toggle("checked", isActive);
+        if (isActive) item?.setAttribute("aria-current", "page");
+        else item?.removeAttribute("aria-current");
+    });
+}
 
 const donationMenu = [...(mainMenu?.querySelectorAll(":scope > .dropdown") || [])]
     .find(menu => menu.querySelector(":scope > .dropbtn")?.textContent.trim() === "후원하기");
