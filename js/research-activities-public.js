@@ -26,6 +26,16 @@ function getShortTitle(value) {
     return characters.length > 20 ? `${characters.slice(0, 19).join("")}…` : value;
 }
 
+function showPdfPreview(url, filename) {
+    photoPreview.hidden = true;
+    pdfPreview.src = `${url}#toolbar=1&navpanes=0`;
+    pdfOpenLink.href = url;
+    pdfDownloadLink.href = url;
+    pdfDownloadLink.download = filename;
+    pdfTools.hidden = false;
+    pdfPreview.hidden = false;
+}
+
 function renderActivity(activity, selectedButton) {
     for (const button of list.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button === selectedButton));
 
@@ -43,17 +53,14 @@ function renderActivity(activity, selectedButton) {
     const attachmentUrl = getPublicUrl(attachmentPath);
     const filePath = attachmentPath.split(/[?#]/, 1)[0].toLowerCase();
     if (filePath.endsWith(".pdf")) {
-        pdfPreview.src = `${attachmentUrl}#toolbar=1&navpanes=0`;
-        pdfOpenLink.href = attachmentUrl;
-        pdfDownloadLink.href = attachmentUrl;
-        pdfDownloadLink.download = `${activity.title}.pdf`;
-        pdfTools.hidden = false;
-        pdfPreview.hidden = false;
+        showPdfPreview(attachmentUrl, `${activity.title}.pdf`);
     } else {
         photoPreview.src = attachmentUrl;
         photoPreview.alt = `${activity.title} 활동 사진`;
         photoPreview.onerror = () => {
-            if (photoPreview.src === attachmentUrl) photoPreview.hidden = true;
+            if (photoPreview.src === attachmentUrl) {
+                showPdfPreview(DEFAULT_ATTACHMENT_URL, "연구소 활동 기본 미리보기.pdf");
+            }
         };
         photoPreview.hidden = false;
     }
