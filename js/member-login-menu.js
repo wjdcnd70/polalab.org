@@ -47,6 +47,9 @@ if (mainMenu && donationMenu) {
     const memberMenuLink = document.createElement("a");
     memberMenuLink.href = "/member-edit.html";
     memberMenuLink.textContent = "프로필 관리";
+    const isProfileManagementPage = currentPath === normalizePath(new URL(memberMenuLink.href, window.location.href).pathname);
+    memberMenuItem.classList.toggle("checked", isProfileManagementPage);
+    if (isProfileManagementPage) memberMenuItem.setAttribute("aria-current", "page");
     memberMenuItem.append(memberMenuLink);
     memberMenu.append(memberMenuItem);
     donationMenu.after(memberMenu);
