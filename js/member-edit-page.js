@@ -44,6 +44,17 @@ const researchActivityStatus = document.querySelector("#research-activity-status
 const researchActivityListStatus = document.querySelector("#research-activity-list-status");
 const researchActivityList = document.querySelector("#research-activity-list");
 const researchActivitySaveButton = document.querySelector("#research-activity-save");
+function getTodayDateValue() {
+    const parts = new Intl.DateTimeFormat("en", {
+        timeZone: "Asia/Seoul",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).formatToParts(new Date());
+    const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+    return `${values.year}-${values.month}-${values.day}`;
+}
+researchActivityDate.value = getTodayDateValue();
 const adminMenuButtons = [...document.querySelectorAll("[data-admin-view]")];
 
 let profiles = [];
@@ -277,6 +288,7 @@ async function loadResearchActivities() {
 function resetResearchActivityForm() {
     editingResearchActivity = null;
     researchActivityForm.reset();
+    researchActivityDate.value = getTodayDateValue();
     researchActivityCover.required = true;
     researchActivityAttachment.required = false;
     researchActivitySaveButton.textContent = "활동 추가";
