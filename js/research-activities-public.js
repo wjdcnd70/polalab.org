@@ -39,15 +39,22 @@ function showPdfPreview(url, filename) {
 function renderActivity(activity, selectedButton) {
     for (const button of list.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button === selectedButton));
 
+    pdfPreview.hidden = true;
+    pdfPreview.src = "about:blank";
+    photoPreview.hidden = true;
+    photoPreview.onerror = null;
+    photoPreview.removeAttribute("src");
+    pdfTools.hidden = true;
+    pdfOpenLink.removeAttribute("href");
+    pdfDownloadLink.removeAttribute("href");
+    pdfDownloadLink.removeAttribute("download");
+
     cover.src = getPublicUrl(activity.cover_image_path);
     cover.alt = `${activity.title} 첫 페이지 이미지`;
     title.textContent = activity.title;
     content.textContent = activity.content || "";
     detail.hidden = false;
     attachment.hidden = false;
-    photoPreview.hidden = true;
-    pdfPreview.hidden = true;
-    pdfTools.hidden = true;
 
     const attachmentPath = activity.attachment_path || DEFAULT_ATTACHMENT_URL;
     const attachmentUrl = getPublicUrl(attachmentPath);
