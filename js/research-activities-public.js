@@ -14,6 +14,7 @@ const pdfTools = document.querySelector("#research-activity-public-pdf-tools");
 const pdfOpenLink = document.querySelector("#research-activity-public-pdf-open");
 const pdfDownloadLink = document.querySelector("#research-activity-public-pdf-download");
 const DEFAULT_ATTACHMENT_URL = "/output/pdf/research-activity-default.pdf";
+let attachmentPreviewGeneration = 0;
 
 function getPublicUrl(path) {
     if (!path) return DEFAULT_ATTACHMENT_URL;
@@ -37,6 +38,7 @@ function showPdfPreview(url, filename) {
 }
 
 function renderActivity(activity, selectedButton) {
+    const previewGeneration = ++attachmentPreviewGeneration;
     for (const button of list.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button === selectedButton));
 
     pdfPreview.hidden = true;
@@ -62,14 +64,15 @@ function renderActivity(activity, selectedButton) {
     if (filePath.endsWith(".pdf")) {
         showPdfPreview(attachmentUrl, `${activity.title}.pdf`);
     } else {
-        photoPreview.src = attachmentUrl;
         photoPreview.alt = `${activity.title} 활동 사진`;
         photoPreview.onerror = () => {
-            if (photoPreview.src === attachmentUrl) {
+            if (previewGeneration === attachmentPreviewGeneration) {
+                photoPreview.onerror = null;
                 showPdfPreview(DEFAULT_ATTACHMENT_URL, "연구소 활동 기본 미리보기.pdf");
             }
         };
         photoPreview.hidden = false;
+        photoPreview.src = attachmentUrl;
     }
 }
 
