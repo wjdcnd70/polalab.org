@@ -82,7 +82,8 @@ if (!supabase) {
         .select("activity_id,activity_date,cover_image_path,title,content,attachment_path,display_order")
         .eq("activity_field", "입법")
         .order("activity_date", { ascending: false })
-        .order("display_order", { ascending: true });
+        .order("display_order", { ascending: true })
+        .order("created_at", { ascending: true });
 
     if (error) {
         status.textContent = "입법 분야 활동을 불러오지 못했습니다.";
