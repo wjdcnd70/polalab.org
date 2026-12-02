@@ -12,11 +12,25 @@ const photoPreview = document.querySelector("#research-activity-public-photo");
 const pdfTools = document.querySelector("#research-activity-public-pdf-tools");
 const pdfOpenLink = document.querySelector("#research-activity-public-pdf-open");
 const pdfDownloadLink = document.querySelector("#research-activity-public-pdf-download");
+const sourceLink = document.querySelector("#research-activity-public-source-link");
+const activityField = document.body.dataset.activityField || "입법";
+const activityLabel = document.body.dataset.activityLabel || `${activityField} 분야`;
 let attachmentPreviewGeneration = 0;
 
 function getPublicUrl(path) {
+    if (path.startsWith("/")) return new URL(path, window.location.origin).href;
     if (/^https?:\/\//i.test(path)) return path;
     return supabase.storage.from("research-activity-assets").getPublicUrl(path).data.publicUrl;
+}
+
+function getFallbackActivities() {
+    const fallbackData = document.querySelector("#research-activity-fallback-data")?.textContent;
+    if (!fallbackData) return [];
+    try {
+        return JSON.parse(fallbackData);
+    } catch {
+        return [];
+    }
 }
 
 function showPdfPreview(url, filename) {
@@ -45,6 +59,13 @@ function renderActivity(activity, selectedButton) {
 
     title.textContent = activity.title;
     content.textContent = activity.content || "";
+    if (activity.detail_url) {
+        sourceLink.href = activity.detail_url;
+        sourceLink.hidden = false;
+    } else {
+        sourceLink.removeAttribute("href");
+        sourceLink.hidden = true;
+    }
     detail.hidden = false;
     attachment.hidden = false;
 
@@ -66,37 +87,38 @@ function renderActivity(activity, selectedButton) {
     }
 }
 
-if (!supabase) {
-    status.textContent = "입법 분야 활동을 불러오지 못했습니다.";
-} else {
-    const { data, error } = await supabase
+let data = null;
+let error = null;
+if (supabase) {
+    ({ data, error } = await supabase
         .from("research_activities")
         .select("activity_id,activity_date,title,content,attachment_path,display_order")
-        .eq("activity_field", "입법")
+        .eq("activity_field", activityField)
         .order("activity_date", { ascending: false })
         .order("display_order", { ascending: true })
-        .order("created_at", { ascending: true });
+        .order("created_at", { ascending: true }));
+}
 
-    if (error) {
-        status.textContent = "입법 분야 활동을 불러오지 못했습니다.";
-    } else if (!data?.length) {
-        status.textContent = "등록된 입법 분야 활동이 없습니다.";
-    } else {
-        status.hidden = true;
-        browser.hidden = false;
-        for (const activity of data) {
-            const item = document.createElement("li");
-            const button = document.createElement("button");
-            button.type = "button";
-            button.textContent = activity.title;
-            button.title = activity.title;
-            button.setAttribute("aria-label", activity.title);
-            button.setAttribute("aria-pressed", "false");
-            button.addEventListener("click", () => renderActivity(activity, button));
-            item.append(button);
-            list.append(item);
-        }
-        const firstButton = list.querySelector("button");
-        if (firstButton) firstButton.click();
+const activities = data?.length ? data : getFallbackActivities();
+if (error && !activities.length) {
+    status.textContent = `${activityLabel} 활동을 불러오지 못했습니다.`;
+} else if (!activities.length) {
+    status.textContent = `등록된 ${activityLabel} 활동이 없습니다.`;
+} else {
+    status.hidden = true;
+    browser.hidden = false;
+    for (const activity of activities) {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = activity.title;
+        button.title = activity.title;
+        button.setAttribute("aria-label", activity.title);
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", () => renderActivity(activity, button));
+        item.append(button);
+        list.append(item);
     }
+    const firstButton = list.querySelector("button");
+    if (firstButton) firstButton.click();
 }
