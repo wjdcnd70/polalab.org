@@ -4,12 +4,23 @@ const status = document.querySelector("#donation-reports-status");
 const list = document.querySelector("#donation-reports-list");
 const previewFrame = document.querySelector("#donation-report-preview-frame");
 const previewEmpty = document.querySelector("#donation-report-preview-empty");
+const previewTools = document.querySelector("#donation-report-preview-tools");
+const previewOpenLink = document.querySelector("#donation-report-preview-open");
+const previewDownloadLink = document.querySelector("#donation-report-preview-download");
 
 let selectedUrl = "";
+let selectedReport = null;
 
 function renderPreview() {
-    if (!selectedUrl) return;
+    if (!selectedUrl || !selectedReport) return;
     previewFrame.src = `${selectedUrl}#toolbar=1&navpanes=0`;
+    previewOpenLink.href = selectedUrl;
+    const filename = `${selectedReport.report_year}년 기부금 활용실적.pdf`;
+    const downloadUrl = new URL(selectedUrl);
+    downloadUrl.searchParams.set("download", filename);
+    previewDownloadLink.href = downloadUrl.toString();
+    previewDownloadLink.download = filename;
+    previewTools.hidden = false;
     previewFrame.hidden = false;
     previewEmpty.hidden = true;
 }
@@ -18,6 +29,7 @@ function selectReport(report, url, selectedLink) {
     for (const link of list.querySelectorAll("a")) link.removeAttribute("aria-current");
     selectedLink.setAttribute("aria-current", "true");
     selectedUrl = url;
+    selectedReport = report;
     renderPreview();
 }
 
