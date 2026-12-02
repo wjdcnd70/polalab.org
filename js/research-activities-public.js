@@ -7,7 +7,7 @@ const detail = document.querySelector("#research-activity-public-detail");
 const title = document.querySelector("#research-activity-public-title");
 const content = document.querySelector("#research-activity-public-content");
 const attachment = document.querySelector("#research-activity-public-attachment");
-let pdfPreview = document.querySelector("#research-activity-public-pdf");
+const pdfPreview = document.querySelector("#research-activity-public-pdf");
 const photoPreview = document.querySelector("#research-activity-public-photo");
 const pdfTools = document.querySelector("#research-activity-public-pdf-tools");
 const pdfOpenLink = document.querySelector("#research-activity-public-pdf-open");
@@ -35,7 +35,7 @@ function getFallbackActivities() {
 
 function showPdfPreview(url, filename) {
     photoPreview.hidden = true;
-    pdfPreview.src = `${url}#toolbar=1&navpanes=0&page=1&view=FitH`;
+    pdfPreview.src = `${url}#toolbar=1&navpanes=0&page=1&selection=${attachmentPreviewGeneration}`;
     pdfOpenLink.href = url;
     pdfDownloadLink.href = url;
     pdfDownloadLink.download = filename;
@@ -47,9 +47,6 @@ function renderActivity(activity, selectedButton) {
     const previewGeneration = ++attachmentPreviewGeneration;
     for (const button of list.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button === selectedButton));
 
-    const freshPdfPreview = pdfPreview.cloneNode(false);
-    pdfPreview.replaceWith(freshPdfPreview);
-    pdfPreview = freshPdfPreview;
     pdfPreview.hidden = true;
     photoPreview.hidden = true;
     photoPreview.onerror = null;
@@ -77,6 +74,7 @@ function renderActivity(activity, selectedButton) {
     if (filePath.endsWith(".pdf")) {
         showPdfPreview(attachmentUrl, `${activity.title}.pdf`);
     } else {
+        pdfPreview.src = "about:blank";
         photoPreview.alt = `${activity.title} 활동 사진`;
         photoPreview.onerror = () => {
             if (previewGeneration === attachmentPreviewGeneration) {
