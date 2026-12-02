@@ -90,6 +90,8 @@ test("homepage refresh focuses the first top-level menu", () => {
 
 test("legislative activity info reads only legislative records and shows selected details", () => {
     assert.match(legislativeActivitiesPage, /<h3 class="sub_title research-activity-public-heading">입법 분야 활동<\/h3>/);
+    assert.match(legislativeActivitiesPage, /<h3>연구소 활동<\/h3>/);
+    assert.doesNotMatch(legislativeActivitiesPage, /<h3><span>연구소 활동<\/span>입법 분야<\/h3>/);
     assert.match(legislativeActivitiesPage, /<div class="sub_nav work-activity-field-nav">/);
     assert.doesNotMatch(legislativeActivitiesPage, /<h4>목록<\/h4>/);
     assert.doesNotMatch(legislativeActivitiesPage, /class="paging"/);
@@ -115,6 +117,8 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.match(commonCss, /\.sub_title\.research-activity-public-heading \{ color: #3059dc; font-size: 20px; font-weight: 700; \}/);
     assert.match(commonCss, /body\.research-activity-page \{ min-width: 0; \}/);
     assert.match(commonCss, /body\.research-activity-page \{ background: #fff; \}/);
+    assert.match(commonCss, /body\.research-activity-page \.work_info \.text_t h3 \{ margin: 18px 0 38px; font-size: 41px; line-height: 1\.25; \}/);
+    assert.match(commonCss, /body\.research-activity-page \.work_info \.text_t h3 \{ margin-bottom: 28px; font-size: 33px; \}/);
     assert.match(commonCss, /research-activity-content#contents \{ width: calc\(100vw - 48px\); min-width: 0; max-width: 1200px; \}/);
     assert.match(commonCss, /\.sub_nav\.work-activity-field-nav \{ position: static; display: block; width: min\(1200px, calc\(100% - 48px\)\); max-width: 1200px; height: auto;/);
     assert.match(commonCss, /\.sub_nav\.work-activity-field-nav ul \{ display: flex; width: 100%/);
@@ -124,10 +128,10 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav ul \{ display: grid; grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); gap: 6px; \}/);
     assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav ul \{ align-items: flex-end; justify-content: flex-start; gap: 10px; \}/);
     assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li a \{[^}]*height: 48px;[^}]*font-size: 14px;/);
-    assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li a\.checked \{ height: 64px; color: #292724; background: #fffdf8; border-bottom-color: #fffdf8; font-size: 16px;/);
+    assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li a\.checked \{ height: 64px; color: #292724; background: #fffdf8; border-bottom-color: #fffdf8; font-size: 18px;/);
     assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li a\.checked::before \{ display: inline-block; flex: 0 0 44px; width: 44px; height: 44px; background: url\('\/images\/common\/scroll-law-bookmark\.png'\) center \/ contain no-repeat;/);
     assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li a \{ min-width: 0; height: 42px; gap: 5px; padding: 6px; font-size: 12px; \}/);
-    assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li a\.checked \{ height: 54px; font-size: 14px; \}/);
+    assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li a\.checked \{ height: 54px; font-size: 16px; \}/);
     assert.match(commonCss, /body\.research-activity-page \.work_info::before \{[^}]*book-rings\.svg[^}]*repeat-y/);
     assert.match(commonCss, /body\.research-activity-page \.work_info_l \{ display: grid; grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\); align-items: center; gap: 76px;/);
     assert.match(commonCss, /body\.research-activity-page \.work_info_l \.work_img_t img \{ float: none; display: block; width: calc\(100% - 2em\); height: auto; aspect-ratio: 5 \/ 3; object-fit: cover; border-radius: 16px;/);
