@@ -35,10 +35,10 @@ body { min-height: 100vh; background: #fff; color: #292624; }
 .research-activity-list { margin: 0; padding: 0; list-style: none; }
 .research-activity-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0; border-top: 1px solid #eee9e5; }
 .research-activity-item__details { flex: 1 1 auto; min-width: 0; }
-.research-activity-item__title { display: block; max-width: 100%; overflow: hidden; color: #292624; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
+.research-activity-item__title { display: block; max-width: 100%; overflow: hidden; color: #292624; line-height: 1.5; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
 .research-activity-item__details p { margin: 8px 0; color: #625d59; line-height: 1.6; white-space: pre-wrap; }
 .research-activity-item__files, .research-activity-item__actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.research-activity-item__actions { flex: 0 0 auto; flex-wrap: nowrap; align-items: center; }
+.research-activity-item__actions { flex: 0 0 auto; flex-wrap: nowrap; align-items: center; justify-content: flex-end; }
 .research-activity-item__files a { color: #76503f; text-underline-offset: 3px; }
 .research-activity-item__button { flex: 0 0 auto; padding: 8px 12px; border: 1px solid #d5cfca; border-radius: 4px; color: #514943; background: #fff; cursor: pointer; font: inherit; }
 .research-activity-item__button:hover { border-color: #9a6c58; }
