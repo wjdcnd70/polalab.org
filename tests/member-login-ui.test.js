@@ -27,6 +27,15 @@ test("every standard navigation loads the IP-gated profile management menu", () 
     assert.doesNotMatch(memberHtml, /id="member-login-toggle"/);
 });
 
+test("the current page selects and bolds its matching top-level menu", () => {
+    assert.match(loginMenu, /const normalizePath = path => path\.replace/);
+    assert.match(loginMenu, /const activeDropdown = mainDropdowns\.find/);
+    assert.match(loginMenu, /destinations\.some\(path => normalizePath\(path\) === currentPath\)/);
+    assert.match(loginMenu, /item\?\.classList\.toggle\("checked", isActive\)/);
+    assert.match(loginMenu, /item\?\.setAttribute\("aria-current", "page"\)/);
+    assert.match(loginMenu, /item\?\.removeAttribute\("aria-current"\)/);
+});
+
 test("member directory has no account block or card-level profile edit controls", () => {
     assert.doesNotMatch(memberHtml, /초대 요청|member-invite-link/);
     assert.doesNotMatch(memberHtml, /id="member-invite-form"/);
