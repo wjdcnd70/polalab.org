@@ -90,7 +90,7 @@ test("homepage refresh focuses the first top-level menu", () => {
 
 test("legislative activity info reads only legislative records and shows selected details", () => {
     assert.match(legislativeActivitiesPage, /<h3 class="sub_title research-activity-public-heading">입법 분야 활동<\/h3>/);
-    assert.match(legislativeActivitiesPage, /<h3>연구소 활동<\/h3>/);
+    assert.match(legislativeActivitiesPage, /<h3>연구소 활동 : 입법 분야<\/h3>/);
     assert.doesNotMatch(legislativeActivitiesPage, /<h3><span>연구소 활동<\/span>입법 분야<\/h3>/);
     assert.match(legislativeActivitiesPage, /촘촘하게 법령으로 조문화되어야 합니다\.<\/strong><br>\s*적지 않은 법령/);
     assert.match(legislativeActivitiesPage, /<div class="sub_nav work-activity-field-nav">/);
