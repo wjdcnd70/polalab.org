@@ -28,6 +28,7 @@ const donationReportsMigration = await readFile(new URL("../supabase/migrations/
 const donationReportStorageMigration = await readFile(new URL("../supabase/migrations/20261201_donation_usage_report_storage.sql", import.meta.url), "utf8");
 const researchActivitiesMigration = await readFile(new URL("../supabase/migrations/20261201_research_activities.sql", import.meta.url), "utf8");
 const researchActivityStorageMigration = await readFile(new URL("../supabase/migrations/20261201_research_activity_storage.sql", import.meta.url), "utf8");
+const removeResearchActivityCoverMigration = await readFile(new URL("../supabase/migrations/20261202_remove_research_activity_cover_image.sql", import.meta.url), "utf8");
 const moveFunction = editorScript.match(/async function moveSelectedProfile[\s\S]*?\n}\n/)?.[0] || "";
 
 test("dedicated profile page includes editable member fields and a return link", () => {
@@ -51,7 +52,6 @@ test("dedicated profile page includes editable member fields and a return link",
         "research-activity-form",
         "research-activity-date",
         "research-activity-field",
-        "research-activity-cover",
         "research-activity-title",
         "research-activity-content",
         "research-activity-attachment",
@@ -96,7 +96,7 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.match(legislativeActivitiesPage, /<div class="sub_nav work-activity-field-nav">/);
     assert.doesNotMatch(legislativeActivitiesPage, /<h4>목록<\/h4>/);
     assert.doesNotMatch(legislativeActivitiesPage, /class="paging"/);
-    for (const id of ["research-activity-public-list", "research-activity-public-cover", "research-activity-public-title", "research-activity-public-content", "research-activity-public-pdf", "research-activity-public-pdf-tools", "research-activity-public-pdf-open", "research-activity-public-pdf-download"]) {
+    for (const id of ["research-activity-public-list", "research-activity-public-title", "research-activity-public-content", "research-activity-public-pdf", "research-activity-public-pdf-tools", "research-activity-public-pdf-open", "research-activity-public-pdf-download"]) {
         assert.match(legislativeActivitiesPage, new RegExp(`id="${id}"`));
     }
     assert.match(legislativeActivitiesPage, /src="\/js\/research-activities-public\.js"/);
@@ -105,7 +105,8 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.ok(publicResearchActivitiesScript.indexOf('.order("activity_date", { ascending: false })') < publicResearchActivitiesScript.indexOf('.order("display_order", { ascending: true })'));
     assert.match(publicResearchActivitiesScript, /characters\.length > 20 \? `\$\{characters\.slice\(0, 19\)\.join\(""\)\}…`/);
     assert.match(publicResearchActivitiesScript, /button\.title = activity\.title/);
-    assert.match(publicResearchActivitiesScript, /cover_image_path,title,content,attachment_path/);
+    assert.match(publicResearchActivitiesScript, /activity_id,activity_date,title,content,attachment_path,display_order/);
+    assert.doesNotMatch(publicResearchActivitiesScript, /cover_image_path/);
     assert.match(editorScript, /DEFAULT_RESEARCH_ACTIVITY_ATTACHMENT_URL = "\/output\/pdf\/research-activity-default\.pdf"/);
     assert.match(editorScript, /payload\.attachment_path = `\$\{window\.location\.origin\}\$\{DEFAULT_RESEARCH_ACTIVITY_ATTACHMENT_URL\}`/);
     assert.match(publicResearchActivitiesScript, /const DEFAULT_ATTACHMENT_URL = "\/output\/pdf\/research-activity-default\.pdf"/);
@@ -173,9 +174,10 @@ test("shared footer details use compact spacing and flow on one line", () => {
 
 test("research activity migrations include date-first fields and admin-only editing", () => {
     assert.match(researchActivitiesMigration, /create table if not exists public\.research_activities \(\s*activity_date date not null,\s*activity_id uuid/);
-    for (const column of ["activity_field", "cover_image_path", "title", "content", "attachment_path", "display_order"]) {
+    for (const column of ["activity_field", "title", "content", "attachment_path", "display_order"]) {
         assert.match(researchActivitiesMigration, new RegExp(`\\b${column}\\b`));
     }
+    assert.match(removeResearchActivityCoverMigration, /drop column if exists cover_image_path/);
     assert.match(researchActivitiesMigration, /Public can read research activities/);
     assert.match(researchActivitiesMigration, /Admins can manage research activities/);
     assert.match(researchActivityStorageMigration, /research-activity-assets/);

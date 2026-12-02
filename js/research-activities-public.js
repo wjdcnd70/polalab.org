@@ -4,7 +4,6 @@ const status = document.querySelector("#research-activity-public-status");
 const browser = document.querySelector("#research-activity-public");
 const list = document.querySelector("#research-activity-public-list");
 const detail = document.querySelector("#research-activity-public-detail");
-const cover = document.querySelector("#research-activity-public-cover");
 const title = document.querySelector("#research-activity-public-title");
 const content = document.querySelector("#research-activity-public-content");
 const attachment = document.querySelector("#research-activity-public-attachment");
@@ -49,8 +48,6 @@ function renderActivity(activity, selectedButton) {
     pdfDownloadLink.removeAttribute("href");
     pdfDownloadLink.removeAttribute("download");
 
-    cover.src = getPublicUrl(activity.cover_image_path);
-    cover.alt = `${activity.title} 첫 페이지 이미지`;
     title.textContent = activity.title;
     content.textContent = activity.content || "";
     detail.hidden = false;
@@ -79,7 +76,7 @@ if (!supabase) {
 } else {
     const { data, error } = await supabase
         .from("research_activities")
-        .select("activity_id,activity_date,cover_image_path,title,content,attachment_path,display_order")
+        .select("activity_id,activity_date,title,content,attachment_path,display_order")
         .eq("activity_field", "입법")
         .order("activity_date", { ascending: false })
         .order("display_order", { ascending: true })

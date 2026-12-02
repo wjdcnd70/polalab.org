@@ -34,7 +34,6 @@ const donationUsagePdf = document.querySelector("#donation-usage-pdf");
 const researchActivityForm = document.querySelector("#research-activity-form");
 const researchActivityDate = document.querySelector("#research-activity-date");
 const researchActivityField = document.querySelector("#research-activity-field");
-const researchActivityCover = document.querySelector("#research-activity-cover");
 const researchActivityTitle = document.querySelector("#research-activity-title");
 const researchActivityContent = document.querySelector("#research-activity-content");
 const researchActivityAttachment = document.querySelector("#research-activity-attachment");
@@ -271,7 +270,7 @@ async function loadResearchActivities() {
     researchActivityList.replaceChildren();
     const { data, error } = await supabase
         .from("research_activities")
-        .select("activity_id,activity_date,activity_field,cover_image_path,title,content,attachment_path,display_order")
+        .select("activity_id,activity_date,activity_field,title,content,attachment_path,display_order")
         .order("display_order", { ascending: true })
         .order("activity_date", { ascending: false });
     if (error) {
@@ -289,7 +288,6 @@ function resetResearchActivityForm() {
     editingResearchActivity = null;
     researchActivityForm.reset();
     researchActivityDate.value = getTodayDateValue();
-    researchActivityCover.required = true;
     researchActivityAttachment.required = false;
     researchActivitySaveButton.textContent = "활동 추가";
     researchActivityAttachmentButton.textContent = "파일 선택";
@@ -308,9 +306,7 @@ function editResearchActivity(activity) {
     researchActivityField.value = activity.activity_field;
     researchActivityTitle.value = activity.title;
     researchActivityContent.value = activity.content;
-    researchActivityCover.value = "";
     researchActivityAttachment.value = "";
-    researchActivityCover.required = false;
     researchActivityAttachment.required = false;
     researchActivitySaveButton.textContent = "변경 내용 저장";
     const hasUploadedAttachment = activity.attachment_path && !isDefaultResearchActivityAttachment(activity.attachment_path);
@@ -348,13 +344,8 @@ async function uploadResearchActivityFile(file, folder, allowedTypes) {
 researchActivityForm.addEventListener("submit", async event => {
     event.preventDefault();
     if (!access?.is_admin || !supabase) return;
-    const coverFile = researchActivityCover.files[0] || null;
     const attachmentFile = researchActivityAttachment.files[0] || null;
     const previousActivity = editingResearchActivity;
-    if (!previousActivity && !coverFile) {
-        researchActivityStatus.textContent = "첫 페이지 이미지를 선택해 주세요.";
-        return;
-    }
     const date = researchActivityDate.value;
     const parsedDate = /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(`${date}T00:00:00.000Z`) : null;
     const validDate = parsedDate && Number.isFinite(parsedDate.getTime()) && parsedDate.toISOString().slice(0, 10) === date;
@@ -368,10 +359,6 @@ researchActivityForm.addEventListener("submit", async event => {
     }
     if (!researchActivityTitle.value.trim() || !researchActivityContent.value.trim()) {
         researchActivityStatus.textContent = "제목과 내용을 입력해 주세요.";
-        return;
-    }
-    if (coverFile && !getResearchActivityFileMime(coverFile, RESEARCH_ACTIVITY_IMAGE_TYPES)) {
-        researchActivityStatus.textContent = "첫 페이지 이미지는 JPG, PNG, WebP 또는 GIF 파일이어야 합니다.";
         return;
     }
     if (attachmentFile && !getResearchActivityFileMime(attachmentFile, RESEARCH_ACTIVITY_FILE_TYPES)) {
@@ -389,12 +376,6 @@ researchActivityForm.addEventListener("submit", async event => {
             title: researchActivityTitle.value.trim(),
             content: researchActivityContent.value.trim()
         };
-        if (coverFile) {
-            payload.cover_image_path = await uploadResearchActivityFile(coverFile, "cover", RESEARCH_ACTIVITY_IMAGE_TYPES);
-            uploadedPaths.push(payload.cover_image_path);
-        } else if (previousActivity) {
-            payload.cover_image_path = previousActivity.cover_image_path;
-        }
         if (attachmentFile) {
             payload.attachment_path = await uploadResearchActivityFile(attachmentFile, "attachments", RESEARCH_ACTIVITY_FILE_TYPES);
             uploadedPaths.push(payload.attachment_path);
@@ -409,10 +390,9 @@ researchActivityForm.addEventListener("submit", async event => {
             : await supabase.from("research_activities").insert(payload);
         if (result.error) throw result.error;
 
-        const oldPaths = previousActivity ? [
-            coverFile ? previousActivity.cover_image_path : null,
-            attachmentFile ? previousActivity.attachment_path : null
-        ].filter(path => path && !/^https?:\/\//i.test(path)) : [];
+        const oldPaths = previousActivity && attachmentFile && previousActivity.attachment_path && !/^https?:\/\//i.test(previousActivity.attachment_path)
+            ? [previousActivity.attachment_path]
+            : [];
         let cleanupError = null;
         if (oldPaths.length) cleanupError = (await supabase.storage.from("research-activity-assets").remove(oldPaths)).error;
         resetResearchActivityForm();
@@ -437,7 +417,7 @@ async function deleteResearchActivity(activity) {
         researchActivityListStatus.textContent = `삭제하지 못했습니다: ${error.message}`;
         return;
     }
-    const assetPaths = [activity.cover_image_path, activity.attachment_path].filter(path => path && !/^https?:\/\//i.test(path));
+    const assetPaths = [activity.attachment_path].filter(path => path && !/^https?:\/\//i.test(path));
     const cleanupError = assetPaths.length
         ? (await supabase.storage.from("research-activity-assets").remove(assetPaths)).error
         : null;

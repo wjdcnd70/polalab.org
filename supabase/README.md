@@ -4,7 +4,7 @@
 
 ## Supabase 프로젝트 준비
 
-1. Supabase에서 스테이징 프로젝트를 만들고 SQL Editor에서 `schema.sql`, 이어서 `seed.sql`을 실행합니다. 기존 프로젝트에는 필요한 마이그레이션을 순서대로 실행합니다: `migrations/20261130_admin_reorder_members.sql`, `migrations/20261130_member_admin_flag_policy.sql`, `migrations/20261201_grant_member_profile_service_role.sql`, `migrations/20261201_member_contacts.sql`, `migrations/20261201_donation_usage_reports.sql`, `migrations/20261201_donation_usage_report_storage.sql`, `migrations/20261201_research_activities.sql`, `migrations/20261201_research_activity_storage.sql`.
+1. Supabase에서 스테이징 프로젝트를 만들고 SQL Editor에서 `schema.sql`, 이어서 `seed.sql`을 실행합니다. 기존 프로젝트에는 필요한 마이그레이션을 순서대로 실행합니다: `migrations/20261130_admin_reorder_members.sql`, `migrations/20261130_member_admin_flag_policy.sql`, `migrations/20261201_grant_member_profile_service_role.sql`, `migrations/20261201_member_contacts.sql`, `migrations/20261201_donation_usage_reports.sql`, `migrations/20261201_donation_usage_report_storage.sql`, `migrations/20261201_research_activities.sql`, `migrations/20261201_research_activity_storage.sql`, `migrations/20261202_remove_research_activity_cover_image.sql`.
 2. Auth 설정에서 이메일 로그인을 켜고 Site URL과 Redirect URLs에 로컬 미리보기 주소와 브랜치 프리뷰 주소를 등록합니다. 각 도메인의 `member.html` 경로를 허용해야 로그인 메일 링크가 올바르게 돌아옵니다. 프로필 편집 페이지에서 시작한 로그인도 이 경로로 복귀한 뒤 편집 화면으로 이동합니다.
 3. 최초 어드민과 기존 구성원 계정은 Supabase Dashboard의 Authentication > Users에서 초대합니다. 프로필 관리 화면에서 새 구성원을 추가하거나 이메일 정보를 저장해도 초대 메일은 보내지 않습니다. 이메일이 이미 Supabase Auth 계정에 연결되어 있으면 그 계정을 초대 없이 연결합니다. 저장할 이메일이 다른 프로필이나 로그인 계정에서 사용 중이면 변경을 거부합니다.
 4. `admin-account.sql`의 이메일 자리표시자를 실제 관리자 이메일로 바꿔 스테이징 프로젝트에서 실행합니다. 이 계정은 모든 구성원 프로필을 수정할 수 있습니다.
@@ -19,7 +19,7 @@
 
 기부금 활용실적은 `donation_usage_reports`에 연도별 한 건씩 저장합니다. `report_year`는 기본 키이며, `statement_pdf_path`에는 Supabase Storage의 PDF 객체 경로를 저장합니다. `donation-usage-reports` 공개 버킷에 PDF를 보관하며, 홈페이지에서는 누구나 볼 수 있고 업로드와 삭제는 어드민만 할 수 있습니다. 프로필 관리 화면의 기부금 활용실적 메뉴에서 해당년도와 PDF 파일을 함께 추가하거나 삭제할 수 있습니다.
 
-연구소 활동은 `research_activities`에 등록합니다. 첫 번째 필드 `activity_date`는 `date`형(YYYY-MM-DD)이며, 분야, 첫 화면 이미지 경로, 제목, 내용, PDF 또는 사진 중 한 개의 첨부 경로와 정렬 순서를 저장합니다. 공개 버킷 `research-activity-assets`에 첫 화면 이미지와 첨부 파일을 저장하며, 공개 조회와 어드민 업로드·수정·삭제를 허용합니다. `research-activity-assets`는 PDF/JPEG/PNG/WebP/GIF를 최대 20MB까지 허용합니다.
+연구소 활동은 `research_activities`에 등록합니다. `activity_date`는 `date`형(YYYY-MM-DD)이며, 분야, 제목, 내용, PDF 또는 사진 중 한 개의 첨부 경로와 정렬 순서를 저장합니다. 공개 버킷 `research-activity-assets`에 첨부 파일을 저장하며, 공개 조회와 어드민 업로드·수정·삭제를 허용합니다. `research-activity-assets`는 PDF/JPEG/PNG/WebP/GIF를 최대 20MB까지 허용합니다.
 
 초기 프로필 중 로그인 계정이 아직 연결되지 않은 구성원은 실제 주소와 혼동되지 않도록 `member-id@example.invalid` 형식의 자리표시 이메일을 보여 줍니다. `.invalid` 주소는 초대 메일에 사용할 수 없으므로 계정을 연결할 때 실제 이메일로 바꿔야 합니다.
 
