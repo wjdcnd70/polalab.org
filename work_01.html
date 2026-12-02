@@ -240,6 +240,12 @@
                 </div>
                 <div class="research-activity-public__attachment" id="research-activity-public-attachment" hidden>
                     <div class="research-activity-public__pdf-tools" id="research-activity-public-pdf-tools" aria-label="PDF 미리보기 도구" hidden>
+                        <div class="research-activity-public__pdf-page-nav" role="group" aria-label="PDF 페이지 이동">
+                            <button id="research-activity-public-pdf-previous" type="button" aria-label="이전 페이지">이전</button>
+                            <label for="research-activity-public-pdf-page">페이지</label>
+                            <input id="research-activity-public-pdf-page" type="number" min="1" step="1" value="1" inputmode="numeric">
+                            <button id="research-activity-public-pdf-next" type="button" aria-label="다음 페이지">다음</button>
+                        </div>
                         <a id="research-activity-public-pdf-open" href="#" target="_blank" rel="noopener noreferrer">새 창에서 보기</a>
                         <a id="research-activity-public-pdf-download" href="#" download>다운로드</a>
                     </div>
