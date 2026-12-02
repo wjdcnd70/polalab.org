@@ -34,8 +34,8 @@ body { min-height: 100vh; background: #fff; color: #292624; }
 .research-activity-form__actions { display: flex; gap: 10px; }
 .research-activity-list { margin: 0; padding: 0; list-style: none; }
 .research-activity-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0; border-top: 1px solid #eee9e5; }
-.research-activity-item__details { min-width: 0; }
-.research-activity-item__title { display: block; color: #292624; line-height: 1.5; }
+.research-activity-item__details { flex: 1 1 auto; min-width: 0; }
+.research-activity-item__title { display: block; max-width: 100%; overflow: hidden; color: #292624; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
 .research-activity-item__details p { margin: 8px 0; color: #625d59; line-height: 1.6; white-space: pre-wrap; }
 .research-activity-item__files, .research-activity-item__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .research-activity-item__files a { color: #76503f; text-underline-offset: 3px; }
