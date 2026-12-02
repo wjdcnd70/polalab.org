@@ -8,7 +8,7 @@ const legislativeActivitiesPage = await readFile(new URL("../work_01.html", impo
 const publicResearchActivitiesScript = await readFile(new URL("../js/research-activities-public.js", import.meta.url), "utf8");
 const defaultResearchActivityPdf = await readFile(new URL("../output/pdf/research-activity-default.pdf", import.meta.url));
 const bookRingsImage = await readFile(new URL("../images/common/book-rings.svg", import.meta.url), "utf8");
-const fieldBookmarkImage = await readFile(new URL("../images/common/field-bookmark.svg", import.meta.url), "utf8");
+const fieldBookmarkImage = await readFile(new URL("../images/common/scroll-law-bookmark.png", import.meta.url));
 const donationPage = await readFile(new URL("../donation.html", import.meta.url), "utf8");
 const donationReportsScript = await readFile(new URL("../js/donation-reports.js", import.meta.url), "utf8");
 const donationReportsCss = await readFile(new URL("../css/donation-reports.css", import.meta.url), "utf8");
@@ -120,15 +120,14 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li a \{ display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; width: 100%; min-width: 0;/);
     assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav ul \{ display: grid; grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); gap: 6px; \}/);
     assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav ul \{ align-items: flex-end; justify-content: flex-start; gap: 10px; \}/);
-    assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li a\.checked::before \{ display: inline-block; flex: 0 0 30px; width: 30px; height: 30px; background: url\('\/images\/common\/field-bookmark\.svg'\) center \/ contain no-repeat;/);
+    assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li a\.checked::before \{ display: inline-block; flex: 0 0 40px; width: 40px; height: 40px; background: url\('\/images\/common\/scroll-law-bookmark\.png'\) center \/ contain no-repeat;/);
     assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li a\.checked \{ color: #292724; background: #fffdf8; border-bottom-color: #fffdf8;/);
     assert.match(commonCss, /body\.research-activity-page \.work_info::before \{[^}]*book-rings\.svg[^}]*repeat-y/);
     assert.match(commonCss, /body\.research-activity-page \.work_info_l \{ display: grid; grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\); align-items: center; gap: 76px;/);
     assert.match(commonCss, /body\.research-activity-page \.work_info::before \{[^}]*width: 44px;[^}]*book-rings\.svg[^}]*44px 72px repeat-y/);
     assert.match(bookRingsImage, /<svg[^>]+viewBox="0 0 44 72"/);
     assert.match(bookRingsImage, /stroke="url\(#steel\)"/);
-    assert.match(fieldBookmarkImage, /<svg[^>]+width="64" height="64" viewBox="0 0 64 64"/);
-    assert.match(fieldBookmarkImage, /<circle cx="16" cy="18" r="6"\/>[\s\S]*?<path d="M16 12H48V52H16Z"\/>[\s\S]*?<line x1="26" y1="18" x2="38" y2="18"\/>/);
+    assert.equal(fieldBookmarkImage.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
     assert.match(commonCss, /body\.research-activity-page \.work_info \{ position: relative;[^}]*background: linear-gradient\(90deg, #fffdf8 0%, #fffdf8 46%, #e5dccd 49%, #d7ccbb 50%, #f4eee3 51%, #fffdf8 54%, #fffdf8 100%\)/);
     assert.match(commonCss, /#contents\.research-activity-content #research-activity-public \{ display: grid; grid-template-columns: minmax\(0, 25fr\) minmax\(0, 75fr\);/);
     assert.match(commonCss, /#contents\.research-activity-content #research-activity-public \.research-activity-public__list-panel \{ min-width: 0; max-width: none; height: auto;/);
