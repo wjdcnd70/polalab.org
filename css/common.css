@@ -773,7 +773,7 @@ u-full-width, .u-full-height, [class*=ncss-] * { box-sizing: border-box;}
 .research-activity-public__list-panel li { position: relative; margin: 0; padding: 14px 2px; border-top: 1px solid #e7e2df; }
 .research-activity-public__list-panel li::before { position: absolute; top: 50%; left: 2px; width: 8px; height: 8px; transform: translateY(-50%); background: url("/images/common/ico_bullet.svg") center / contain no-repeat; content: ""; }
 .research-activity-public__list-panel li:has(> button[aria-pressed="true"]) { border-radius: 6px; background: #f7f2eb; }
-.research-activity-public__list-panel button { display: block; width: 100%; padding: 0 0 0 12px; border: 0; color: #76503f; background: transparent; text-align: left; text-decoration: none; font: inherit; font-size: 18px; font-weight: 700; line-height: 1.5; cursor: pointer; }
+.research-activity-public__list-panel button { display: block; width: 100%; padding: 0 0 0 15px; border: 0; color: #76503f; background: transparent; text-align: left; text-decoration: none; font: inherit; font-size: 18px; font-weight: 700; line-height: 1.5; cursor: pointer; }
 .research-activity-public__list-panel button:hover { color: #543729; text-decoration: none; }
 .research-activity-public__list-panel button[aria-pressed="true"] { color: #543729; text-decoration: none; }
 .research-activity-public__detail { min-width: 0; }
