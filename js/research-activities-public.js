@@ -7,7 +7,7 @@ const detail = document.querySelector("#research-activity-public-detail");
 const title = document.querySelector("#research-activity-public-title");
 const content = document.querySelector("#research-activity-public-content");
 const attachment = document.querySelector("#research-activity-public-attachment");
-const pdfPreview = document.querySelector("#research-activity-public-pdf");
+let pdfPreview = document.querySelector("#research-activity-public-pdf");
 const photoPreview = document.querySelector("#research-activity-public-photo");
 const pdfTools = document.querySelector("#research-activity-public-pdf-tools");
 const pdfOpenLink = document.querySelector("#research-activity-public-pdf-open");
@@ -47,8 +47,10 @@ function renderActivity(activity, selectedButton) {
     const previewGeneration = ++attachmentPreviewGeneration;
     for (const button of list.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button === selectedButton));
 
+    const freshPdfPreview = pdfPreview.cloneNode(false);
+    pdfPreview.replaceWith(freshPdfPreview);
+    pdfPreview = freshPdfPreview;
     pdfPreview.hidden = true;
-    pdfPreview.src = "about:blank";
     photoPreview.hidden = true;
     photoPreview.onerror = null;
     photoPreview.removeAttribute("src");
