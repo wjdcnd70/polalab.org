@@ -14,7 +14,7 @@
 .donation-report-preview-tools[hidden] { display: none; }
 .donation-report-preview-tools a { display: inline-flex; align-items: center; padding: 8px 14px; border: 1px solid #d5cfca; border-radius: 4px; color: #514943; background: #fff; font-size: 14px; text-decoration: none; }
 .donation-report-preview-tools a:hover { border-color: #9a6c58; color: #543729; }
-.donation-report-preview iframe { display: block; width: 100%; height: min(123vh, 1440px); border: 0; background: #f7f6f4; }
+.donation-report-preview iframe { display: block; width: 100%; height: min(135.3vh, 1584px); border: 0; background: #f7f6f4; }
 #donation-report-preview-empty { display: grid; min-height: 320px; margin: 0; place-items: center; background: #f7f6f4; }
 [hidden] { display: none !important; }
-@media (max-width: 940px) { .donation-reports-layout { grid-template-columns: 1fr; gap: 18px; } .donation-report-preview { padding: 12px; } .donation-report-preview iframe { height: 114vh; } }
+@media (max-width: 940px) { .donation-reports-layout { grid-template-columns: 1fr; gap: 18px; } .donation-report-preview { padding: 12px; } .donation-report-preview iframe { height: 125.4vh; } }
