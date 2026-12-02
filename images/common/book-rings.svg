@@ -1,14 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="44" height="72" viewBox="0 0 44 72" fill="none">
-  <defs>
-    <linearGradient id="steel" x1="6" y1="0" x2="38" y2="0" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#77746f"/>
-      <stop offset=".2" stop-color="#f7f6f3"/>
-      <stop offset=".48" stop-color="#9b9892"/>
-      <stop offset=".72" stop-color="#fff"/>
-      <stop offset="1" stop-color="#77746f"/>
-    </linearGradient>
-  </defs>
-  <path d="M22 18C12.5 13.5 7.5 19.5 7.5 29s5 15.5 14.5 11c9.5 4.5 14.5-1.5 14.5-11S31.5 13.5 22 18Z" stroke="#514e49" stroke-opacity=".18" stroke-width="7"/>
-  <path d="M22 18C12.5 13.5 7.5 19.5 7.5 29s5 15.5 14.5 11c9.5 4.5 14.5-1.5 14.5-11S31.5 13.5 22 18Z" stroke="url(#steel)" stroke-width="4"/>
-  <path d="M22 18C13 14 9 20 9 28" stroke="#fff" stroke-opacity=".75" stroke-width="1.2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <g fill="none" stroke="#6B5B53" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 좌측 두루마리 -->
+    <circle cx="16" cy="18" r="6"/>
+    <circle cx="16" cy="46" r="6"/>
+
+    <!-- 우측 두루마리 -->
+    <circle cx="48" cy="18" r="6"/>
+    <circle cx="48" cy="46" r="6"/>
+
+    <!-- 문서 본문 -->
+    <path d="M16 12H48V52H16Z"/>
+
+    <!-- 법률 문서 내용 -->
+    <line x1="24" y1="24" x2="40" y2="24"/>
+    <line x1="22" y1="31" x2="42" y2="31"/>
+    <line x1="24" y1="38" x2="40" y2="38"/>
+
+    <!-- 법률 상징 -->
+    <line x1="32" y1="16" x2="32" y2="21"/>
+    <line x1="26" y1="18" x2="38" y2="18"/>
+  </g>
 </svg>
