@@ -1,4 +1,4 @@
-body { min-height: 100vh; background: #f7f6f4; color: #292624; }
+body { min-height: 100vh; background: #fff; color: #292624; }
 .member-edit-help a { color: #76503f; text-decoration: underline; text-underline-offset: 3px; }
 .member-edit-main { width: min(760px, calc(100% - 32px)); margin: 64px auto 100px; }
 .member-edit-heading { margin-bottom: 26px; }

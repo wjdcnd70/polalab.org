@@ -31,6 +31,7 @@ const researchActivityStorageMigration = await readFile(new URL("../supabase/mig
 const moveFunction = editorScript.match(/async function moveSelectedProfile[\s\S]*?\n}\n/)?.[0] || "";
 
 test("dedicated profile page includes editable member fields and a return link", () => {
+    assert.match(editorCss, /^body \{ min-height: 100vh; background: #fff; color: #292624; \}/);
     assert.match(page, /class="nav-wrap"/);
     assert.match(page, /class="mainmenu"/);
     assert.match(page, /src="\/js\/member-login-menu\.js"/);
