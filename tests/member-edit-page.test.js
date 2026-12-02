@@ -116,7 +116,9 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.match(commonCss, /research-activity-content#contents \{ width: calc\(100vw - 48px\); min-width: 0; max-width: 1200px; \}/);
     assert.match(commonCss, /\.sub_nav\.work-activity-field-nav \{ position: static; display: block; width: min\(1200px, calc\(100% - 48px\)\); max-width: 1200px; height: auto;/);
     assert.match(commonCss, /\.sub_nav\.work-activity-field-nav ul \{ display: flex; width: 100%/);
-    assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li \{ flex: 0 0 auto; \}/);
+    assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li \{ flex: 0 0 160px; \}/);
+    assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li a \{ display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; width: 100%; min-width: 0;/);
+    assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav ul \{ display: grid; grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); gap: 6px; \}/);
     assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav ul \{ align-items: flex-end; justify-content: flex-start; gap: 10px; \}/);
     assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li a\.checked::before \{ display: inline-block; flex: 0 0 30px; width: 30px; height: 30px; background: url\('\/images\/common\/field-bookmark\.svg'\) center \/ contain no-repeat;/);
     assert.match(commonCss, /body\.research-activity-page \.sub_nav\.work-activity-field-nav li a\.checked \{ color: #292724; background: #fffdf8; border-bottom-color: #fffdf8;/);
