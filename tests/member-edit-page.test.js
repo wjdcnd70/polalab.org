@@ -92,7 +92,7 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.match(legislativeActivitiesPage, /<h3 class="sub_title research-activity-public-heading">입법 분야 활동<\/h3>/);
     assert.match(legislativeActivitiesPage, /<h3>연구소 활동<\/h3>/);
     assert.doesNotMatch(legislativeActivitiesPage, /<h3><span>연구소 활동<\/span>입법 분야<\/h3>/);
-    assert.match(legislativeActivitiesPage, /촘촘하게 법령으로 조문화되어야 합니다\.\<\/strong\>\s*적지 않은 법령/);
+    assert.match(legislativeActivitiesPage, /촘촘하게 법령으로 조문화되어야 합니다\.<\/strong><br>\s*적지 않은 법령/);
     assert.match(legislativeActivitiesPage, /<div class="sub_nav work-activity-field-nav">/);
     assert.doesNotMatch(legislativeActivitiesPage, /<h4>목록<\/h4>/);
     assert.doesNotMatch(legislativeActivitiesPage, /class="paging"/);
@@ -136,7 +136,7 @@ test("legislative activity info reads only legislative records and shows selecte
     assert.match(commonCss, /body\.research-activity-page \.work_info::before \{[^}]*book-rings\.svg[^}]*repeat-y/);
     assert.match(commonCss, /body\.research-activity-page \.work_info_l \{ display: grid; grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\); align-items: center; gap: 76px;/);
     assert.match(commonCss, /body\.research-activity-page \.work_info_l \.work_img_t img \{ float: none; display: block; width: calc\(100% - 2em\); height: auto; aspect-ratio: 5 \/ 3; object-fit: cover; border-radius: 16px;/);
-    assert.match(commonCss, /body\.research-activity-page \.work_info_l \.text_t \{ width: auto; margin-right: 2em; padding: 0; font-size: 18px; line-height: 1\.8; transform: translateY\(-50px\); \}/);
+    assert.match(commonCss, /body\.research-activity-page \.work_info_l \.text_t \{ width: auto; margin-right: 2em; padding: 0; font-size: 18px; line-height: 1\.8; transform: translateY\(-40px\); \}/);
     assert.match(commonCss, /body\.research-activity-page \.work_info_l \.text_t > strong \{ display: block; margin-bottom: 8px; \}/);
     assert.match(commonCss, /body\.research-activity-page \.work_info_l \.work_img_t img \{[^}]*transform: translateX\(2em\); \}/);
     assert.match(commonCss, /body\.research-activity-page \.work_info_l \.text_t \{ margin-right: 0; font-size: 18px; line-height: 1\.8; transform: none; \}/);
