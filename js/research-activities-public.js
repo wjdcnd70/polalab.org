@@ -35,7 +35,7 @@ function getFallbackActivities() {
 
 function showPdfPreview(url, filename) {
     photoPreview.hidden = true;
-    pdfPreview.src = `${url}#toolbar=1&navpanes=0`;
+    pdfPreview.src = `${url}#toolbar=1&navpanes=0&page=1&view=FitH`;
     pdfOpenLink.href = url;
     pdfDownloadLink.href = url;
     pdfDownloadLink.download = filename;
