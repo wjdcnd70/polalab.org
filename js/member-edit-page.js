@@ -250,9 +250,9 @@ function createAdminPagePreview(frame, pages, fallbackKey) {
                 if (!link || link.hasAttribute("download")) return;
                 const destination = new URL(link.href, previewWindow.location.href);
                 if (destination.origin !== window.location.origin) return;
-                event.preventDefault();
-                activePagePath = destination.pathname;
-                frame.src = destination.href;
+                if (link.target && link.target !== "_self" && link.target !== frame.name) {
+                    link.target = frame.name;
+                }
             }, true);
             const currentPath = previewWindow.location.pathname;
             activePagePath = currentPath;
