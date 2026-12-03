@@ -234,6 +234,7 @@ const RESEARCH_ACTIVITY_MAX_FILE_SIZE = 20 * 1024 * 1024;
 function createAdminPagePreview(frame, pages, fallbackKey) {
     let activePagePath = "";
     let previewContentObserver = null;
+    let previewMutationObserver = null;
     frame.name = frame.name || "admin-site-preview";
     const updatePreviewZoom = () => {
         const scale = Number(adminPagePreviewZoom.value) / 100;
@@ -246,22 +247,45 @@ function createAdminPagePreview(frame, pages, fallbackKey) {
             const previewDocument = frame.contentDocument;
             const previewWindow = frame.contentWindow;
             previewContentObserver?.disconnect();
+            previewMutationObserver?.disconnect();
+            previewDocument.documentElement.style.overflow = "hidden";
+            if (previewDocument.body) previewDocument.body.style.overflow = "hidden";
+            let resizeScheduled = false;
             const updateFrameHeight = () => {
-                const contentHeight = Math.max(
-                    previewDocument.documentElement?.scrollHeight || 0,
-                    previewDocument.body?.scrollHeight || 0,
-                    1
-                );
-                const currentHeight = Number.parseFloat(frame.style.height) || 0;
-                if (Math.abs(contentHeight - currentHeight) > 1) {
-                    frame.style.height = `${contentHeight}px`;
-                }
+                if (resizeScheduled) return;
+                resizeScheduled = true;
+                previewWindow.requestAnimationFrame(() => {
+                    resizeScheduled = false;
+                    const documentElement = previewDocument.documentElement;
+                    const body = previewDocument.body;
+                    const contentHeight = Math.max(
+                        documentElement?.scrollHeight || 0,
+                        documentElement?.offsetHeight || 0,
+                        body?.scrollHeight || 0,
+                        body?.offsetHeight || 0,
+                        1
+                    );
+                    const currentHeight = Number.parseFloat(frame.style.height) || 0;
+                    if (Math.abs(contentHeight - currentHeight) > 1) {
+                        frame.style.height = `${contentHeight}px`;
+                    }
+                });
             };
             updateFrameHeight();
+            previewDocument.addEventListener("load", updateFrameHeight, true);
             if (typeof ResizeObserver !== "undefined" && previewDocument.documentElement) {
                 previewContentObserver = new ResizeObserver(updateFrameHeight);
                 previewContentObserver.observe(previewDocument.documentElement);
                 if (previewDocument.body) previewContentObserver.observe(previewDocument.body);
+            }
+            if (typeof MutationObserver !== "undefined" && previewDocument.documentElement) {
+                previewMutationObserver = new MutationObserver(updateFrameHeight);
+                previewMutationObserver.observe(previewDocument.documentElement, {
+                    attributes: true,
+                    childList: true,
+                    characterData: true,
+                    subtree: true
+                });
             }
             previewDocument.addEventListener("click", event => {
                 const link = event.target?.closest?.("a[href]");
