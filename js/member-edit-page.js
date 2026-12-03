@@ -397,9 +397,13 @@ async function loadResearchActivities(filters = {}) {
             : "등록된 연구소 활동이 없습니다.";
 }
 
-function resetResearchActivityForm() {
+function resetResearchActivityForm({ preserveField = false } = {}) {
+    const preservedField = preserveField ? researchActivityField.value : "";
     editingResearchActivity = null;
     researchActivityForm.reset();
+    if (preserveField && RESEARCH_ACTIVITY_FIELDS.has(preservedField)) {
+        researchActivityField.value = preservedField;
+    }
     researchActivityDate.value = getTodayDateValue();
     researchActivityAttachment.required = false;
     researchActivityRefreshButton.textContent = "활동 조회";
@@ -802,7 +806,9 @@ for (const button of adminMenuButtons) {
 
 researchActivityRefreshButton.addEventListener("click", () => {
     if (editingResearchActivity) {
-        resetResearchActivityForm();
+        const activityField = researchActivityField.value;
+        resetResearchActivityForm({ preserveField: true });
+        loadResearchActivities({ activityField });
         return;
     }
     loadResearchActivities({
