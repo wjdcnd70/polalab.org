@@ -293,7 +293,7 @@ async function loadResearchActivities(filters = {}) {
             ? `조건에 맞는 연구소 활동이 ${researchActivities.length}건 조회되었습니다.`
             : "조건에 맞는 연구소 활동이 없습니다."
         : researchActivities.length
-            ? `${researchActivities.length}건의 연구소 활동이 등록되어 있습니다.`
+            ? `연구소 활동이 ${researchActivities.length}건 조회되었습니다.`
             : "등록된 연구소 활동이 없습니다.";
 }
 
