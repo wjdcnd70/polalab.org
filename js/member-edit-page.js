@@ -96,7 +96,7 @@ async function showAdminView(view) {
     if (showDonationUsage) await loadDonationUsageReports();
     if (showResearchActivities) {
         updateAdminPagePreview(researchActivityField.value || "입법");
-        await loadResearchActivities();
+        await loadResearchActivities({ activityField: researchActivityField.value || "입법" });
     }
 }
 
