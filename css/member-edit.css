@@ -32,13 +32,16 @@ body { min-height: 100vh; background: #fff; color: #292624; }
 .research-activity-form textarea { resize: vertical; line-height: 1.6; }
 .research-activity-form small { color: #756e69; }
 .research-activity-form__actions { display: flex; gap: 10px; }
-.research-activity-preview { margin: 24px 0; padding: 18px; border: 1px solid #e7e2df; border-radius: 6px; background: #fff; }
-.research-activity-preview__header { display: flex; align-items: center; gap: 10px; }
-.research-activity-preview__header h3 { flex: 1 1 auto; margin: 0; font-size: 1.1em; }
-.research-activity-preview__header label { margin: 0; font-size: .9em; font-weight: 600; white-space: nowrap; }
-.research-activity-preview__header select { box-sizing: border-box; min-height: 40px; padding: 8px 10px; border: 1px solid #d5cfca; border-radius: 4px; color: inherit; background: #fff; font: inherit; }
-.research-activity-preview__hint { margin: 8px 0 12px; color: #756e69; font-size: .9em; }
-.research-activity-preview iframe { display: block; width: 100%; height: 560px; border: 1px solid #d5cfca; border-radius: 4px; background: #fff; }
+.member-edit-main--research { width: min(1380px, calc(100% - 32px)); }
+.research-activity-workspace { display: grid; grid-template-columns: minmax(390px, .95fr) minmax(0, 1.05fr); align-items: start; gap: 20px; }
+.research-activity-workspace .research-activity-form { min-width: 0; margin-bottom: 20px; }
+.member-admin-preview { min-width: 0; margin: 0 0 20px; padding: 18px; border: 1px solid #e7e2df; border-radius: 6px; background: #fff; }
+.member-admin-preview__header { display: flex; align-items: center; gap: 10px; }
+.member-admin-preview__header h3 { flex: 1 1 auto; margin: 0; font-size: 1.1em; }
+.member-admin-preview__header label { margin: 0; font-size: .9em; font-weight: 600; white-space: nowrap; }
+.member-admin-preview__header select { box-sizing: border-box; min-height: 40px; padding: 8px 10px; border: 1px solid #d5cfca; border-radius: 4px; color: inherit; background: #fff; font: inherit; }
+.member-admin-preview__hint { margin: 8px 0 12px; color: #756e69; font-size: .9em; }
+.member-admin-preview iframe { display: block; width: 100%; height: 640px; border: 1px solid #d5cfca; border-radius: 4px; background: #fff; }
 .research-activity-list { margin: 0; padding: 0; list-style: none; }
 .research-activity-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0; border-top: 1px solid #eee9e5; }
 .research-activity-item__details { flex: 1 1 auto; min-width: 0; }
@@ -93,4 +96,5 @@ body { min-height: 100vh; background: #fff; color: #292624; }
 .member-edit-account-actions { display: flex; justify-content: center; }
 .member-edit-help { margin-top: 24px; font-size: 14px; text-align: center; }
 [hidden] { display: none !important; }
-@media (max-width: 600px) { .member-edit-main { margin-top: 38px; } .member-edit-panel, .member-profile-management, .member-admin-view { padding: 20px 16px; } .member-admin-menu { gap: 4px; padding: 5px; } .member-admin-menu__item { min-width: 0; padding: 8px 4px; font-size: .92em; } .member-edit-login__row { flex-direction: column; } .member-edit-button { width: 100%; } .member-edit-button--secondary { width: auto; } .member-profile-order { flex-direction: column; } .research-activity-form { padding: 14px; } .research-activity-form__actions { flex-direction: column; } .research-activity-form__actions .member-edit-button { flex: 0 0 auto; width: 100%; } .research-activity-preview { padding: 12px; } .research-activity-preview__header { flex-wrap: wrap; } .research-activity-preview__header h3 { flex-basis: 100%; } .research-activity-preview iframe { height: 480px; } .research-activity-item { flex-direction: column; } .research-activity-item__actions { width: 100%; } }
+@media (max-width: 900px) { .member-edit-main--research { width: min(760px, calc(100% - 32px)); } .research-activity-workspace { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .member-edit-main { margin-top: 38px; } .member-edit-panel, .member-profile-management, .member-admin-view { padding: 20px 16px; } .member-admin-menu { gap: 4px; padding: 5px; } .member-admin-menu__item { min-width: 0; padding: 8px 4px; font-size: .92em; } .member-edit-login__row { flex-direction: column; } .member-edit-button { width: 100%; } .member-edit-button--secondary { width: auto; } .member-profile-order { flex-direction: column; } .research-activity-form { padding: 14px; } .research-activity-form__actions { flex-direction: column; } .research-activity-form__actions .member-edit-button { flex: 0 0 auto; width: 100%; } .member-admin-preview { padding: 12px; } .member-admin-preview__header { flex-wrap: wrap; } .member-admin-preview__header h3 { flex-basis: 100%; } .member-admin-preview iframe { height: 480px; } .research-activity-item { flex-direction: column; } .research-activity-item__actions { width: 100%; } }

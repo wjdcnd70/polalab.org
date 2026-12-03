@@ -125,7 +125,8 @@
 
         <section id="member-admin-research-view" class="member-admin-view" aria-label="연구소 활동" hidden>
             <h2>연구소 활동</h2>
-            <form id="research-activity-form" class="research-activity-form" hidden>
+            <div class="research-activity-workspace">
+              <form id="research-activity-form" class="research-activity-form" hidden>
                 <label for="research-activity-date">일자</label>
                 <input id="research-activity-date" name="activity_date" type="date" required>
 
@@ -157,9 +158,9 @@
                     <button id="research-activity-save" class="member-edit-button member-edit-button--save" type="submit">활동 추가</button>
                 </div>
                 <p id="research-activity-status" class="member-edit-status" role="status" aria-live="polite"></p>
-            </form>
-            <section class="research-activity-preview" aria-labelledby="research-activity-preview-title">
-                <div class="research-activity-preview__header">
+              </form>
+              <section class="member-admin-preview" aria-labelledby="research-activity-preview-title">
+                <div class="member-admin-preview__header">
                     <h3 id="research-activity-preview-title">홈페이지 미리보기</h3>
                     <label for="research-activity-preview-field">미리보기 분야</label>
                     <select id="research-activity-preview-field" name="preview_field">
@@ -169,9 +170,10 @@
                         <option value="기타">기타 분야</option>
                     </select>
                 </div>
-                <p class="research-activity-preview__hint">저장된 홈페이지 화면입니다. 활동 변경 내용은 저장한 뒤 반영됩니다.</p>
+                <p class="member-admin-preview__hint">저장된 홈페이지 화면입니다. 활동 변경 내용은 저장한 뒤 반영됩니다.</p>
                 <iframe id="research-activity-preview-frame" title="선택한 분야의 홈페이지 미리보기" loading="lazy"></iframe>
-            </section>
+              </section>
+            </div>
             <p id="research-activity-list-status" class="member-edit-status" role="status" aria-live="polite">연구소 활동을 불러오고 있습니다.</p>
             <ul id="research-activity-list" class="research-activity-list"></ul>
         </section>
