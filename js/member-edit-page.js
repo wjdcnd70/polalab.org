@@ -305,7 +305,7 @@ function resetResearchActivityForm() {
     researchActivitySaveButton.textContent = "활동 추가";
     researchActivityAttachmentButton.textContent = "파일 선택";
     researchActivityAttachmentName.textContent = "선택된 파일 없음";
-    researchActivityStatus.textContent = "첨부 파일을 선택하지 않으면 사단법인 로고 기본 PDF를 사용합니다.";
+    researchActivityStatus.textContent = "첨부 파일을 선택하지 않으면 사단법인 로고 기본 PDF를 사용.";
 }
 
 function isDefaultResearchActivityAttachment(path) {
@@ -327,7 +327,7 @@ function editResearchActivity(activity) {
     researchActivityAttachmentName.textContent = hasUploadedAttachment ? "기존 파일 유지" : "기본 PDF 사용";
     researchActivityStatus.textContent = hasUploadedAttachment
         ? "파일을 새로 선택하지 않으면 기존 파일을 유지합니다."
-        : "첨부 파일을 선택하지 않으면 사단법인 로고 기본 PDF를 사용합니다.";
+        : "첨부 파일을 선택하지 않으면 사단법인 로고 기본 PDF를 사용.";
     researchActivityForm.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
