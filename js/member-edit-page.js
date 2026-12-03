@@ -34,6 +34,8 @@ const donationUsagePdf = document.querySelector("#donation-usage-pdf");
 const researchActivityForm = document.querySelector("#research-activity-form");
 const researchActivityDate = document.querySelector("#research-activity-date");
 const researchActivityField = document.querySelector("#research-activity-field");
+const researchActivityPreviewField = document.querySelector("#research-activity-preview-field");
+const researchActivityPreviewFrame = document.querySelector("#research-activity-preview-frame");
 const researchActivityTitle = document.querySelector("#research-activity-title");
 const researchActivityContent = document.querySelector("#research-activity-content");
 const researchActivityAttachment = document.querySelector("#research-activity-attachment");
@@ -89,7 +91,10 @@ async function showAdminView(view) {
         button.setAttribute("aria-pressed", String(button.dataset.adminView === view));
     }
     if (showDonationUsage) await loadDonationUsageReports();
-    if (showResearchActivities) await loadResearchActivities();
+    if (showResearchActivities) {
+        updateResearchActivityPreview(researchActivityField.value);
+        await loadResearchActivities();
+    }
 }
 
 async function loadDonationUsageReports() {
@@ -216,7 +221,26 @@ const RESEARCH_ACTIVITY_MIME_BY_EXTENSION = new Map([
 const RESEARCH_ACTIVITY_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 const RESEARCH_ACTIVITY_FILE_TYPES = new Set(["application/pdf", ...RESEARCH_ACTIVITY_IMAGE_TYPES]);
 const RESEARCH_ACTIVITY_FIELDS = new Set(["입법", "교육", "연구", "기타"]);
+const RESEARCH_ACTIVITY_PAGE_BY_FIELD = new Map([
+    ["입법", "/work_01.html"],
+    ["교육", "/work_02.html"],
+    ["연구", "/work_03.html"],
+    ["기타", "/work_04.html"]
+]);
 const RESEARCH_ACTIVITY_MAX_FILE_SIZE = 20 * 1024 * 1024;
+
+function updateResearchActivityPreview(field = "", forceReload = false) {
+    const previewField = RESEARCH_ACTIVITY_FIELDS.has(field)
+        ? field
+        : RESEARCH_ACTIVITY_FIELDS.has(researchActivityPreviewField.value)
+            ? researchActivityPreviewField.value
+            : "입법";
+    const pagePath = RESEARCH_ACTIVITY_PAGE_BY_FIELD.get(previewField);
+    researchActivityPreviewField.value = previewField;
+    if (!forceReload && researchActivityPreviewFrame.dataset.pagePath === pagePath) return;
+    researchActivityPreviewFrame.dataset.pagePath = pagePath;
+    researchActivityPreviewFrame.src = forceReload ? `${pagePath}?preview=${Date.now()}` : pagePath;
+}
 
 function getResearchActivityFileMime(file, allowedTypes) {
     const fileMime = file.type.toLowerCase();
@@ -317,11 +341,12 @@ function editResearchActivity(activity) {
     editingResearchActivity = activity;
     researchActivityDate.value = activity.activity_date;
     researchActivityField.value = activity.activity_field;
+    updateResearchActivityPreview(activity.activity_field);
     researchActivityTitle.value = activity.title;
     researchActivityContent.value = activity.content;
     researchActivityAttachment.value = "";
     researchActivityAttachment.required = false;
-    researchActivitySaveButton.textContent = "수정 완료";
+    researchActivitySaveButton.textContent = "수정 저장";
     const hasUploadedAttachment = activity.attachment_path && !isDefaultResearchActivityAttachment(activity.attachment_path);
     researchActivityAttachmentButton.textContent = hasUploadedAttachment ? "파일 변경" : "파일 선택";
     researchActivityAttachmentName.textContent = hasUploadedAttachment ? "기존 파일 유지" : "기본 PDF 사용";
@@ -330,6 +355,14 @@ function editResearchActivity(activity) {
         : "첨부 파일을 선택하지 않으면 사단법인 로고 기본 PDF를 사용.";
     researchActivityForm.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+
+researchActivityField.addEventListener("change", () => {
+    if (researchActivityField.value) updateResearchActivityPreview(researchActivityField.value);
+});
+
+researchActivityPreviewField.addEventListener("change", () => {
+    updateResearchActivityPreview(researchActivityPreviewField.value);
+});
 
 researchActivityAttachment.addEventListener("change", () => {
     const file = researchActivityAttachment.files[0];
@@ -424,6 +457,7 @@ researchActivityForm.addEventListener("submit", async event => {
             researchActivityListStatus.textContent = "방금 등록한 연구소 활동 1건을 표시하고 있습니다.";
         }
         editResearchActivity(savedActivity);
+        updateResearchActivityPreview(savedActivity.activity_field, true);
         researchActivityStatus.textContent = cleanupError
             ? "활동은 저장했지만 교체 전 파일을 삭제하지 못했습니다."
             : previousActivity

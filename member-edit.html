@@ -158,6 +158,20 @@
                 </div>
                 <p id="research-activity-status" class="member-edit-status" role="status" aria-live="polite"></p>
             </form>
+            <section class="research-activity-preview" aria-labelledby="research-activity-preview-title">
+                <div class="research-activity-preview__header">
+                    <h3 id="research-activity-preview-title">홈페이지 미리보기</h3>
+                    <label for="research-activity-preview-field">미리보기 분야</label>
+                    <select id="research-activity-preview-field" name="preview_field">
+                        <option value="입법">입법 분야</option>
+                        <option value="교육">교육 분야</option>
+                        <option value="연구">연구 분야</option>
+                        <option value="기타">기타 분야</option>
+                    </select>
+                </div>
+                <p class="research-activity-preview__hint">저장된 홈페이지 화면입니다. 활동 변경 내용은 저장한 뒤 반영됩니다.</p>
+                <iframe id="research-activity-preview-frame" title="선택한 분야의 홈페이지 미리보기" loading="lazy"></iframe>
+            </section>
             <p id="research-activity-list-status" class="member-edit-status" role="status" aria-live="polite">연구소 활동을 불러오고 있습니다.</p>
             <ul id="research-activity-list" class="research-activity-list"></ul>
         </section>
