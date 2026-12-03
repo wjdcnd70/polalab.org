@@ -26,6 +26,7 @@ const adminMenu = document.querySelector("#member-admin-menu");
 const adminProfileView = document.querySelector("#member-admin-profile-view");
 const adminDonationView = document.querySelector("#member-admin-donation-view");
 const adminResearchView = document.querySelector("#member-admin-research-view");
+const adminPreviewView = document.querySelector("#member-admin-preview-view");
 const memberEditMain = document.querySelector(".member-edit-main");
 const donationUsageStatus = document.querySelector("#donation-usage-status");
 const donationUsageList = document.querySelector("#donation-usage-list");
@@ -35,8 +36,8 @@ const donationUsagePdf = document.querySelector("#donation-usage-pdf");
 const researchActivityForm = document.querySelector("#research-activity-form");
 const researchActivityDate = document.querySelector("#research-activity-date");
 const researchActivityField = document.querySelector("#research-activity-field");
-const researchActivityPreviewField = document.querySelector("#research-activity-preview-field");
-const researchActivityPreviewFrame = document.querySelector("#research-activity-preview-frame");
+const adminPagePreviewField = document.querySelector("#admin-page-preview-field");
+const adminPagePreviewFrame = document.querySelector("#admin-page-preview-frame");
 const researchActivityTitle = document.querySelector("#research-activity-title");
 const researchActivityContent = document.querySelector("#research-activity-content");
 const researchActivityAttachment = document.querySelector("#research-activity-attachment");
@@ -84,19 +85,19 @@ async function showAdminView(view) {
     if (!access?.is_admin) return;
     const showDonationUsage = view === "donation-usage";
     const showResearchActivities = view === "research-activities";
-    memberEditMain.classList.toggle("member-edit-main--research", showResearchActivities);
+    const showHomepagePreview = view === "homepage-preview";
+    memberEditMain.classList.toggle("member-edit-main--preview", showHomepagePreview);
     adminMenu.hidden = false;
-    adminProfileView.hidden = showDonationUsage || showResearchActivities;
+    adminProfileView.hidden = showDonationUsage || showResearchActivities || showHomepagePreview;
     adminDonationView.hidden = !showDonationUsage;
     adminResearchView.hidden = !showResearchActivities;
+    adminPreviewView.hidden = !showHomepagePreview;
     for (const button of adminMenuButtons) {
         button.setAttribute("aria-pressed", String(button.dataset.adminView === view));
     }
     if (showDonationUsage) await loadDonationUsageReports();
-    if (showResearchActivities) {
-        updateResearchActivityPreview(researchActivityField.value);
-        await loadResearchActivities();
-    }
+    if (showHomepagePreview) updateAdminPagePreview(adminPagePreviewField.value);
+    if (showResearchActivities) await loadResearchActivities();
 }
 
 async function loadDonationUsageReports() {
@@ -223,7 +224,7 @@ const RESEARCH_ACTIVITY_MIME_BY_EXTENSION = new Map([
 const RESEARCH_ACTIVITY_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 const RESEARCH_ACTIVITY_FILE_TYPES = new Set(["application/pdf", ...RESEARCH_ACTIVITY_IMAGE_TYPES]);
 const RESEARCH_ACTIVITY_FIELDS = new Set(["입법", "교육", "연구", "기타"]);
-const RESEARCH_ACTIVITY_PAGE_BY_FIELD = new Map([
+const ADMIN_PAGE_BY_FIELD = new Map([
     ["입법", "/work_01.html"],
     ["교육", "/work_02.html"],
     ["연구", "/work_03.html"],
@@ -233,6 +234,26 @@ const RESEARCH_ACTIVITY_MAX_FILE_SIZE = 20 * 1024 * 1024;
 
 function createAdminPagePreview(select, frame, pages, fallbackKey) {
     let activePagePath = "";
+    frame.name = frame.name || "admin-site-preview";
+    frame.addEventListener("load", () => {
+        try {
+            const previewDocument = frame.contentDocument;
+            const previewWindow = frame.contentWindow;
+            previewDocument.addEventListener("click", event => {
+                const link = event.target?.closest?.("a[href]");
+                if (!link || link.hasAttribute("download")) return;
+                const destination = new URL(link.href, previewWindow.location.href);
+                if (destination.origin !== window.location.origin) return;
+                event.preventDefault();
+                previewWindow.location.assign(destination.href);
+            }, true);
+            const currentPath = previewWindow.location.pathname;
+            const matchingPage = [...pages.entries()].find(([, path]) => new URL(path, window.location.origin).pathname === currentPath);
+            if (matchingPage) select.value = matchingPage[0];
+        } catch {
+            // Cross-origin destinations keep their own navigation behavior.
+        }
+    });
     const render = (key = select.value, forceReload = false) => {
         const previewKey = pages.has(key) ? key : pages.has(select.value) ? select.value : fallbackKey;
         const pagePath = pages.get(previewKey);
@@ -244,10 +265,10 @@ function createAdminPagePreview(select, frame, pages, fallbackKey) {
     select.addEventListener("change", () => render(select.value));
     return render;
 }
-const updateResearchActivityPreview = createAdminPagePreview(
-    researchActivityPreviewField,
-    researchActivityPreviewFrame,
-    RESEARCH_ACTIVITY_PAGE_BY_FIELD,
+const updateAdminPagePreview = createAdminPagePreview(
+    adminPagePreviewField,
+    adminPagePreviewFrame,
+    ADMIN_PAGE_BY_FIELD,
     "입법"
 );
 
@@ -350,7 +371,7 @@ function editResearchActivity(activity) {
     editingResearchActivity = activity;
     researchActivityDate.value = activity.activity_date;
     researchActivityField.value = activity.activity_field;
-    updateResearchActivityPreview(activity.activity_field);
+    updateAdminPagePreview(activity.activity_field);
     researchActivityTitle.value = activity.title;
     researchActivityContent.value = activity.content;
     researchActivityAttachment.value = "";
@@ -366,7 +387,7 @@ function editResearchActivity(activity) {
 }
 
 researchActivityField.addEventListener("change", () => {
-    if (researchActivityField.value) updateResearchActivityPreview(researchActivityField.value);
+    if (researchActivityField.value) updateAdminPagePreview(researchActivityField.value);
 });
 
 researchActivityAttachment.addEventListener("change", () => {
@@ -462,7 +483,7 @@ researchActivityForm.addEventListener("submit", async event => {
             researchActivityListStatus.textContent = "방금 등록한 연구소 활동 1건을 표시하고 있습니다.";
         }
         editResearchActivity(savedActivity);
-        updateResearchActivityPreview(savedActivity.activity_field, true);
+        updateAdminPagePreview(savedActivity.activity_field, true);
         researchActivityStatus.textContent = cleanupError
             ? "활동은 저장했지만 교체 전 파일을 삭제하지 못했습니다."
             : previousActivity
@@ -699,6 +720,8 @@ async function updateSession(session) {
     adminProfileView.hidden = false;
     adminDonationView.hidden = true;
     adminResearchView.hidden = true;
+    adminPreviewView.hidden = true;
+    memberEditMain.classList.remove("member-edit-main--preview");
     addButton.hidden = true;
     logoutButton.hidden = !activeUser;
 

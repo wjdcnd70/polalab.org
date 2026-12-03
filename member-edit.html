@@ -106,6 +106,7 @@
 
         <nav id="member-admin-menu" class="member-admin-menu" aria-label="관리 메뉴" hidden>
             <button class="member-admin-menu__item" type="button" data-admin-view="research-activities" aria-pressed="false">연구소 활동</button>
+            <button class="member-admin-menu__item" type="button" data-admin-view="homepage-preview" aria-pressed="false">홈페이지 미리보기</button>
             <button class="member-admin-menu__item" type="button" data-admin-view="donation-usage" aria-pressed="false">기부금 활용실적</button>
             <button class="member-admin-menu__item" type="button" data-admin-view="profiles" aria-pressed="true">프로필</button>
         </nav>
@@ -125,8 +126,7 @@
 
         <section id="member-admin-research-view" class="member-admin-view" aria-label="연구소 활동" hidden>
             <h2>연구소 활동</h2>
-            <div class="research-activity-workspace">
-              <form id="research-activity-form" class="research-activity-form" hidden>
+            <form id="research-activity-form" class="research-activity-form" hidden>
                 <label for="research-activity-date">일자</label>
                 <input id="research-activity-date" name="activity_date" type="date" required>
 
@@ -158,12 +158,17 @@
                     <button id="research-activity-save" class="member-edit-button member-edit-button--save" type="submit">활동 추가</button>
                 </div>
                 <p id="research-activity-status" class="member-edit-status" role="status" aria-live="polite"></p>
-              </form>
-              <section class="member-admin-preview" aria-labelledby="research-activity-preview-title">
+            </form>
+            <p id="research-activity-list-status" class="member-edit-status" role="status" aria-live="polite">연구소 활동을 불러오고 있습니다.</p>
+            <ul id="research-activity-list" class="research-activity-list"></ul>
+        </section>
+
+        <section id="member-admin-preview-view" class="member-admin-view" aria-label="홈페이지 미리보기" hidden>
+            <h2>홈페이지 미리보기</h2>
+            <section class="member-admin-preview" aria-label="공개 페이지 미리보기">
                 <div class="member-admin-preview__header">
-                    <h3 id="research-activity-preview-title">홈페이지 미리보기</h3>
-                    <label for="research-activity-preview-field">미리보기 분야</label>
-                    <select id="research-activity-preview-field" name="preview_field">
+                    <label for="admin-page-preview-field">미리보기 분야</label>
+                    <select id="admin-page-preview-field" name="preview_field">
                         <option value="입법">입법 분야</option>
                         <option value="교육">교육 분야</option>
                         <option value="연구">연구 분야</option>
@@ -171,11 +176,8 @@
                     </select>
                 </div>
                 <p class="member-admin-preview__hint">저장된 홈페이지 화면입니다. 활동 변경 내용은 저장한 뒤 반영됩니다.</p>
-                <iframe id="research-activity-preview-frame" title="선택한 분야의 홈페이지 미리보기" loading="lazy"></iframe>
-              </section>
-            </div>
-            <p id="research-activity-list-status" class="member-edit-status" role="status" aria-live="polite">연구소 활동을 불러오고 있습니다.</p>
-            <ul id="research-activity-list" class="research-activity-list"></ul>
+                <iframe id="admin-page-preview-frame" name="admin-site-preview" title="선택한 분야의 홈페이지 미리보기" loading="lazy"></iframe>
+            </section>
         </section>
 
         <div id="member-admin-profile-view">
