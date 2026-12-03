@@ -433,7 +433,7 @@ function editResearchActivity(activity) {
     researchActivitySaveButton.textContent = "수정 저장";
     const hasUploadedAttachment = activity.attachment_path && !isDefaultResearchActivityAttachment(activity.attachment_path);
     researchActivityAttachmentButton.textContent = hasUploadedAttachment ? "파일 변경" : "파일 선택";
-    researchActivityAttachmentName.textContent = hasUploadedAttachment ? "기존 파일 유지" : "기본 PDF 사용";
+    researchActivityAttachmentName.textContent = hasUploadedAttachment ? "" : "기본 PDF 사용";
     researchActivityFileStatus.textContent = hasUploadedAttachment
         ? "파일을 새로 선택하지 않으면 기존 파일을 유지합니다."
         : "";
@@ -452,7 +452,7 @@ researchActivityAttachment.addEventListener("change", () => {
     researchActivityFileStatus.textContent = "";
     researchActivityFileStatus.hidden = true;
     researchActivityAttachmentButton.textContent = file || hasUploadedAttachment ? "파일 변경" : "파일 선택";
-    researchActivityAttachmentName.textContent = file?.name || (hasUploadedAttachment ? "기존 파일 유지" : "기본 PDF 사용");
+    researchActivityAttachmentName.textContent = file?.name || (hasUploadedAttachment ? "" : "기본 PDF 사용");
 });
 
 async function uploadResearchActivityFile(file, folder, allowedTypes) {
