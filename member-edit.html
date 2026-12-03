@@ -147,10 +147,13 @@
                 <textarea id="research-activity-content" name="content" rows="8" required></textarea>
 
                 <label for="research-activity-attachment">PDF 또는 활동 사진 (한 파일)</label>
-                <div class="research-activity-file-picker">
-                    <input id="research-activity-attachment" name="attachment" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif,.pdf,.jpg,.jpeg,.png,.webp,.gif" aria-describedby="research-activity-attachment-name">
-                    <span id="research-activity-attachment-button" class="research-activity-file-picker__button">파일 선택</span>
-                    <span id="research-activity-attachment-name" class="research-activity-file-picker__name" aria-live="polite">선택된 파일 없음</span>
+                <div class="research-activity-file-field">
+                    <div class="research-activity-file-picker">
+                        <input id="research-activity-attachment" name="attachment" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif,.pdf,.jpg,.jpeg,.png,.webp,.gif" aria-describedby="research-activity-attachment-name">
+                        <span id="research-activity-attachment-button" class="research-activity-file-picker__button">파일 선택</span>
+                        <span id="research-activity-attachment-name" class="research-activity-file-picker__name" aria-live="polite">선택된 파일 없음</span>
+                    </div>
+                    <p id="research-activity-file-status" class="research-activity-file-status" role="status" aria-live="polite" hidden></p>
                 </div>
                 <small>PDF, JPG, PNG, WebP 또는 GIF · 최대 20MB.</small>
 
@@ -160,7 +163,8 @@
                 </div>
                 <p id="research-activity-status" class="member-edit-status" role="status" aria-live="polite"></p>
                 </form>
-                <p id="research-activity-list-status" class="member-edit-status" role="status" aria-live="polite">연구소 활동을 불러오고 있습니다.</p>
+                <h3 class="research-activity-list-heading">활동 조회 결과</h3>
+                <p id="research-activity-list-status" class="member-edit-status research-activity-list-status" role="status" aria-live="polite">연구소 활동을 불러오고 있습니다.</p>
                 <ul id="research-activity-list" class="research-activity-list"></ul>
               </section>
               <section class="member-admin-preview" aria-labelledby="admin-page-preview-title">

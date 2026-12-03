@@ -42,6 +42,7 @@ const researchActivityContent = document.querySelector("#research-activity-conte
 const researchActivityAttachment = document.querySelector("#research-activity-attachment");
 const researchActivityAttachmentButton = document.querySelector("#research-activity-attachment-button");
 const researchActivityAttachmentName = document.querySelector("#research-activity-attachment-name");
+const researchActivityFileStatus = document.querySelector("#research-activity-file-status");
 const researchActivityStatus = document.querySelector("#research-activity-status");
 const researchActivityListStatus = document.querySelector("#research-activity-list-status");
 const researchActivityList = document.querySelector("#research-activity-list");
@@ -404,6 +405,8 @@ function resetResearchActivityForm() {
     researchActivitySaveButton.textContent = "활동 추가";
     researchActivityAttachmentButton.textContent = "파일 선택";
     researchActivityAttachmentName.textContent = "선택된 파일 없음";
+    researchActivityFileStatus.textContent = "";
+    researchActivityFileStatus.hidden = true;
     researchActivityStatus.textContent = "";
 }
 
@@ -425,9 +428,11 @@ function editResearchActivity(activity) {
     const hasUploadedAttachment = activity.attachment_path && !isDefaultResearchActivityAttachment(activity.attachment_path);
     researchActivityAttachmentButton.textContent = hasUploadedAttachment ? "파일 변경" : "파일 선택";
     researchActivityAttachmentName.textContent = hasUploadedAttachment ? "기존 파일 유지" : "기본 PDF 사용";
-    researchActivityStatus.textContent = hasUploadedAttachment
+    researchActivityFileStatus.textContent = hasUploadedAttachment
         ? "파일을 새로 선택하지 않으면 기존 파일을 유지합니다."
         : "";
+    researchActivityFileStatus.hidden = !hasUploadedAttachment;
+    researchActivityStatus.textContent = "";
     researchActivityForm.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -438,6 +443,8 @@ researchActivityField.addEventListener("change", () => {
 researchActivityAttachment.addEventListener("change", () => {
     const file = researchActivityAttachment.files[0];
     const hasUploadedAttachment = editingResearchActivity?.attachment_path && !isDefaultResearchActivityAttachment(editingResearchActivity.attachment_path);
+    researchActivityFileStatus.textContent = "";
+    researchActivityFileStatus.hidden = true;
     researchActivityAttachmentButton.textContent = file || hasUploadedAttachment ? "파일 변경" : "파일 선택";
     researchActivityAttachmentName.textContent = file?.name || (hasUploadedAttachment ? "기존 파일 유지" : "기본 PDF 사용");
 });
