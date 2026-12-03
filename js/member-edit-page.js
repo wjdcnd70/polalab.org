@@ -321,7 +321,7 @@ function editResearchActivity(activity) {
     researchActivityContent.value = activity.content;
     researchActivityAttachment.value = "";
     researchActivityAttachment.required = false;
-    researchActivitySaveButton.textContent = "변경 내용 저장";
+    researchActivitySaveButton.textContent = "수정 완료";
     const hasUploadedAttachment = activity.attachment_path && !isDefaultResearchActivityAttachment(activity.attachment_path);
     researchActivityAttachmentButton.textContent = hasUploadedAttachment ? "파일 변경" : "파일 선택";
     researchActivityAttachmentName.textContent = hasUploadedAttachment ? "기존 파일 유지" : "기본 PDF 사용";
@@ -399,8 +399,15 @@ researchActivityForm.addEventListener("submit", async event => {
         }
 
         const result = previousActivity
-            ? await supabase.from("research_activities").update({ ...payload }).eq("activity_id", previousActivity.activity_id)
-            : await supabase.from("research_activities").insert(payload);
+            ? await supabase.from("research_activities")
+                .update({ ...payload })
+                .eq("activity_id", previousActivity.activity_id)
+                .select("activity_id,activity_date,activity_field,title,content,attachment_path,display_order")
+                .single()
+            : await supabase.from("research_activities")
+                .insert(payload)
+                .select("activity_id,activity_date,activity_field,title,content,attachment_path,display_order")
+                .single();
         if (result.error) throw result.error;
 
         const oldPaths = previousActivity && attachmentFile && previousActivity.attachment_path && !/^https?:\/\//i.test(previousActivity.attachment_path)
@@ -408,11 +415,20 @@ researchActivityForm.addEventListener("submit", async event => {
             : [];
         let cleanupError = null;
         if (oldPaths.length) cleanupError = (await supabase.storage.from("research-activity-assets").remove(oldPaths)).error;
-        resetResearchActivityForm();
-        await loadResearchActivities();
+        const savedActivity = result.data;
+        researchActivities = previousActivity
+            ? researchActivities.map(activity => activity.activity_id === savedActivity.activity_id ? savedActivity : activity)
+            : [savedActivity];
+        renderResearchActivities();
+        if (!previousActivity) {
+            researchActivityListStatus.textContent = "방금 등록한 연구소 활동 1건을 표시하고 있습니다.";
+        }
+        editResearchActivity(savedActivity);
         researchActivityStatus.textContent = cleanupError
             ? "활동은 저장했지만 교체 전 파일을 삭제하지 못했습니다."
-            : previousActivity ? "연구소 활동을 수정했습니다." : "연구소 활동을 등록했습니다.";
+            : previousActivity
+                ? "연구소 활동을 수정했습니다. 계속 수정할 수 있습니다."
+                : "연구소 활동을 등록했습니다. 계속 수정할 수 있습니다.";
     } catch (error) {
         if (uploadedPaths.length) await supabase.storage.from("research-activity-assets").remove(uploadedPaths);
         researchActivityStatus.textContent = `저장하지 못했습니다: ${error.message}`;
