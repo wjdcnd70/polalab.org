@@ -402,6 +402,7 @@ function resetResearchActivityForm() {
     researchActivityForm.reset();
     researchActivityDate.value = getTodayDateValue();
     researchActivityAttachment.required = false;
+    researchActivityRefreshButton.textContent = "활동 조회";
     researchActivitySaveButton.textContent = "활동 추가";
     researchActivityAttachmentButton.textContent = "파일 선택";
     researchActivityAttachmentName.textContent = "선택된 파일 없음";
@@ -424,6 +425,7 @@ function editResearchActivity(activity) {
     researchActivityContent.value = activity.content;
     researchActivityAttachment.value = "";
     researchActivityAttachment.required = false;
+    researchActivityRefreshButton.textContent = "초기화";
     researchActivitySaveButton.textContent = "수정 저장";
     const hasUploadedAttachment = activity.attachment_path && !isDefaultResearchActivityAttachment(activity.attachment_path);
     researchActivityAttachmentButton.textContent = hasUploadedAttachment ? "파일 변경" : "파일 선택";
@@ -798,11 +800,17 @@ for (const button of adminMenuButtons) {
     button.addEventListener("click", () => showAdminView(button.dataset.adminView));
 }
 
-researchActivityRefreshButton.addEventListener("click", () => loadResearchActivities({
-    activityField: researchActivityField.value,
-    title: researchActivityTitle.value,
-    content: researchActivityContent.value
-}));
+researchActivityRefreshButton.addEventListener("click", () => {
+    if (editingResearchActivity) {
+        resetResearchActivityForm();
+        return;
+    }
+    loadResearchActivities({
+        activityField: researchActivityField.value,
+        title: researchActivityTitle.value,
+        content: researchActivityContent.value
+    });
+});
 
 async function checkLoginAllowed() {
     try {
