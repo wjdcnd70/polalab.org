@@ -1077,7 +1077,7 @@ profileForm.addEventListener("submit", async event => {
         if (!activeProfile) throw new Error("수정할 프로필을 선택해 주세요.");
         const currentProfile = activeProfile;
         const emailChanged = email && email.toLowerCase() !== (currentProfile.email || "").toLowerCase();
-        const nextIsAdmin = access.is_admin ? adminRoleInput.checked : currentProfile.is_admin === true;
+        let nextIsAdmin = access.is_admin ? adminRoleInput.checked : currentProfile.is_admin === true;
         if (access.is_admin && nextIsAdmin && !currentProfile.is_admin
             && currentProfile.email_is_placeholder && !emailChanged) {
             throw new Error("어드민 계정을 연결하려면 실제 로그인 이메일 주소를 입력해 주세요.");
