@@ -35,7 +35,6 @@ const donationUsagePdf = document.querySelector("#donation-usage-pdf");
 const researchActivityForm = document.querySelector("#research-activity-form");
 const researchActivityDate = document.querySelector("#research-activity-date");
 const researchActivityField = document.querySelector("#research-activity-field");
-const adminPagePreviewField = document.querySelector("#admin-page-preview-field");
 const adminPagePreviewFrame = document.querySelector("#admin-page-preview-frame");
 const adminPagePreviewZoom = document.querySelector("#admin-page-preview-zoom");
 const researchActivityTitle = document.querySelector("#research-activity-title");
@@ -95,7 +94,7 @@ async function showAdminView(view) {
     }
     if (showDonationUsage) await loadDonationUsageReports();
     if (showResearchActivities) {
-        updateAdminPagePreview(researchActivityField.value || adminPagePreviewField.value);
+        updateAdminPagePreview(researchActivityField.value || "입법");
         await loadResearchActivities();
     }
 }
@@ -232,7 +231,7 @@ const ADMIN_PAGE_BY_FIELD = new Map([
 ]);
 const RESEARCH_ACTIVITY_MAX_FILE_SIZE = 20 * 1024 * 1024;
 
-function createAdminPagePreview(select, frame, pages, fallbackKey) {
+function createAdminPagePreview(frame, pages, fallbackKey) {
     let activePagePath = "";
     frame.name = frame.name || "admin-site-preview";
     const updatePreviewZoom = () => {
@@ -257,25 +256,20 @@ function createAdminPagePreview(select, frame, pages, fallbackKey) {
             }, true);
             const currentPath = previewWindow.location.pathname;
             activePagePath = currentPath;
-            const matchingPage = [...pages.entries()].find(([, path]) => new URL(path, window.location.origin).pathname === currentPath);
-            if (matchingPage) select.value = matchingPage[0];
         } catch {
             // Cross-origin destinations keep their own navigation behavior.
         }
     });
-    const render = (key = select.value, forceReload = false) => {
-        const previewKey = pages.has(key) ? key : pages.has(select.value) ? select.value : fallbackKey;
+    const render = (key = fallbackKey, forceReload = false) => {
+        const previewKey = pages.has(key) ? key : fallbackKey;
         const pagePath = pages.get(previewKey);
-        select.value = previewKey;
         if (!forceReload && activePagePath === pagePath) return;
         activePagePath = pagePath;
         frame.src = forceReload ? `${pagePath}?preview=${Date.now()}` : pagePath;
     };
-    select.addEventListener("change", () => render(select.value));
     return render;
 }
 const updateAdminPagePreview = createAdminPagePreview(
-    adminPagePreviewField,
     adminPagePreviewFrame,
     ADMIN_PAGE_BY_FIELD,
     "입법"
