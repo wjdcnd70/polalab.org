@@ -166,16 +166,33 @@
               <section class="member-admin-preview" aria-labelledby="admin-page-preview-title">
                 <h2 id="admin-page-preview-title">홈페이지 미리보기</h2>
                 <div class="member-admin-preview__header">
-                    <label for="admin-page-preview-field">미리보기 분야</label>
-                    <select id="admin-page-preview-field" name="preview_field">
-                        <option value="입법">입법 분야</option>
-                        <option value="교육">교육 분야</option>
-                        <option value="연구">연구 분야</option>
-                        <option value="기타">기타 분야</option>
-                    </select>
+                    <div class="member-admin-preview__control">
+                        <label for="admin-page-preview-field">분야</label>
+                        <select id="admin-page-preview-field" name="preview_field">
+                            <option value="입법">입법 분야</option>
+                            <option value="교육">교육 분야</option>
+                            <option value="연구">연구 분야</option>
+                            <option value="기타">기타 분야</option>
+                        </select>
+                    </div>
+                    <div class="member-admin-preview__control">
+                        <label for="admin-page-preview-width">화면 너비</label>
+                        <select id="admin-page-preview-width" name="preview_width">
+                            <option value="fit">영역에 맞춤</option>
+                            <option value="1920">1920px</option>
+                            <option value="1600">1600px</option>
+                            <option value="1440">1440px</option>
+                            <option value="1366">1366px</option>
+                            <option value="1280">1280px</option>
+                            <option value="1024">1024px</option>
+                        </select>
+                    </div>
+                    <span class="member-admin-preview__zoom">표시 배율 75%</span>
                 </div>
                 <p class="member-admin-preview__hint">저장된 홈페이지 화면입니다. 활동 변경 내용은 저장한 뒤 반영됩니다.</p>
-                <iframe id="admin-page-preview-frame" name="admin-site-preview" title="선택한 분야의 홈페이지 미리보기" loading="lazy"></iframe>
+                <div class="member-admin-preview__viewport">
+                    <iframe id="admin-page-preview-frame" name="admin-site-preview" title="선택한 분야의 홈페이지 미리보기" loading="lazy"></iframe>
+                </div>
               </section>
             </div>
             </section>
