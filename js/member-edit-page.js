@@ -1097,6 +1097,12 @@ if (supabase) {
     const { data: { session } } = await supabase.auth.getSession();
     await updateSession(session);
     supabase.auth.onAuthStateChange((_event, nextSession) => {
+        const currentUserId = activeUser?.id || null;
+        const nextUserId = nextSession?.user?.id || null;
+        if (currentUserId === nextUserId) {
+            activeUser = nextSession?.user ?? null;
+            return;
+        }
         queueMicrotask(() => updateSession(nextSession));
     });
 } else {
