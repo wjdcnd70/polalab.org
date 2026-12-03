@@ -32,13 +32,16 @@ body { min-height: 100vh; background: #fff; color: #292624; }
 .research-activity-form textarea { resize: vertical; line-height: 1.6; }
 .research-activity-form small { color: #756e69; }
 .research-activity-form__actions { display: flex; gap: 10px; }
-.member-edit-main--preview { width: clamp(1140px, 88vw, 1600px); }
-.member-admin-preview { min-width: 0; margin: 0 0 20px; padding: 18px; border: 1px solid #e7e2df; border-radius: 6px; background: #fff; }
+.member-edit-main--research { width: clamp(1360px, 88vw, 1800px); }
+.research-activity-workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 20px; }
+.research-activity-manager, .member-admin-preview { min-width: 0; margin: 0 0 20px; padding: 18px; border: 1px solid #e7e2df; border-radius: 6px; background: #fff; }
+.research-activity-manager h2, .member-admin-preview h2 { margin: 0 0 18px; font-size: 1.2em; }
+.research-activity-manager .research-activity-form { margin-bottom: 20px; }
 .member-admin-preview__header { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
 .member-admin-preview__header label { margin: 0; font-size: .9em; font-weight: 600; white-space: nowrap; }
 .member-admin-preview__header select { box-sizing: border-box; min-height: 40px; padding: 8px 10px; border: 1px solid #d5cfca; border-radius: 4px; color: inherit; background: #fff; font: inherit; }
 .member-admin-preview__hint { margin: 8px 0 12px; color: #756e69; font-size: .9em; }
-.member-admin-preview iframe { display: block; width: 100%; min-width: 960px; height: 640px; border: 1px solid #d5cfca; border-radius: 4px; background: #fff; }
+.member-admin-preview iframe { display: block; width: 100%; min-width: 560px; height: 640px; border: 1px solid #d5cfca; border-radius: 4px; background: #fff; }
 .research-activity-list { margin: 0; padding: 0; list-style: none; }
 .research-activity-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 0; border-top: 1px solid #eee9e5; }
 .research-activity-item__details { flex: 1 1 auto; min-width: 0; }

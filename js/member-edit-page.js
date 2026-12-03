@@ -26,7 +26,6 @@ const adminMenu = document.querySelector("#member-admin-menu");
 const adminProfileView = document.querySelector("#member-admin-profile-view");
 const adminDonationView = document.querySelector("#member-admin-donation-view");
 const adminResearchView = document.querySelector("#member-admin-research-view");
-const adminPreviewView = document.querySelector("#member-admin-preview-view");
 const memberEditMain = document.querySelector(".member-edit-main");
 const donationUsageStatus = document.querySelector("#donation-usage-status");
 const donationUsageList = document.querySelector("#donation-usage-list");
@@ -85,19 +84,19 @@ async function showAdminView(view) {
     if (!access?.is_admin) return;
     const showDonationUsage = view === "donation-usage";
     const showResearchActivities = view === "research-activities";
-    const showHomepagePreview = view === "homepage-preview";
-    memberEditMain.classList.toggle("member-edit-main--preview", showHomepagePreview);
+    memberEditMain.classList.toggle("member-edit-main--research", showResearchActivities);
     adminMenu.hidden = false;
-    adminProfileView.hidden = showDonationUsage || showResearchActivities || showHomepagePreview;
+    adminProfileView.hidden = showDonationUsage || showResearchActivities;
     adminDonationView.hidden = !showDonationUsage;
     adminResearchView.hidden = !showResearchActivities;
-    adminPreviewView.hidden = !showHomepagePreview;
     for (const button of adminMenuButtons) {
         button.setAttribute("aria-pressed", String(button.dataset.adminView === view));
     }
     if (showDonationUsage) await loadDonationUsageReports();
-    if (showHomepagePreview) updateAdminPagePreview(adminPagePreviewField.value);
-    if (showResearchActivities) await loadResearchActivities();
+    if (showResearchActivities) {
+        updateAdminPagePreview(researchActivityField.value || adminPagePreviewField.value);
+        await loadResearchActivities();
+    }
 }
 
 async function loadDonationUsageReports() {
@@ -720,8 +719,7 @@ async function updateSession(session) {
     adminProfileView.hidden = false;
     adminDonationView.hidden = true;
     adminResearchView.hidden = true;
-    adminPreviewView.hidden = true;
-    memberEditMain.classList.remove("member-edit-main--preview");
+    memberEditMain.classList.remove("member-edit-main--research");
     addButton.hidden = true;
     logoutButton.hidden = !activeUser;
 
