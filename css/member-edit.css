@@ -58,6 +58,8 @@ body { min-height: 100vh; background: #fff; color: #292624; }
 .member-edit-button--secondary { margin-top: 14px; color: #444; background: #e8e5e3; }
 .member-edit-button--save { width: 100%; margin-top: 8px; }
 .research-activity-form__actions .member-edit-button { flex: 1 1 0; width: auto; margin-top: 14px; }
+.research-activity-form__actions .member-edit-button--secondary { color: #49352c; background: #d9c2b7; }
+.research-activity-form__actions .member-edit-button--secondary:hover { color: #fff; background: #76503f; }
 .member-profile-form label span { color: #756e69; font-size: 13px; font-weight: 400; }
 .member-profile-form .member-profile-admin { font-size: 1em; font-weight: 400; }
 .member-profile-form textarea { resize: vertical; line-height: 1.6; }
