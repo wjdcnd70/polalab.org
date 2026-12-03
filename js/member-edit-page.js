@@ -537,16 +537,12 @@ researchActivityForm.addEventListener("submit", async event => {
             ? researchActivities.map(activity => activity.activity_id === savedActivity.activity_id ? savedActivity : activity)
             : [savedActivity];
         renderResearchActivities();
-        if (!previousActivity) {
-            researchActivityListStatus.textContent = "방금 등록한 연구소 활동 1건을 표시하고 있습니다.";
-        }
+        if (!previousActivity) researchActivityListStatus.textContent = "";
         editResearchActivity(savedActivity);
         updateAdminPagePreview(savedActivity.activity_field, true);
         researchActivityStatus.textContent = cleanupError
             ? "활동은 저장했지만 교체 전 파일을 삭제하지 못했습니다."
-            : previousActivity
-                ? "연구소 활동을 수정했습니다. 계속 수정할 수 있습니다."
-                : "연구소 활동을 등록했습니다. 계속 수정할 수 있습니다.";
+            : "연구소 활동을 수정했습니다. 계속 수정할 수 있습니다.";
     } catch (error) {
         if (uploadedPaths.length) await supabase.storage.from("research-activity-assets").remove(uploadedPaths);
         researchActivityStatus.textContent = `저장하지 못했습니다: ${error.message}`;
