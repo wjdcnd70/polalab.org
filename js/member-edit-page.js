@@ -233,10 +233,10 @@ const RESEARCH_ACTIVITY_MAX_FILE_SIZE = 20 * 1024 * 1024;
 
 function createAdminPagePreview(frame, pages, fallbackKey) {
     let activePagePath = "";
+    let previewContentObserver = null;
     frame.name = frame.name || "admin-site-preview";
     const updatePreviewZoom = () => {
         const scale = Number(adminPagePreviewZoom.value) / 100;
-        frame.style.height = `${960 / scale}px`;
         frame.style.zoom = String(scale);
     };
     updatePreviewZoom();
@@ -245,6 +245,24 @@ function createAdminPagePreview(frame, pages, fallbackKey) {
         try {
             const previewDocument = frame.contentDocument;
             const previewWindow = frame.contentWindow;
+            previewContentObserver?.disconnect();
+            const updateFrameHeight = () => {
+                const contentHeight = Math.max(
+                    previewDocument.documentElement?.scrollHeight || 0,
+                    previewDocument.body?.scrollHeight || 0,
+                    1
+                );
+                const currentHeight = Number.parseFloat(frame.style.height) || 0;
+                if (Math.abs(contentHeight - currentHeight) > 1) {
+                    frame.style.height = `${contentHeight}px`;
+                }
+            };
+            updateFrameHeight();
+            if (typeof ResizeObserver !== "undefined" && previewDocument.documentElement) {
+                previewContentObserver = new ResizeObserver(updateFrameHeight);
+                previewContentObserver.observe(previewDocument.documentElement);
+                if (previewDocument.body) previewContentObserver.observe(previewDocument.body);
+            }
             previewDocument.addEventListener("click", event => {
                 const link = event.target?.closest?.("a[href]");
                 if (!link || link.hasAttribute("download")) return;
