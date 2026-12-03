@@ -252,9 +252,11 @@ function createAdminPagePreview(select, frame, pages, fallbackKey) {
                 const destination = new URL(link.href, previewWindow.location.href);
                 if (destination.origin !== window.location.origin) return;
                 event.preventDefault();
-                previewWindow.location.assign(destination.href);
+                activePagePath = destination.pathname;
+                frame.src = destination.href;
             }, true);
             const currentPath = previewWindow.location.pathname;
+            activePagePath = currentPath;
             const matchingPage = [...pages.entries()].find(([, path]) => new URL(path, window.location.origin).pathname === currentPath);
             if (matchingPage) select.value = matchingPage[0];
         } catch {
