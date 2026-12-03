@@ -37,7 +37,7 @@ const researchActivityDate = document.querySelector("#research-activity-date");
 const researchActivityField = document.querySelector("#research-activity-field");
 const adminPagePreviewField = document.querySelector("#admin-page-preview-field");
 const adminPagePreviewFrame = document.querySelector("#admin-page-preview-frame");
-const adminPagePreviewWidth = document.querySelector("#admin-page-preview-width");
+const adminPagePreviewZoom = document.querySelector("#admin-page-preview-zoom");
 const researchActivityTitle = document.querySelector("#research-activity-title");
 const researchActivityContent = document.querySelector("#research-activity-content");
 const researchActivityAttachment = document.querySelector("#research-activity-attachment");
@@ -235,13 +235,14 @@ const RESEARCH_ACTIVITY_MAX_FILE_SIZE = 20 * 1024 * 1024;
 function createAdminPagePreview(select, frame, pages, fallbackKey) {
     let activePagePath = "";
     frame.name = frame.name || "admin-site-preview";
-    const updateViewportWidth = () => {
-        frame.style.width = adminPagePreviewWidth.value === "fit"
-            ? "133.333333%"
-            : `${Number(adminPagePreviewWidth.value)}px`;
+    const updatePreviewZoom = () => {
+        const scale = Number(adminPagePreviewZoom.value) / 100;
+        frame.style.width = `${100 / scale}%`;
+        frame.style.height = `${960 / scale}px`;
+        frame.style.transform = `scale(${scale})`;
     };
-    updateViewportWidth();
-    adminPagePreviewWidth.addEventListener("change", updateViewportWidth);
+    updatePreviewZoom();
+    adminPagePreviewZoom.addEventListener("change", updatePreviewZoom);
     frame.addEventListener("load", () => {
         try {
             const previewDocument = frame.contentDocument;
