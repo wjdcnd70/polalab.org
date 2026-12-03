@@ -57,6 +57,7 @@ body { min-height: 100vh; background: #fff; color: #292624; }
 .member-edit-button:disabled { opacity: .6; cursor: wait; }
 .member-edit-button--secondary { margin-top: 14px; color: #444; background: #e8e5e3; }
 .member-edit-button--save { width: 100%; margin-top: 8px; }
+.research-activity-form__actions .member-edit-button { flex: 1 1 0; width: auto; margin-top: 14px; }
 .member-profile-form label span { color: #756e69; font-size: 13px; font-weight: 400; }
 .member-profile-form .member-profile-admin { font-size: 1em; font-weight: 400; }
 .member-profile-form textarea { resize: vertical; line-height: 1.6; }
@@ -83,4 +84,4 @@ body { min-height: 100vh; background: #fff; color: #292624; }
 .member-edit-account-actions { display: flex; justify-content: center; }
 .member-edit-help { margin-top: 24px; font-size: 14px; text-align: center; }
 [hidden] { display: none !important; }
-@media (max-width: 600px) { .member-edit-main { margin-top: 38px; } .member-edit-panel, .member-profile-management, .member-admin-view { padding: 20px 16px; } .member-admin-menu { gap: 4px; padding: 5px; } .member-admin-menu__item { min-width: 0; padding: 8px 4px; font-size: .92em; } .member-edit-login__row { flex-direction: column; } .member-edit-button { width: 100%; } .member-edit-button--secondary { width: auto; } .member-profile-order { flex-direction: column; } .research-activity-form { padding: 14px; } .research-activity-form__actions, .research-activity-item { flex-direction: column; } .research-activity-item__actions { width: 100%; } }
+@media (max-width: 600px) { .member-edit-main { margin-top: 38px; } .member-edit-panel, .member-profile-management, .member-admin-view { padding: 20px 16px; } .member-admin-menu { gap: 4px; padding: 5px; } .member-admin-menu__item { min-width: 0; padding: 8px 4px; font-size: .92em; } .member-edit-login__row { flex-direction: column; } .member-edit-button { width: 100%; } .member-edit-button--secondary { width: auto; } .member-profile-order { flex-direction: column; } .research-activity-form { padding: 14px; } .research-activity-form__actions { flex-direction: column; } .research-activity-form__actions .member-edit-button { flex: 0 0 auto; width: 100%; } .research-activity-item { flex-direction: column; } .research-activity-item__actions { width: 100%; } }
