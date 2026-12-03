@@ -42,6 +42,7 @@ const researchActivityAttachmentName = document.querySelector("#research-activit
 const researchActivityStatus = document.querySelector("#research-activity-status");
 const researchActivityListStatus = document.querySelector("#research-activity-list-status");
 const researchActivityList = document.querySelector("#research-activity-list");
+const researchActivityRefreshButton = document.querySelector("#research-activity-refresh");
 const researchActivitySaveButton = document.querySelector("#research-activity-save");
 function getTodayDateValue() {
     const parts = new Intl.DateTimeFormat("en", {
@@ -262,26 +263,38 @@ function renderResearchActivities() {
     }
 }
 
-async function loadResearchActivities() {
+async function loadResearchActivities(filters = {}) {
     if (!access?.is_admin || !supabase) return;
     researchActivityForm.hidden = false;
     researchActivityForm.querySelectorAll("button").forEach(button => { button.disabled = false; });
     researchActivityListStatus.textContent = "연구소 활동을 불러오는 중입니다.";
     researchActivityList.replaceChildren();
-    const { data, error } = await supabase
+    const activityField = filters.activityField?.trim() || "";
+    const title = filters.title?.trim() || "";
+    const content = filters.content?.trim() || "";
+    const hasFilters = Boolean(activityField || title || content);
+    let query = supabase
         .from("research_activities")
         .select("activity_id,activity_date,activity_field,title,content,attachment_path,display_order")
         .order("display_order", { ascending: true })
         .order("activity_date", { ascending: false });
+    if (activityField) query = query.eq("activity_field", activityField);
+    if (title) query = query.ilike("title", `%${title}%`);
+    if (content) query = query.ilike("content", `%${content}%`);
+    const { data, error } = await query;
     if (error) {
         researchActivityListStatus.textContent = `연구소 활동을 불러오지 못했습니다: ${error.message}`;
         return;
     }
     researchActivities = data || [];
     renderResearchActivities();
-    researchActivityListStatus.textContent = researchActivities.length
-        ? `${researchActivities.length}건의 연구소 활동이 등록되어 있습니다.`
-        : "등록된 연구소 활동이 없습니다.";
+    researchActivityListStatus.textContent = hasFilters
+        ? researchActivities.length
+            ? `${researchActivities.length}건의 연구소 활동이 조건에 맞습니다.`
+            : "조건에 맞는 연구소 활동이 없습니다."
+        : researchActivities.length
+            ? `${researchActivities.length}건의 연구소 활동이 등록되어 있습니다.`
+            : "등록된 연구소 활동이 없습니다.";
 }
 
 function resetResearchActivityForm() {
@@ -655,6 +668,12 @@ async function updateSession(session) {
 for (const button of adminMenuButtons) {
     button.addEventListener("click", () => showAdminView(button.dataset.adminView));
 }
+
+researchActivityRefreshButton.addEventListener("click", () => loadResearchActivities({
+    activityField: researchActivityField.value,
+    title: researchActivityTitle.value,
+    content: researchActivityContent.value
+}));
 
 async function checkLoginAllowed() {
     try {
