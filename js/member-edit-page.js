@@ -237,7 +237,7 @@ function createAdminPagePreview(frame, pages, fallbackKey) {
     const updatePreviewZoom = () => {
         const scale = Number(adminPagePreviewZoom.value) / 100;
         frame.style.height = `${960 / scale}px`;
-        frame.style.transform = `scale(${scale})`;
+        frame.style.zoom = String(scale);
     };
     updatePreviewZoom();
     adminPagePreviewZoom.addEventListener("change", updatePreviewZoom);
