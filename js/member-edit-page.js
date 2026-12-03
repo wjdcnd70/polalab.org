@@ -237,7 +237,6 @@ function createAdminPagePreview(select, frame, pages, fallbackKey) {
     frame.name = frame.name || "admin-site-preview";
     const updatePreviewZoom = () => {
         const scale = Number(adminPagePreviewZoom.value) / 100;
-        frame.style.width = `${100 / scale}%`;
         frame.style.height = `${960 / scale}px`;
         frame.style.transform = `scale(${scale})`;
     };
