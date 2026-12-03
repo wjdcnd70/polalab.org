@@ -438,6 +438,7 @@ function editResearchActivity(activity) {
         ? "파일을 새로 선택하지 않으면 기존 파일을 유지합니다."
         : "";
     researchActivityFileStatus.hidden = !hasUploadedAttachment;
+    researchActivityStatus.textContent = "수정할 연구소 활동을 불러왔습니다. 수정 후 저장해 주세요.";
     researchActivityForm.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
