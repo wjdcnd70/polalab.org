@@ -95,6 +95,7 @@ async function showAdminView(view) {
     }
     if (showDonationUsage) await loadDonationUsageReports();
     if (showResearchActivities) {
+        await loadResearchActivityFields();
         updateAdminPagePreview(researchActivityField.value || "입법");
         await loadResearchActivities({ activityField: researchActivityField.value || "입법" });
     }
@@ -223,14 +224,41 @@ const RESEARCH_ACTIVITY_MIME_BY_EXTENSION = new Map([
 ]);
 const RESEARCH_ACTIVITY_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 const RESEARCH_ACTIVITY_FILE_TYPES = new Set(["application/pdf", ...RESEARCH_ACTIVITY_IMAGE_TYPES]);
-const RESEARCH_ACTIVITY_FIELDS = new Set(["입법", "교육", "연구", "기타"]);
+let RESEARCH_ACTIVITY_FIELDS = new Set(["입법", "교육", "연구", "기타", "공지사항", "언론보도", "옥샘서재"]);
 const ADMIN_PAGE_BY_FIELD = new Map([
     ["입법", "/work_01.html"],
     ["교육", "/work_02.html"],
     ["연구", "/work_03.html"],
-    ["기타", "/work_04.html"]
+    ["기타", "/work_04.html"],
+    ["공지사항", "/notice.html"],
+    ["언론보도", "/news.html"],
+    ["옥샘서재", "/library.html"]
 ]);
 const RESEARCH_ACTIVITY_MAX_FILE_SIZE = 20 * 1024 * 1024;
+
+async function loadResearchActivityFields() {
+    if (!supabase) return;
+    const { data, error } = await supabase
+        .from("site_content_categories")
+        .select("category_label")
+        .order("display_order", { ascending: true });
+    if (error || !data?.length) return;
+
+    const categoryLabels = data
+        .map(category => category.category_label?.trim())
+        .filter(Boolean);
+    if (!categoryLabels.length) return;
+
+    const selectedField = researchActivityField.value;
+    researchActivityField.replaceChildren(...categoryLabels.map(label => {
+        const option = document.createElement("option");
+        option.value = label;
+        option.textContent = label;
+        return option;
+    }));
+    RESEARCH_ACTIVITY_FIELDS = new Set(categoryLabels);
+    researchActivityField.value = categoryLabels.includes(selectedField) ? selectedField : categoryLabels[0];
+}
 
 function createAdminPagePreview(frame, pages, fallbackKey) {
     let activePagePath = "";
@@ -485,7 +513,7 @@ researchActivityForm.addEventListener("submit", async event => {
         return;
     }
     if (!RESEARCH_ACTIVITY_FIELDS.has(researchActivityField.value)) {
-        researchActivityStatus.textContent = "분야를 입법, 교육, 연구, 기타 중에서 선택해 주세요.";
+        researchActivityStatus.textContent = "분야를 목록에서 선택해 주세요.";
         return;
     }
     if (!researchActivityTitle.value.trim() || !researchActivityContent.value.trim()) {
