@@ -253,9 +253,6 @@ body.research-activity-page .work_info .text_t h3 { margin: 18px 0 38px; font-si
 body.research-activity-page .work_info .text_t h3 span { padding-bottom: 22px; }
 body.research-activity-page .work_info_l .work_img_t { float: none; width: auto; margin: 0; text-align: center; }
 body.research-activity-page .work_info_l .work_img_t img { float: none; display: block; width: calc(100% - 2em); height: auto; aspect-ratio: 5 / 3; object-fit: cover; border-radius: 16px; box-shadow: 0 12px 28px rgba(55, 45, 35, .16); transform: translateX(2em); }
-body.research-activity-page #work_library .work_img_t img.library-book-cover { width: auto; max-width: calc(100% - 2em); max-height: 400px; aspect-ratio: auto; object-fit: contain; margin: 0 auto; }
-body.research-activity-page #work_library .work_img_t .library-book-cover-credit { display: block; margin-top: 8px; transform: translateX(2em); color: #625d59; font-size: 13px; text-align: center; }
-body.research-activity-page #work_library .work_img_t .library-book-cover-credit a { color: inherit; text-decoration: underline; }
 body.research-activity-page #work_library .text_t p:last-child { margin-bottom: 0; }
 body.research-activity-page #work_01 .work_img_t::after { display: none; }
 body.research-activity-page .line_box { width: min(1200px, calc(100% - 48px)); height: 1px; margin: 0 auto; background: #d9cfc0; }
@@ -275,8 +272,6 @@ body.research-activity-page .research-activity-public__attachment { border-color
     body.research-activity-page .work_info_l { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 30px 22px; }
     body.research-activity-page .work_info_l .text_t { margin-right: 0; font-size: 20px; line-height: 1.8; transform: none; }
     body.research-activity-page .work_info_l .work_img_t img { width: 100%; transform: none; }
-    body.research-activity-page #work_library .work_img_t img.library-book-cover { width: auto; max-width: 100%; max-height: 400px; transform: none; }
-    body.research-activity-page #work_library .work_img_t .library-book-cover-credit { transform: none; }
     body.research-activity-page .work_info .text_t h3 { margin-bottom: 28px; font-size: 26px; }
     body.research-activity-page .line_box { width: calc(100% - 32px); }
     body.research-activity-page h3.sub_title.research-activity-public-heading { width: calc(100vw - 32px); padding: 30px 22px 16px; }
