@@ -807,6 +807,7 @@ u-full-width, .u-full-height, [class*=ncss-] * { box-sizing: border-box;}
 body.research-activity-page #contents.research-activity-content #research-activity-public .research-activity-public__attachment iframe { height: 80vh; }
 body.press-news-page .press-news-browser { min-width: 0; margin-top: 24px; padding: 18px; border: 1px solid #e1d7c9; border-radius: 6px; background: #faf7f0; box-sizing: border-box; }
 body.press-news-page .press-news-browser__titlebar { position: relative; display: flex; align-items: center; justify-content: center; min-height: 42px; margin-bottom: 14px; }
+body.press-news-page .press-news-browser__titlebar h2 { margin: 0; font-size: 18px; font-weight: 700; text-align: center; }
 body.press-news-page .press-news-browser__url { max-width: calc(100% - 180px); margin: 0; overflow: hidden; color: #292624; font-size: 18px; font-weight: 700; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
 body.press-news-page .press-news-browser__control { position: absolute; top: 50%; right: 0; display: flex; align-items: center; gap: 8px; transform: translateY(-50%); }
 body.press-news-page .press-news-browser__control label { margin: 0; font-size: 14px; font-weight: 600; white-space: nowrap; }
