@@ -6,7 +6,6 @@ const list = document.querySelector("#research-activity-public-list");
 const detail = document.querySelector("#research-activity-public-detail");
 const title = document.querySelector("#research-activity-public-title");
 const previewFrame = document.querySelector("#press-news-preview-frame");
-const previewUrl = document.querySelector("#press-news-preview-url");
 const previewZoom = document.querySelector("#press-news-preview-zoom");
 const activityField = document.body.dataset.activityField || "언론보도";
 
@@ -89,8 +88,6 @@ if (error) {
                 const articleUrl = getArticleUrl(article.content);
                 title.textContent = article.title;
                 title.href = articleUrl;
-                previewUrl.textContent = article.content.trim();
-                previewUrl.title = article.content.trim();
                 previewFrame.title = `${article.title} 언론보도 미리보기`;
                 previewFrame.src = articleUrl;
                 detail.hidden = false;
