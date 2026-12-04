@@ -4,9 +4,17 @@ const status = document.querySelector("#research-activity-public-status");
 const browser = document.querySelector("#research-activity-public");
 const list = document.querySelector("#research-activity-public-list");
 const detail = document.querySelector("#research-activity-public-detail");
-const title = document.querySelector("#research-activity-public-title");
 const previewFrame = document.querySelector("#press-news-preview-frame");
+const previewUrl = document.querySelector("#press-news-preview-url");
+const previewZoom = document.querySelector("#press-news-preview-zoom");
 const activityField = document.body.dataset.activityField || "언론보도";
+
+function updatePreviewZoom() {
+    previewFrame.style.zoom = String(Number(previewZoom.value) / 100);
+}
+
+updatePreviewZoom();
+previewZoom.addEventListener("change", updatePreviewZoom);
 
 function getArticleUrl(value) {
     const rawValue = value?.trim();
@@ -77,8 +85,11 @@ if (error) {
                 for (const otherButton of list.querySelectorAll("button")) {
                     otherButton.setAttribute("aria-pressed", String(otherButton === button));
                 }
-                title.textContent = article.title;
-                previewFrame.src = getArticleUrl(article.content);
+                const articleUrl = getArticleUrl(article.content);
+                previewUrl.textContent = article.content.trim();
+                previewUrl.title = article.content.trim();
+                previewFrame.title = `${article.title} 언론보도 미리보기`;
+                previewFrame.src = articleUrl;
                 detail.hidden = false;
             });
             item.append(button);
