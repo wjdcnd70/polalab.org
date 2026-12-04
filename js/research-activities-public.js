@@ -15,6 +15,7 @@ const pdfDownloadLink = document.querySelector("#research-activity-public-pdf-do
 const sourceLink = document.querySelector("#research-activity-public-source-link");
 const activityField = document.body.dataset.activityField || "입법";
 const activityLabel = document.body.dataset.activityLabel || `${activityField} 분야`;
+const activityKind = document.body.dataset.activityKind || "활동";
 let attachmentPreviewGeneration = 0;
 
 function getPublicUrl(path) {
@@ -101,9 +102,9 @@ if (supabase) {
 
 const activities = data?.length ? data : getFallbackActivities();
 if (error && !activities.length) {
-    status.textContent = `${activityLabel} 활동을 불러오지 못했습니다.`;
+    status.textContent = `${activityLabel} ${activityKind}을 불러오지 못했습니다.`;
 } else if (!activities.length) {
-    status.textContent = `등록된 ${activityLabel} 활동이 없습니다.`;
+    status.textContent = `등록된 ${activityLabel} ${activityKind}이 없습니다.`;
 } else {
     status.hidden = true;
     browser.hidden = false;
