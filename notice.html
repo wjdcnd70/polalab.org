@@ -57,7 +57,7 @@
 </script>
 
 
-<body id="nav">
+<body id="nav" class="notice-public-page research-activity-page" data-activity-field="공지사항" data-activity-label="공지사항" data-activity-kind="항목">
     <div class="nav-wrap">
         <div class="nav">
             <div class="logo">
@@ -187,87 +187,52 @@
             }, 1000);
             return false;
         });
-    </script><div class="sub_nav">
+    </script><div class="sub_nav work-activity-field-nav" aria-label="연구소 소식 메뉴">
     <ul>
-        <li><a href="notice.html" class="checked">공지사항</a></li>
+        <li><a href="notice.html" class="checked" aria-current="page">공지사항</a></li>
         <li><a href="news.html">언론보도</a></li>
         <!--        <li><a href="letter.html">뉴스레터</a></li>-->
         <li><a href="library.html">옥샘서재</a></li>
     </ul>
 </div>
-<h1 class="sub_title">공지사항</h1>
-<!--컨텐츠내용-->
-<div id="contents">
-    <!-- 3단 이미지 게시판 시작 -->
-    <div id="info_box">
-                <!--  공지사항 리스트 -->
-        <div class="section_newslist">
-            <ul>
-                                <li>
-                    <a href="view.html?idx=83">
-                        <div class="section_img"><img src="/uploadImg/20260312211303540701135.png" alt=""></div>
-                        <div class="section_info">
-                            <p class="section_title">
-                                2026년 고용노동부 「대지급금 제도 개선을 위한 정책 연구」 수행                            </p>
-                            <p class="section_contents">
-                                &nbsp;&nbsp;우리 연구소는&nbsp;2026년 고용노동부 「대지급금 제도 개선을 위한 정책 연구」를 수행하였음.&nbsp;본..                            </p>
-                            <p class="section_date">
-                                2026-03-12                            </p>
-                        </div>
-                    </a>
-                </li>
-                                <li>
-                    <a href="view.html?idx=82">
-                        <div class="section_img"><img src="/uploadImg/202603122111151657731281.png" alt=""></div>
-                        <div class="section_info">
-                            <p class="section_title">
-                                2025년 법무부 「외국인의 한글성명 병기 필요성 연구」 수행                            </p>
-                            <p class="section_contents">
-                                &nbsp;&nbsp;우리 연구소는&nbsp;2025년 법무부 「외국인의 한글성명 병기 필요성 연구」를 수행하였음.&nbsp;외국인등록증 등에 외국인의 한글 성명을 병기하여야 할 필요성 및 그에 따라 예상되는 장단점 및 사회적 영향 등을 분석 제시하였음.&nbsp;                            </p>
-                            <p class="section_date">
-                                2026-03-12                            </p>
-                        </div>
-                    </a>
-                </li>
-                                <li>
-                    <a href="view.html?idx=81">
-                        <div class="section_img"><img src="/uploadImg/2026031221054421929992.jpg" alt=""></div>
-                        <div class="section_info">
-                            <p class="section_title">
-                                2025년 대한변호사협회 「판결서 공개에 관한 연구」 수행                            </p>
-                            <p class="section_contents">
-                                &nbsp;&nbsp;우리 연구소는&nbsp;2025년 대한변호사협회 「판결서 공개에 관한 연구」를 수행하였음.&nbsp;판결서 공개의 헌법적 근거와 현황, 관련 법령 체계를 검토하고 현행 규정의 문제점을 도출하였음.&nbsp;이와 관련된 해외의 현황과 사례를 연구하고 형사소송법, 민사소송법 및 관련 법령의 개정안(가안)을 제시하였음.&nbsp;                            </p>
-                            <p class="section_date">
-                                2026-03-12                            </p>
-                        </div>
-                    </a>
-                </li>
-                                <li>
-                    <a href="view.html?idx=80">
-                        <div class="section_img"><img src="/uploadImg/202603122101561580164009.jpg" alt=""></div>
-                        <div class="section_info">
-                            <p class="section_title">
-                                2025년 경찰청 「사기 범죄자 신상공개 제도」 연구 수행                            </p>
-                            <p class="section_contents">
-                                &nbsp;&nbsp;&nbsp;우리 연구소는 2025년 경찰청 「사기 범죄자 신상공개 제도」 연구를 수행하였음.&nbsp;사기범죄가..                            </p>
-                            <p class="section_date">
-                                2026-03-12                            </p>
-                        </div>
-                    </a>
-                </li>
-                            </ul>
+<div class="work_info" id="work_info">
+    <div class="work_info_l" id="work_notice">
+        <div class="text_t">
+            <strong>사단법인 정책법령연구소의 주요 소식과 공지사항입니다.</strong><br>
+            연구소의 새로운 소식과 행사, 안내를 전합니다. 목록에서 제목을 선택하면 상세 내용과 첨부 자료를 확인할 수 있습니다.
         </div>
-        <div class="paging">
-    <div class="paging_align">
-        <a href="notice.html?page=1"  class="paging_arrow_left"></a><a href="notice.html?page=1" class="active">1</a><a href="notice.html?page=2">2</a><a href="notice.html?page=3">3</a><a href="notice.html?page=4">4</a><a href="notice.html?page=4"  class="paging_arrow_right"> </a>    </div>
+        <div class="work_img_t">
+            <img src="/images/img_work_03.jpg" alt="연구소 구성원들이 함께 연구를 논의하는 모습">
+        </div>
+    </div>
 </div>
-
-
-
-
-
-
-        <!--  공지사항 리스트 // -->
+<div class="line_box">&nbsp;</div>
+<h3 class="sub_title research-activity-public-heading">공지사항</h3>
+<div id="contents" class="research-activity-content">
+    <div id="info_box">
+        <p id="research-activity-public-status" class="research-activity-public__status" role="status" aria-live="polite">공지사항 목록을 불러오고 있습니다.</p>
+        <div class="research-activity-public" id="research-activity-public" hidden>
+            <aside class="research-activity-public__list-panel" aria-label="공지사항 목록">
+                <ul id="research-activity-public-list"></ul>
+            </aside>
+            <div class="research-activity-public__detail" id="research-activity-public-detail" hidden>
+                <div class="research-activity-public__main">
+                    <div class="research-activity-public__text">
+                        <h4 id="research-activity-public-title"></h4>
+                        <p id="research-activity-public-content"></p>
+                        <a id="research-activity-public-source-link" class="research-activity-public__source-link" href="#" target="_blank" rel="noopener noreferrer" hidden>기존 공지사항 상세 보기</a>
+                    </div>
+                </div>
+                <div class="research-activity-public__attachment" id="research-activity-public-attachment" hidden>
+                    <div class="research-activity-public__pdf-tools" id="research-activity-public-pdf-tools" aria-label="첨부 파일 미리보기 도구" hidden>
+                        <a id="research-activity-public-pdf-open" href="#" target="_blank" rel="noopener noreferrer">새 창에서 보기</a>
+                        <a id="research-activity-public-pdf-download" href="#" download>다운로드</a>
+                    </div>
+                    <iframe id="research-activity-public-pdf" title="공지사항 PDF 미리보기" hidden></iframe>
+                    <img id="research-activity-public-photo" alt="공지사항 첨부 이미지 미리보기" hidden>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 <!--하단 정보 시작-->
@@ -328,6 +293,7 @@
     </div>
 </div>
 <!--하단 정보 끝-->
+    <script type="module" src="/js/research-activities-public.js"></script>
     <script type="module" src="/js/member-login-menu.js"></script>
 </body>
 <script>

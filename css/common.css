@@ -247,6 +247,7 @@ body.research-activity-page #work_02 .text_t { transform: translateY(-4px); }
 body.research-activity-page #work_03 .text_t { transform: translateY(-22px); }
 body.research-activity-page #work_library .text_t { transform: translateY(-4px); }
 body.research-activity-page #work_news .text_t { transform: translateY(-40px); }
+body.research-activity-page #work_notice .text_t { transform: translateY(-40px); }
 body.research-activity-page .work_info_l .text_t > strong { display: block; margin-bottom: 8px; }
 body.research-activity-page .work_info .text_t h3 { margin: 18px 0 38px; font-size: 34px; line-height: 1.25; }
 body.research-activity-page .work_info .text_t h3 span { padding-bottom: 22px; }
@@ -286,7 +287,8 @@ body.research-activity-page .research-activity-public__attachment { border-color
     body.research-activity-page #work_02 .text_t,
     body.research-activity-page #work_03 .text_t,
     body.research-activity-page #work_library .text_t,
-    body.research-activity-page #work_news .text_t { transform: none; }
+    body.research-activity-page #work_news .text_t,
+    body.research-activity-page #work_notice .text_t { transform: none; }
 }
 
 
