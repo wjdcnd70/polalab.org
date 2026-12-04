@@ -4,6 +4,7 @@ const status = document.querySelector("#research-activity-public-status");
 const browser = document.querySelector("#research-activity-public");
 const list = document.querySelector("#research-activity-public-list");
 const detail = document.querySelector("#research-activity-public-detail");
+const title = document.querySelector("#research-activity-public-title");
 const previewFrame = document.querySelector("#press-news-preview-frame");
 const previewUrl = document.querySelector("#press-news-preview-url");
 const previewZoom = document.querySelector("#press-news-preview-zoom");
@@ -86,6 +87,7 @@ if (error) {
                     otherButton.setAttribute("aria-pressed", String(otherButton === button));
                 }
                 const articleUrl = getArticleUrl(article.content);
+                title.textContent = article.title;
                 previewUrl.textContent = article.content.trim();
                 previewUrl.title = article.content.trim();
                 previewFrame.title = `${article.title} 언론보도 미리보기`;
