@@ -88,6 +88,7 @@ if (error) {
                 }
                 const articleUrl = getArticleUrl(article.content);
                 title.textContent = article.title;
+                title.href = articleUrl;
                 previewUrl.textContent = article.content.trim();
                 previewUrl.title = article.content.trim();
                 previewFrame.title = `${article.title} 언론보도 미리보기`;
