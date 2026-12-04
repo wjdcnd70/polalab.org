@@ -57,7 +57,7 @@
 </script>
 
 
-<body id="nav">
+<body id="nav" class="press-news-page research-activity-page" data-activity-field="언론보도" data-activity-label="언론보도" data-activity-kind="목록">
     <div class="nav-wrap">
         <div class="nav">
             <div class="logo">
@@ -201,71 +201,24 @@
 
 
 <h1 class="sub_title">언론보도</h1>
-
-
-<!--컨텐츠내용-->
-<div id="contents">
-    <!-- 3단 이미지 게시판 시작 -->
+<div class="line_box">&nbsp;</div>
+<h3 class="sub_title research-activity-public-heading">언론보도</h3>
+<div id="contents" class="research-activity-content">
     <div id="info_box">
-                <!--  공지사항 리스트 -->
-        <div class="section_newslist">
-            <ul>
-                
-                <li>
-                    <a href="view.html?idx=42">
-                        <div class="section_img"><img src="https://cdn.sejungilbo.com/news/photo/202501/51581_82053_338.jpeg" alt=""></div>
-                        <div class="section_info">
-                            <p class="section_title">‘위장채무’로 상증세 탈세 자산가들…국세청, 납세자 ‘입증책임’ 검토한다</p>
-                            <p class="section_contents">   정책법령연구소, ‘조세법상 채무 검증·관리방안 연구’매년 증가하는 고액·상습체납자, 세수 결손의 ‘원인’미국·영국 ..</p>
-                            <p class="section_date">2025-09-13</p>
-                        </div>
-                    </a>
-                </li>
-                
-                <li>
-                    <a href="view.html?idx=41">
-                        <div class="section_img"><img src="https://img4.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202509/09/fnnewsi/20250909140424467kkvi.jpg" alt=""></div>
-                        <div class="section_info">
-                            <p class="section_title">“월 1회 받는 임금→2회로” 기재부 급여주기 다양화 논의한다</p>
-                            <p class="section_contents">   [단독]“월 1회 받는 임금→2회로” 기재부 급여주기 다양화 논의한다최용준2025. 9. 9. 14:04음성으로 기글씨크기 조하..</p>
-                            <p class="section_date">2025-09-13</p>
-                        </div>
-                    </a>
-                </li>
-                
-                <li>
-                    <a href="view.html?idx=25">
-                        <div class="section_img"><img src="https://imgnews.pstatic.net/image/029/2023/08/28/0002821851_001_20230828185107489.jpg?type=w647" alt=""></div>
-                        <div class="section_info">
-                            <p class="section_title">[논설실의 서가] 진화 역사 다시 쓴 생물학자, `공생`을 말하다 (디지털타임스, 2023.08.28일자)</p>
-                            <p class="section_contents">   &nbsp;린 마굴리스손향구 지음 / 컴북스캠퍼스 펴냄&nbsp;&nbsp;&nbsp;&nbsp;지구 곳곳이 기상이변으로 아우성이다...</p>
-                            <p class="section_date">2023-08-31</p>
-                        </div>
-                    </a>
-                </li>
-                            </ul>
+        <p id="research-activity-public-status" class="research-activity-public__status" role="status" aria-live="polite">언론보도 목록을 불러오고 있습니다.</p>
+        <div class="research-activity-public" id="research-activity-public" hidden>
+            <aside class="research-activity-public__list-panel" aria-label="언론보도 목록">
+                <ul id="research-activity-public-list"></ul>
+            </aside>
+            <div class="research-activity-public__detail" id="research-activity-public-detail" hidden>
+                <div class="research-activity-public__text">
+                    <h4 id="research-activity-public-title"></h4>
+                </div>
+                <div class="research-activity-public__attachment press-news-preview">
+                    <iframe id="press-news-preview-frame" title="언론보도 사이트 미리보기" name="press-news-preview" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+            </div>
         </div>
-
-
-
-
-
-
-        <div class="paging">
-    <div class="paging_align">
-        <a href="news.html?page=1"  class="paging_arrow_left"></a><a href="news.html?page=1" class="active">1</a><a href="news.html?page=1"  class="paging_arrow_right"> </a>    </div>
-</div>
-
-
-
-
-
-
-        <!--  공지사항 리스트 // -->
-
-
-
-
     </div>
 </div>
 <!--하단 정보 시작-->
@@ -326,6 +279,7 @@
     </div>
 </div>
 <!--하단 정보 끝-->
+    <script type="module" src="/js/news-public.js"></script>
     <script type="module" src="/js/member-login-menu.js"></script>
 </body>
 <script>
