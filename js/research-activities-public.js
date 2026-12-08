@@ -112,8 +112,6 @@ if (error && !activities.length) {
     const 페이지크기 = 페이지이동 ? 10 : activities.length;
     const 페이지수 = Math.ceil(activities.length / 페이지크기);
     const 페이지버튼 = [];
-    const 현재페이지안내 = 페이지이동?.querySelector("#library-pagination-current");
-    const 총페이지안내 = 페이지이동?.querySelector("#library-pagination-total");
     const 번호목록 = 페이지이동?.querySelector("#library-pagination-pages");
     const 이전버튼 = 페이지이동?.querySelector("#library-pagination-previous");
     const 다음버튼 = 페이지이동?.querySelector("#library-pagination-next");
@@ -165,35 +163,38 @@ if (error && !activities.length) {
             const 번호 = 첫번호 + 인덱스;
             버튼.hidden = 번호 > 페이지수;
             버튼.dataset.page = String(번호);
-            버튼.textContent = String(번호);
-            버튼.setAttribute("aria-label", `${번호} 페이지`);
+            버튼.textContent = 번호 === 페이지 ? `${번호} / ${페이지수}` : String(번호);
+            버튼.setAttribute("aria-label", 번호 === 페이지 ? `전체 ${페이지수} 페이지 중 ${번호} 페이지` : `${번호} 페이지`);
             if (번호 === 페이지) {
                 버튼.setAttribute("aria-current", "page");
             } else {
                 버튼.removeAttribute("aria-current");
             }
         });
-        if (페이지이동 && 페이지수 > 1) {
-            현재페이지안내.textContent = String(페이지);
-        }
         list.children[선택할글 - 시작]?.querySelector("button")?.click();
     }
 
+    function 페이지이동하기(페이지) {
+        if (페이지 === 현재페이지) return;
+        const 시작 = (페이지 - 1) * 페이지크기;
+        const 선택할글 = Math.min(시작 + 현재글 % 페이지크기, activities.length - 1);
+        목록표시(페이지, 선택할글);
+    }
+
     if (페이지이동 && 페이지수 > 1) {
-        이전버튼.addEventListener("click", () => 목록표시((현재페이지 + 페이지수 - 2) % 페이지수 + 1));
-        다음버튼.addEventListener("click", () => 목록표시(현재페이지 % 페이지수 + 1));
+        이전버튼.addEventListener("click", () => 페이지이동하기((현재페이지 + 페이지수 - 2) % 페이지수 + 1));
+        다음버튼.addEventListener("click", () => 페이지이동하기(현재페이지 % 페이지수 + 1));
         for (let 자리 = 0; 자리 < 3; 자리++) {
             const 버튼 = document.createElement("button");
             버튼.type = "button";
             버튼.setAttribute("aria-controls", list.id);
             버튼.addEventListener("click", () => {
-                목록표시(Number(버튼.dataset.page));
-                번호목록.querySelector('[aria-current="page"]')?.focus();
+                페이지이동하기(Number(버튼.dataset.page));
+                번호목록.querySelector('[aria-current="page"]')?.focus({ preventScroll: true });
             });
             페이지버튼.push(버튼);
             번호목록.append(버튼);
         }
-        총페이지안내.textContent = String(페이지수);
         페이지이동.hidden = false;
     }
 
