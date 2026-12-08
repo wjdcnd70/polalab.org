@@ -3158,12 +3158,14 @@ div#work_02 {}
 #contents.research-activity-content #research-activity-public .library-item-navigation + #library-pagination { border-top: 0; margin-top: 10px; padding-top: 0; }
 .library-item-navigation__position { color: #846a5a; font-size: 12px; font-weight: 700; white-space: nowrap; }
 .library-item-navigation__position .library-pagination__label { font-size: inherit; }
+#library-item-current { font-size: 13px; font-weight: 800; }
 .library-item-navigation__position .library-pagination__total { font-size: 11px; }
 .library-pagination__buttons { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
 #library-pagination-pages { display: grid; grid-template-columns: repeat(3, 44px); }
 #contents.research-activity-content #research-activity-public #library-pagination-pages button[hidden] { display: block; visibility: hidden; }
 #contents.research-activity-content #research-activity-public .library-pagination[hidden] { display: none; }
 #contents.research-activity-content #research-activity-public .library-pagination button { width: auto; min-width: 36px; min-height: 36px; padding: 4px 9px; border: 1px solid #d9cfc0; border-radius: 4px; background: #fffdf8; text-align: center; font-size: 15px; }
+#contents.research-activity-content #research-activity-public .library-item-navigation button { min-width: 32px; min-height: 32px; padding: 3px 7px; font-size: 13px; }
 #contents.research-activity-content #research-activity-public .library-pagination button:enabled:hover { border-color: #9a6c58; }
 #contents.research-activity-content #research-activity-public .library-pagination button[aria-current="page"] { padding-inline: 3px; font-size: 13px; border-color: #76503f; color: #fff; background: #76503f; }
 #contents.research-activity-content #research-activity-public .library-pagination button:disabled { color: #c5bbb2; cursor: default; }
