@@ -175,15 +175,13 @@ if (error && !activities.length) {
         });
         if (페이지이동 && 페이지수 > 1) {
             현재페이지안내.textContent = String(페이지);
-            이전버튼.disabled = 페이지 === 1;
-            다음버튼.disabled = 페이지 === 페이지수;
         }
         list.children[선택할글 - 시작]?.querySelector("button")?.click();
     }
 
     if (페이지이동 && 페이지수 > 1) {
-        이전버튼.addEventListener("click", () => 목록표시(현재페이지 - 1));
-        다음버튼.addEventListener("click", () => 목록표시(현재페이지 + 1));
+        이전버튼.addEventListener("click", () => 목록표시((현재페이지 + 페이지수 - 2) % 페이지수 + 1));
+        다음버튼.addEventListener("click", () => 목록표시(현재페이지 % 페이지수 + 1));
         for (let 자리 = 0; 자리 < 3; 자리++) {
             const 버튼 = document.createElement("button");
             버튼.type = "button";
