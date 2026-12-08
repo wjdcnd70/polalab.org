@@ -3156,8 +3156,8 @@ div#work_02 {}
 .library-pagination__total { font-size: 17px; }
 #contents.research-activity-content #research-activity-public .library-item-navigation { display: flex; flex-wrap: nowrap; align-items: baseline; justify-content: center; gap: 6px; }
 #contents.research-activity-content #research-activity-public .library-item-navigation[hidden] { display: none; }
-#contents.research-activity-content #research-activity-public .library-item-navigation button { display: inline-flex; flex: 0 0 auto; width: 32px; height: 32px; box-sizing: border-box; align-items: baseline; justify-content: center; border: 1px solid #d9cfc0; border-radius: 4px; color: #76503f; background: #fffdf8; text-align: center; }
-#contents.research-activity-content #research-activity-public .library-item-navigation + #library-pagination { border-top: 0; margin-top: 10px; padding-top: 0; }
+#contents.research-activity-content #research-activity-public .library-item-navigation button { display: inline-flex; flex: 0 0 auto; width: 32px; height: 32px; box-sizing: border-box; align-items: baseline; justify-content: center; border: 0; border-radius: 0; color: #76503f; background: transparent; text-align: center; }
+#contents.research-activity-content #research-activity-public .library-item-navigation + .library-list-pagination { border-top: 0; margin-top: 10px; padding-top: 0; }
 #contents.research-activity-content #research-activity-public .library-list-navigation--top { margin: 0 0 12px 2px; padding: 0 0 12px; border: 0; border-bottom: 1px solid #e4dbcf; }
 #contents.research-activity-content #research-activity-public .library-list-navigation--bottom { margin: 12px 0 0 2px; padding: 12px 0 0; border: 0; border-top: 1px solid #e4dbcf; }
 #contents.research-activity-content #research-activity-public .library-list-pagination--bottom { margin: 8px 0 16px 2px; padding: 0; border: 0; }
@@ -3174,6 +3174,8 @@ div#work_02 {}
 #contents.research-activity-content #research-activity-public .library-pagination[hidden] { display: none; }
 #contents.research-activity-content #research-activity-public .library-list-pagination button { width: auto; min-width: 28px; min-height: 28px; padding: 2px 6px; border: 1px solid #d9cfc0; border-radius: 4px; background: #fffdf8; text-align: center; font-size: 15px; }
 #contents.research-activity-content #research-activity-public .library-item-navigation button { min-width: 32px; min-height: 32px; padding: 3px 7px; font-size: 13px; }
+#contents.research-activity-content #research-activity-public .library-list-pagination button { font-size: 13px; font-weight: 700; }
+#contents.research-activity-content #research-activity-public .library-item-navigation button { font-size: 14px; }
 #contents.research-activity-content #research-activity-public .library-pagination button:enabled:hover { border-color: #9a6c58; }
 #contents.research-activity-content #research-activity-public .library-pagination button[aria-current="page"] { padding-inline: 3px; font-size: 13px; border-color: #76503f; color: #fff; background: #76503f; }
 #contents.research-activity-content #research-activity-public .library-pagination button:disabled { color: #c5bbb2; cursor: default; }
@@ -3183,6 +3185,7 @@ body.research-activity-page[data-activity-field="옥샘서재"] .sub_nav.work-ac
 body.research-activity-page[data-activity-field="옥샘서재"] .sub_nav.work-activity-field-nav li a.checked { font-size: 19px; }
 body.research-activity-page[data-activity-field="옥샘서재"] #work_library .text_t { font-size: 21px; font-weight: 700; }
 body.research-activity-page[data-activity-field="옥샘서재"] h3.sub_title.research-activity-public-heading { font-size: 26px; font-weight: 700; }
+body.research-activity-page[data-activity-field="옥샘서재"] h3.sub_title.research-activity-public-heading { text-align: center; }
 body.research-activity-page[data-activity-field="옥샘서재"] #research-activity-public .research-activity-public__list-panel button { font-size: 19px; font-weight: 700; }
 body.research-activity-page[data-activity-field="옥샘서재"] #research-activity-public .research-activity-public__text h4 { font-size: 23px; font-weight: 700; }
 body.research-activity-page[data-activity-field="옥샘서재"] #research-activity-public .research-activity-public__text p { font-size: 18px; font-weight: 700; }
