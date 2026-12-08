@@ -3154,7 +3154,7 @@ div#work_02 {}
 .library-pagination p { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: baseline; margin: 0 0 10px; color: #625d59; font-size: 18px; font-weight: 700; }
 .library-pagination__label { justify-self: end; margin-inline-end: 8px; color: #846a5a; font-size: 13px; }
 .library-pagination__count { grid-column: 2; text-align: center; }
-.library-pagination__total { font-size: 14px; }
+.library-pagination__total { font-size: 17px; }
 .library-pagination__buttons { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
 #library-pagination-pages { display: grid; grid-template-columns: repeat(3, 36px); }
 #contents.research-activity-content #research-activity-public #library-pagination-pages button[hidden] { display: block; visibility: hidden; }
