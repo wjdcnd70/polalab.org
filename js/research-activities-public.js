@@ -158,10 +158,9 @@ if (error && !activities.length) {
             list.append(item);
         }
 
-        const 첫번호 = Math.max(1, Math.min(페이지 - 1, 페이지수 - 2));
         페이지버튼.forEach((버튼, 인덱스) => {
-            const 번호 = 첫번호 + 인덱스;
-            버튼.hidden = 번호 > 페이지수;
+            const 번호 = (페이지 + 페이지수 + 인덱스 - 2) % 페이지수 + 1;
+            버튼.hidden = 페이지수 === 2 && 인덱스 === (페이지 === 1 ? 0 : 2);
             버튼.dataset.page = String(번호);
             버튼.textContent = 번호 === 페이지 ? `${번호} / ${페이지수}` : String(번호);
             버튼.setAttribute("aria-label", 번호 === 페이지 ? `전체 ${페이지수} 페이지 중 ${번호} 페이지` : `${번호} 페이지`);
