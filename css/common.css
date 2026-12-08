@@ -3186,8 +3186,8 @@ body.research-activity-page[data-activity-field="옥샘서재"] #research-activi
 body.research-activity-page[data-activity-field="옥샘서재"] #research-activity-public .research-activity-public__text p { font-size: 18px; font-weight: 700; }
 body.research-activity-page[data-activity-field="옥샘서재"] #research-activity-public .research-activity-public__source-link { font-size: 16px; font-weight: 700; }
 body.research-activity-page[data-activity-field="옥샘서재"] #research-activity-public .research-activity-public__pdf-tools a { font-size: 15px; font-weight: 700; }
-body.research-activity-page[data-activity-field="옥샘서재"] #contents.research-activity-content #research-activity-public .library-list-pagination button { font-size: 15px; font-weight: 700; }
-body.research-activity-page[data-activity-field="옥샘서재"] #contents.research-activity-content #research-activity-public .library-list-pagination button[aria-current="page"] { font-size: 15px; }
+body.research-activity-page[data-activity-field="옥샘서재"] #contents.research-activity-content #research-activity-public .library-list-pagination button { font-size: 13px; font-weight: 700; }
+body.research-activity-page[data-activity-field="옥샘서재"] #contents.research-activity-content #research-activity-public .library-list-pagination button[aria-current="page"] { font-size: 13px; }
 body.research-activity-page[data-activity-field="옥샘서재"] #research-activity-public .library-item-navigation button { font-size: 14px; }
 body.research-activity-page[data-activity-field="옥샘서재"] #research-activity-public #library-item-current { font-size: 14px; }
 @media (max-width: 760px) {
