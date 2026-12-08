@@ -111,11 +111,7 @@ if (error && !activities.length) {
     const 페이지이동목록 = Array.from(browser.querySelectorAll(".library-list-pagination"));
     const 페이지크기 = 페이지이동목록.length ? 10 : activities.length;
     const 페이지수 = Math.ceil(activities.length / 페이지크기);
-    const 글이동 = document.querySelector("#library-item-navigation");
-    const 현재글안내 = 글이동?.querySelector("#library-item-current");
-    const 전체글안내 = 글이동?.querySelector("#library-item-total");
-    const 위버튼 = 글이동?.querySelector("#library-item-previous");
-    const 아래버튼 = 글이동?.querySelector("#library-item-next");
+    const 글이동목록 = Array.from(browser.querySelectorAll(".library-list-navigation"));
     let 현재페이지 = 1;
     let 현재글 = 0;
 
@@ -145,8 +141,10 @@ if (error && !activities.length) {
             button.setAttribute("aria-pressed", "false");
             button.addEventListener("click", () => {
                 현재글 = 시작 + 인덱스;
-                if (글이동) {
-                    현재글안내.textContent = String(현재글 + 1);
+                if (글이동목록.length) {
+                    for (const 이동도구 of 글이동목록) {
+                        이동도구.querySelector(".library-item-current").textContent = String(현재글 + 1);
+                    }
                 }
                 renderActivity(activity, button);
             });
@@ -198,11 +196,13 @@ if (error && !activities.length) {
         }
     }
 
-    if (글이동) {
-        전체글안내.textContent = String(activities.length);
-        위버튼.addEventListener("click", () => 글이동하기(현재글 - 1));
-        아래버튼.addEventListener("click", () => 글이동하기(현재글 + 1));
-        글이동.hidden = false;
+    if (글이동목록.length) {
+        for (const 이동도구 of 글이동목록) {
+            이동도구.querySelector(".library-item-total").textContent = String(activities.length);
+            이동도구.querySelector(".library-item-previous").addEventListener("click", () => 글이동하기(현재글 - 1));
+            이동도구.querySelector(".library-item-next").addEventListener("click", () => 글이동하기(현재글 + 1));
+            이동도구.hidden = false;
+        }
     }
 
     목록표시(1);
