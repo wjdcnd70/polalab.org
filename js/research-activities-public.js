@@ -117,15 +117,31 @@ if (error && !activities.length) {
     const 번호목록 = 페이지이동?.querySelector("#library-pagination-pages");
     const 이전버튼 = 페이지이동?.querySelector("#library-pagination-previous");
     const 다음버튼 = 페이지이동?.querySelector("#library-pagination-next");
+    const 글이동 = document.querySelector("#library-item-navigation");
+    const 현재글안내 = 글이동?.querySelector("#library-item-current");
+    const 전체글안내 = 글이동?.querySelector("#library-item-total");
+    const 위버튼 = 글이동?.querySelector("#library-item-previous");
+    const 아래버튼 = 글이동?.querySelector("#library-item-next");
     let 현재페이지 = 1;
+    let 현재글 = 0;
 
-    function 목록표시(페이지) {
+    function 글이동하기(번호) {
+        if (번호 < 0 || 번호 >= activities.length) return;
+        const 페이지 = Math.floor(번호 / 페이지크기) + 1;
+        if (페이지 !== 현재페이지) {
+            목록표시(페이지, 번호);
+        } else {
+            list.children[번호 % 페이지크기]?.querySelector("button")?.click();
+        }
+    }
+
+    function 목록표시(페이지, 선택할글 = (페이지 - 1) * 페이지크기) {
         if (페이지 < 1 || 페이지 > 페이지수) return;
         현재페이지 = 페이지;
         const 시작 = (페이지 - 1) * 페이지크기;
         list.replaceChildren();
 
-        for (const activity of activities.slice(시작, 시작 + 페이지크기)) {
+        for (const [인덱스, activity] of activities.slice(시작, 시작 + 페이지크기).entries()) {
             const item = document.createElement("li");
             const button = document.createElement("button");
             button.type = "button";
@@ -133,7 +149,15 @@ if (error && !activities.length) {
             button.title = activity.title;
             button.setAttribute("aria-label", activity.title);
             button.setAttribute("aria-pressed", "false");
-            button.addEventListener("click", () => renderActivity(activity, button));
+            button.addEventListener("click", () => {
+                현재글 = 시작 + 인덱스;
+                if (글이동) {
+                    현재글안내.textContent = String(현재글 + 1);
+                    위버튼.disabled = 현재글 === 0;
+                    아래버튼.disabled = 현재글 === activities.length - 1;
+                }
+                renderActivity(activity, button);
+            });
             item.append(button);
             list.append(item);
         }
@@ -156,7 +180,7 @@ if (error && !activities.length) {
             이전버튼.disabled = 페이지 === 1;
             다음버튼.disabled = 페이지 === 페이지수;
         }
-        list.querySelector("button")?.click();
+        list.children[선택할글 - 시작]?.querySelector("button")?.click();
     }
 
     if (페이지이동 && 페이지수 > 1) {
@@ -175,6 +199,13 @@ if (error && !activities.length) {
         }
         총페이지안내.textContent = String(페이지수);
         페이지이동.hidden = false;
+    }
+
+    if (글이동) {
+        전체글안내.textContent = String(activities.length);
+        위버튼.addEventListener("click", () => 글이동하기(현재글 - 1));
+        아래버튼.addEventListener("click", () => 글이동하기(현재글 + 1));
+        글이동.hidden = false;
     }
 
     목록표시(1);
