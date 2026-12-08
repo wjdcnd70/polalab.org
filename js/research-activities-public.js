@@ -108,18 +108,51 @@ if (error && !activities.length) {
 } else {
     status.hidden = true;
     browser.hidden = false;
-    for (const activity of activities) {
-        const item = document.createElement("li");
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = activity.title;
-        button.title = activity.title;
-        button.setAttribute("aria-label", activity.title);
-        button.setAttribute("aria-pressed", "false");
-        button.addEventListener("click", () => renderActivity(activity, button));
-        item.append(button);
-        list.append(item);
+    const 페이지이동 = document.querySelector("#library-pagination");
+    const 페이지크기 = 페이지이동 ? 20 : activities.length;
+    const 페이지버튼 = [];
+
+    function 목록표시(페이지) {
+        const 시작 = (페이지 - 1) * 페이지크기;
+        list.replaceChildren();
+
+        for (const activity of activities.slice(시작, 시작 + 페이지크기)) {
+            const item = document.createElement("li");
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = activity.title;
+            button.title = activity.title;
+            button.setAttribute("aria-label", activity.title);
+            button.setAttribute("aria-pressed", "false");
+            button.addEventListener("click", () => renderActivity(activity, button));
+            item.append(button);
+            list.append(item);
+        }
+
+        페이지버튼.forEach((버튼, 인덱스) => {
+            if (인덱스 + 1 === 페이지) {
+                버튼.setAttribute("aria-current", "page");
+            } else {
+                버튼.removeAttribute("aria-current");
+            }
+        });
+        list.querySelector("button")?.click();
     }
-    const firstButton = list.querySelector("button");
-    if (firstButton) firstButton.click();
+
+    if (페이지이동 && activities.length > 페이지크기) {
+        const 페이지수 = Math.ceil(activities.length / 페이지크기);
+        for (let 페이지 = 1; 페이지 <= 페이지수; 페이지++) {
+            const 버튼 = document.createElement("button");
+            버튼.type = "button";
+            버튼.textContent = String(페이지);
+            버튼.setAttribute("aria-label", `${페이지} 페이지`);
+            버튼.setAttribute("aria-controls", list.id);
+            버튼.addEventListener("click", () => 목록표시(페이지));
+            페이지버튼.push(버튼);
+            페이지이동.append(버튼);
+        }
+        페이지이동.hidden = false;
+    }
+
+    목록표시(1);
 }
