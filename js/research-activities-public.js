@@ -157,7 +157,17 @@ if (error && !activities.length) {
                 const 번호 = (페이지 + 페이지수 + 인덱스 - 2) % 페이지수 + 1;
                 버튼.hidden = 페이지수 === 2 && 인덱스 === (페이지 === 1 ? 0 : 2);
                 버튼.dataset.page = String(번호);
-                버튼.textContent = 번호 === 페이지 ? `${번호} / ${페이지수}` : String(번호);
+                if (번호 === 페이지) {
+                    const 현재페이지표시 = document.createElement("span");
+                    현재페이지표시.className = "library-pagination__current-page";
+                    현재페이지표시.textContent = String(번호);
+                    const 전체페이지표시 = document.createElement("span");
+                    전체페이지표시.className = "library-pagination__total-pages";
+                    전체페이지표시.textContent = String(페이지수);
+                    버튼.replaceChildren(현재페이지표시, document.createTextNode(" / "), 전체페이지표시);
+                } else {
+                    버튼.textContent = String(번호);
+                }
                 버튼.setAttribute("aria-label", 번호 === 페이지 ? `전체 ${페이지수} 페이지 중 ${번호} 페이지` : `${번호} 페이지`);
                 if (번호 === 페이지) {
                     버튼.setAttribute("aria-current", "page");
