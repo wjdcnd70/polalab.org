@@ -218,7 +218,14 @@
         <div class="research-activity-public" id="research-activity-public" hidden>
             <aside class="research-activity-public__list-panel" aria-label="옥샘서재 목록">
                 <ul id="research-activity-public-list"></ul>
-                <nav id="library-pagination" class="library-pagination" aria-label="옥샘서재 목록 페이지" hidden></nav>
+                <nav id="library-pagination" class="library-pagination" aria-label="옥샘서재 목록 페이지 이동" hidden>
+                    <p id="library-pagination-status" role="status"></p>
+                    <div class="library-pagination__buttons">
+                        <button type="button" id="library-pagination-previous" aria-controls="research-activity-public-list">이전</button>
+                        <div id="library-pagination-pages" class="library-pagination__buttons"></div>
+                        <button type="button" id="library-pagination-next" aria-controls="research-activity-public-list">다음</button>
+                    </div>
+                </nav>
             </aside>
             <div class="research-activity-public__detail" id="research-activity-public-detail" hidden>
                 <div class="research-activity-public__main">

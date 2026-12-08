@@ -110,9 +110,17 @@ if (error && !activities.length) {
     browser.hidden = false;
     const 페이지이동 = document.querySelector("#library-pagination");
     const 페이지크기 = 페이지이동 ? 20 : activities.length;
+    const 페이지수 = Math.ceil(activities.length / 페이지크기);
     const 페이지버튼 = [];
+    const 페이지안내 = 페이지이동?.querySelector("#library-pagination-status");
+    const 번호목록 = 페이지이동?.querySelector("#library-pagination-pages");
+    const 이전버튼 = 페이지이동?.querySelector("#library-pagination-previous");
+    const 다음버튼 = 페이지이동?.querySelector("#library-pagination-next");
+    let 현재페이지 = 1;
 
     function 목록표시(페이지) {
+        if (페이지 < 1 || 페이지 > 페이지수) return;
+        현재페이지 = 페이지;
         const 시작 = (페이지 - 1) * 페이지크기;
         list.replaceChildren();
 
@@ -136,11 +144,17 @@ if (error && !activities.length) {
                 버튼.removeAttribute("aria-current");
             }
         });
+        if (페이지이동 && 페이지수 > 1) {
+            페이지안내.textContent = `목록 페이지 ${페이지} / ${페이지수}`;
+            이전버튼.disabled = 페이지 === 1;
+            다음버튼.disabled = 페이지 === 페이지수;
+        }
         list.querySelector("button")?.click();
     }
 
-    if (페이지이동 && activities.length > 페이지크기) {
-        const 페이지수 = Math.ceil(activities.length / 페이지크기);
+    if (페이지이동 && 페이지수 > 1) {
+        이전버튼.addEventListener("click", () => 목록표시(현재페이지 - 1));
+        다음버튼.addEventListener("click", () => 목록표시(현재페이지 + 1));
         for (let 페이지 = 1; 페이지 <= 페이지수; 페이지++) {
             const 버튼 = document.createElement("button");
             버튼.type = "button";
@@ -149,7 +163,7 @@ if (error && !activities.length) {
             버튼.setAttribute("aria-controls", list.id);
             버튼.addEventListener("click", () => 목록표시(페이지));
             페이지버튼.push(버튼);
-            페이지이동.append(버튼);
+            번호목록.append(버튼);
         }
         페이지이동.hidden = false;
     }
