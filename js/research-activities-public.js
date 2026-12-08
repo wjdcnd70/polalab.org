@@ -108,13 +108,9 @@ if (error && !activities.length) {
 } else {
     status.hidden = true;
     browser.hidden = false;
-    const 페이지이동 = document.querySelector("#library-pagination");
-    const 페이지크기 = 페이지이동 ? 10 : activities.length;
+    const 페이지이동목록 = Array.from(browser.querySelectorAll(".library-list-pagination"));
+    const 페이지크기 = 페이지이동목록.length ? 10 : activities.length;
     const 페이지수 = Math.ceil(activities.length / 페이지크기);
-    const 페이지버튼 = [];
-    const 번호목록 = 페이지이동?.querySelector("#library-pagination-pages");
-    const 이전버튼 = 페이지이동?.querySelector("#library-pagination-previous");
-    const 다음버튼 = 페이지이동?.querySelector("#library-pagination-next");
     const 글이동 = document.querySelector("#library-item-navigation");
     const 현재글안내 = 글이동?.querySelector("#library-item-current");
     const 전체글안내 = 글이동?.querySelector("#library-item-total");
@@ -158,18 +154,20 @@ if (error && !activities.length) {
             list.append(item);
         }
 
-        페이지버튼.forEach((버튼, 인덱스) => {
-            const 번호 = (페이지 + 페이지수 + 인덱스 - 2) % 페이지수 + 1;
-            버튼.hidden = 페이지수 === 2 && 인덱스 === (페이지 === 1 ? 0 : 2);
-            버튼.dataset.page = String(번호);
-            버튼.textContent = 번호 === 페이지 ? `${번호} / ${페이지수}` : String(번호);
-            버튼.setAttribute("aria-label", 번호 === 페이지 ? `전체 ${페이지수} 페이지 중 ${번호} 페이지` : `${번호} 페이지`);
-            if (번호 === 페이지) {
-                버튼.setAttribute("aria-current", "page");
-            } else {
-                버튼.removeAttribute("aria-current");
-            }
-        });
+        for (const 이동도구 of 페이지이동목록) {
+            이동도구.querySelectorAll(".library-pagination__page").forEach((버튼, 인덱스) => {
+                const 번호 = (페이지 + 페이지수 + 인덱스 - 2) % 페이지수 + 1;
+                버튼.hidden = 페이지수 === 2 && 인덱스 === (페이지 === 1 ? 0 : 2);
+                버튼.dataset.page = String(번호);
+                버튼.textContent = 번호 === 페이지 ? `${번호} / ${페이지수}` : String(번호);
+                버튼.setAttribute("aria-label", 번호 === 페이지 ? `전체 ${페이지수} 페이지 중 ${번호} 페이지` : `${번호} 페이지`);
+                if (번호 === 페이지) {
+                    버튼.setAttribute("aria-current", "page");
+                } else {
+                    버튼.removeAttribute("aria-current");
+                }
+            });
+        }
         list.children[선택할글 - 시작]?.querySelector("button")?.click();
     }
 
@@ -180,21 +178,24 @@ if (error && !activities.length) {
         목록표시(페이지, 선택할글);
     }
 
-    if (페이지이동 && 페이지수 > 1) {
-        이전버튼.addEventListener("click", () => 페이지이동하기((현재페이지 + 페이지수 - 2) % 페이지수 + 1));
-        다음버튼.addEventListener("click", () => 페이지이동하기(현재페이지 % 페이지수 + 1));
-        for (let 자리 = 0; 자리 < 3; 자리++) {
-            const 버튼 = document.createElement("button");
-            버튼.type = "button";
-            버튼.setAttribute("aria-controls", list.id);
-            버튼.addEventListener("click", () => {
-                페이지이동하기(Number(버튼.dataset.page));
-                번호목록.querySelector('[aria-current="page"]')?.focus({ preventScroll: true });
-            });
-            페이지버튼.push(버튼);
-            번호목록.append(버튼);
+    if (페이지수 > 1) {
+        for (const 이동도구 of 페이지이동목록) {
+            const 번호목록 = 이동도구.querySelector(".library-pagination__pages");
+            이동도구.querySelector('[data-page-action="previous"]')?.addEventListener("click", () => 페이지이동하기((현재페이지 + 페이지수 - 2) % 페이지수 + 1));
+            이동도구.querySelector('[data-page-action="next"]')?.addEventListener("click", () => 페이지이동하기(현재페이지 % 페이지수 + 1));
+            for (let 자리 = 0; 자리 < 3; 자리++) {
+                const 버튼 = document.createElement("button");
+                버튼.type = "button";
+                버튼.className = "library-pagination__page";
+                버튼.setAttribute("aria-controls", list.id);
+                버튼.addEventListener("click", () => {
+                    페이지이동하기(Number(버튼.dataset.page));
+                    번호목록.querySelector('[aria-current="page"]')?.focus({ preventScroll: true });
+                });
+                번호목록.append(버튼);
+            }
+            이동도구.hidden = false;
         }
-        페이지이동.hidden = false;
     }
 
     if (글이동) {

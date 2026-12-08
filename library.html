@@ -217,18 +217,25 @@
         <p id="research-activity-public-status" class="research-activity-public__status" role="status" aria-live="polite">옥샘서재 목록을 불러오고 있습니다.</p>
         <div class="research-activity-public" id="research-activity-public" hidden>
             <aside class="research-activity-public__list-panel" aria-label="옥샘서재 목록">
+                <nav id="library-pagination-top" class="library-pagination library-list-pagination library-pagination--top" aria-label="옥샘서재 목록 페이지 이동 위" hidden>
+                    <div class="library-pagination__buttons">
+                        <button type="button" id="library-pagination-previous-top" data-page-action="previous" aria-controls="research-activity-public-list">이전</button>
+                        <div class="library-pagination__buttons library-pagination__pages"></div>
+                        <button type="button" id="library-pagination-next-top" data-page-action="next" aria-controls="research-activity-public-list">다음</button>
+                    </div>
+                </nav>
                 <ul id="research-activity-public-list"></ul>
+                <nav id="library-pagination" class="library-pagination library-list-pagination library-pagination--bottom" aria-label="옥샘서재 목록 페이지 이동 아래" hidden>
+                    <div class="library-pagination__buttons">
+                        <button type="button" id="library-pagination-previous" data-page-action="previous" aria-controls="research-activity-public-list">이전</button>
+                        <div class="library-pagination__buttons library-pagination__pages"></div>
+                        <button type="button" id="library-pagination-next" data-page-action="next" aria-controls="research-activity-public-list">다음</button>
+                    </div>
+                </nav>
                 <nav id="library-item-navigation" class="library-pagination library-item-navigation" aria-label="옥샘서재 글 이동" hidden>
                     <button type="button" id="library-item-previous" aria-label="위 글" aria-controls="research-activity-public-detail"><span aria-hidden="true">▲</span></button>
                     <div class="library-item-navigation__position" role="status"><span class="library-pagination__label">목록</span><span id="library-item-current"></span> / <span id="library-item-total" class="library-pagination__total"></span></div>
                     <button type="button" id="library-item-next" aria-label="아래 글" aria-controls="research-activity-public-detail"><span aria-hidden="true">▼</span></button>
-                </nav>
-                <nav id="library-pagination" class="library-pagination" aria-label="옥샘서재 목록 페이지 이동" hidden>
-                    <div class="library-pagination__buttons">
-                        <button type="button" id="library-pagination-previous" aria-controls="research-activity-public-list">이전</button>
-                        <div id="library-pagination-pages" class="library-pagination__buttons"></div>
-                        <button type="button" id="library-pagination-next" aria-controls="research-activity-public-list">다음</button>
-                    </div>
                 </nav>
             </aside>
             <div class="research-activity-public__detail" id="research-activity-public-detail" hidden>
