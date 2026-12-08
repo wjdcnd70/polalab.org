@@ -109,7 +109,7 @@ if (error && !activities.length) {
     status.hidden = true;
     browser.hidden = false;
     const 페이지이동 = document.querySelector("#library-pagination");
-    const 페이지크기 = 페이지이동 ? 20 : activities.length;
+    const 페이지크기 = 페이지이동 ? 10 : activities.length;
     const 페이지수 = Math.ceil(activities.length / 페이지크기);
     const 페이지버튼 = [];
     const 페이지안내 = 페이지이동?.querySelector("#library-pagination-status");
@@ -137,8 +137,14 @@ if (error && !activities.length) {
             list.append(item);
         }
 
+        const 첫번호 = Math.max(1, Math.min(페이지 - 1, 페이지수 - 2));
         페이지버튼.forEach((버튼, 인덱스) => {
-            if (인덱스 + 1 === 페이지) {
+            const 번호 = 첫번호 + 인덱스;
+            버튼.hidden = 번호 > 페이지수;
+            버튼.dataset.page = String(번호);
+            버튼.textContent = String(번호);
+            버튼.setAttribute("aria-label", `${번호} 페이지`);
+            if (번호 === 페이지) {
                 버튼.setAttribute("aria-current", "page");
             } else {
                 버튼.removeAttribute("aria-current");
@@ -155,13 +161,14 @@ if (error && !activities.length) {
     if (페이지이동 && 페이지수 > 1) {
         이전버튼.addEventListener("click", () => 목록표시(현재페이지 - 1));
         다음버튼.addEventListener("click", () => 목록표시(현재페이지 + 1));
-        for (let 페이지 = 1; 페이지 <= 페이지수; 페이지++) {
+        for (let 자리 = 0; 자리 < 3; 자리++) {
             const 버튼 = document.createElement("button");
             버튼.type = "button";
-            버튼.textContent = String(페이지);
-            버튼.setAttribute("aria-label", `${페이지} 페이지`);
             버튼.setAttribute("aria-controls", list.id);
-            버튼.addEventListener("click", () => 목록표시(페이지));
+            버튼.addEventListener("click", () => {
+                목록표시(Number(버튼.dataset.page));
+                번호목록.querySelector('[aria-current="page"]')?.focus();
+            });
             페이지버튼.push(버튼);
             번호목록.append(버튼);
         }
