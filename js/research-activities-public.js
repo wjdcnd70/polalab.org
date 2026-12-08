@@ -125,8 +125,8 @@ if (error && !activities.length) {
     let 현재페이지 = 1;
     let 현재글 = 0;
 
-    function 글이동하기(번호) {
-        if (번호 < 0 || 번호 >= activities.length) return;
+    function 글이동하기(이동할번호) {
+        const 번호 = (이동할번호 + activities.length) % activities.length;
         const 페이지 = Math.floor(번호 / 페이지크기) + 1;
         if (페이지 !== 현재페이지) {
             목록표시(페이지, 번호);
@@ -153,8 +153,6 @@ if (error && !activities.length) {
                 현재글 = 시작 + 인덱스;
                 if (글이동) {
                     현재글안내.textContent = String(현재글 + 1);
-                    위버튼.disabled = 현재글 === 0;
-                    아래버튼.disabled = 현재글 === activities.length - 1;
                 }
                 renderActivity(activity, button);
             });
