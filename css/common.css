@@ -3154,6 +3154,6 @@ div#work_02 {}
 .library-pagination__buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 #contents.research-activity-content #research-activity-public .library-pagination[hidden] { display: none; }
 #contents.research-activity-content #research-activity-public .library-pagination button { width: auto; min-width: 36px; min-height: 36px; padding: 4px 9px; border: 1px solid #d9cfc0; border-radius: 4px; background: #fffdf8; text-align: center; font-size: 15px; }
-#contents.research-activity-content #research-activity-public .library-pagination button:enabled:hover { border-color: #9a6c58; }
+#contents.research-activity-content #research-activity-public .library-pagination button:hover { border-color: #9a6c58; }
 #contents.research-activity-content #research-activity-public .library-pagination button[aria-current="page"] { border-color: #76503f; color: #fff; background: #76503f; }
-#contents.research-activity-content #research-activity-public .library-pagination button:disabled { border-color: #e4dbcf; color: #a99c93; background: #f7f2eb; cursor: default; }
+#contents.research-activity-content #research-activity-public .library-pagination button:disabled { border-color: #e4dbcf; color: #80766f; background: #f7f2eb; cursor: default; }
