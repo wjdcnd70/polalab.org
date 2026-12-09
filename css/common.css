@@ -1096,7 +1096,16 @@ body.press-news-page .press-news-browser iframe { display: block; box-sizing: bo
 }
 
 @media (min-width: 601px) and (max-width: 1199px) {
-    body.greeting-page .greeting-horizontal-scroll { width: 100%; overflow-x: auto; }
+    html.greeting-page { overflow-x: auto; }
+    body.greeting-page { width: 1200px; min-width: 1200px; max-width: none; margin: 0; overflow: visible; }
+    #company .greeting { width: 1200px; }
+    #company .greeting .ceo p,
+    #company .greeting .ceo span { width: 619px; }
+}
+
+@media (min-width: 1200px) and (max-width: 1239px) {
+    html.greeting-page { overflow-x: auto; }
+    body.greeting-page { overflow: visible; }
 }
 
 .philosophy { width: 1200px; margin:80px auto 120px; text-align: center; }
