@@ -6,8 +6,9 @@ export const supabaseEnvironments = {
         anonKey: "sb_publishable_yBItJylKMMXEn21QhKke2Q_cc-TQbn0"
     },
     production: {
-        url: "",
-        anonKey: ""
+        // 브랜치를 운영으로 승격할 때 기존 DB 연결을 유지합니다.
+        url: "https://bmedooeruupmkmcidxjq.supabase.co",
+        anonKey: "sb_publishable_yBItJylKMMXEn21QhKke2Q_cc-TQbn0"
     }
 };
 
