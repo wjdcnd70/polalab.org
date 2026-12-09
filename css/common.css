@@ -222,7 +222,7 @@ body.research-activity-page { min-width: 0; }
 .sub_nav.work-activity-field-nav li { display: block; flex: 1 1 0; text-align: center; }
 .sub_nav.work-activity-field-nav li a { display: block; padding: 14px 12px; line-height: 1.4; white-space: nowrap; }
 
-@media all and (max-width:1680px){
+@media all and (max-width:1480px){
 .sub_nav { display: none }
 }
 @media (max-width: 760px) { .sub_nav.work-activity-field-nav { width: calc(100% - 32px); margin-bottom: 20px; } .sub_nav.work-activity-field-nav ul { gap: 4px; } .sub_nav.work-activity-field-nav li a { padding: 12px 4px; font-size: 15px; } }
