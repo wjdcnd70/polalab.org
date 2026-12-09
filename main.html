@@ -351,10 +351,7 @@
                                 if (diffX < 5 && diffY < 5) {
                                     var popupId = $(this).attr('data-id'); // 클릭한 사람의 ID 가져오기
                                     if (popupId) {
-                                        window.location.href = 'member.html?popup=' + popupId;
-                                    }
-                                    else {
-                                        window.location.href = 'member.html';
+                                        window.dispatchEvent(new CustomEvent('member-profile-open', { detail: { memberId: popupId } }));
                                     }
                                 }
                             });
