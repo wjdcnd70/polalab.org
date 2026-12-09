@@ -1108,11 +1108,15 @@ body.press-news-page .press-news-browser iframe { display: block; box-sizing: bo
 }
 
 @media (min-width: 601px) and (max-width: 1199px) {
+    html.landing-page { overflow-x: auto; }
+    body.landing-page { width: 1200px; min-width: 1200px; max-width: none; margin: 0; overflow: visible; }
     html.intro-content-page { overflow-x: auto; }
     body.intro-content-page { width: 1200px; min-width: 1200px; max-width: none; margin: 0; overflow: visible; }
 }
 
 @media (min-width: 1200px) and (max-width: 1239px) {
+    html.landing-page { overflow-x: auto; }
+    body.landing-page { overflow: visible; }
     html.intro-content-page { overflow-x: auto; }
     body.intro-content-page { overflow: visible; }
 }
