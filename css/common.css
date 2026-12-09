@@ -202,6 +202,7 @@ body.research-activity-page { min-width: 0; }
     body.landing-page #contents { width: 1200px; min-width: 1200px; max-width: 1200px; margin-left: auto; margin-right: auto; }
     body.landing-page #work_01 .work_img_r:after,
     body.landing-page #work_03 .work_img_r:after { width: 640px; }
+    body.landing-page #contents .work_info h2:after { width: 907.625px; }
     body.intro-content-page h1.sub_title,
     body.intro-content-page h3.sub_title { width: 1200px; max-width: 1200px; margin-left: auto; margin-right: auto; }
     body.intro-content-page #contents { width: 1200px; min-width: 1200px; max-width: 1200px; margin-left: auto; margin-right: auto; }
