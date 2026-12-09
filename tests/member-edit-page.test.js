@@ -298,7 +298,8 @@ test("editor checks account permissions and uses the protected members update fl
 });
 
 test("magic links return directly to the homepage management page", () => {
-    assert.match(editorScript, /emailRedirectTo: `\$\{window\.location\.origin\}\/member-edit\.html`/);
+    assert.match(editorScript, /const PRODUCTION_SITE_ORIGIN = "https:\/\/polalab-org\.pages\.dev"/);
+    assert.match(editorScript, /emailRedirectTo: `\$\{PRODUCTION_SITE_ORIGIN\}\/member-edit\.html`/);
     assert.doesNotMatch(editorScript, /polalabMemberEditAfterLogin/);
     assert.doesNotMatch(memberCallback, /polalabMemberEditAfterLogin/);
     assert.match(memberCallback, /event\.key === ORDER_CHANGE_SIGNAL_KEY/);

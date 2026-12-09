@@ -2,6 +2,7 @@ import { supabase } from "./supabase-client.js";
 
 const DEFAULT_MEMBER_PHOTO = "/images/default-member.svg";
 const DEFAULT_RESEARCH_ACTIVITY_ATTACHMENT_URL = "/output/pdf/research-activity-default.pdf";
+const PRODUCTION_SITE_ORIGIN = "https://polalab-org.pages.dev";
 const status = document.querySelector("#member-edit-status");
 const loginForm = document.querySelector("#member-edit-login");
 const loginNotice = document.querySelector("#member-edit-login-notice");
@@ -1028,7 +1029,7 @@ loginForm.addEventListener("submit", async event => {
     try {
         const { error } = await supabase.auth.signInWithOtp({
             email: loginForm.elements.email.value.trim(),
-            options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/member-edit.html` }
+            options: { shouldCreateUser: false, emailRedirectTo: `${PRODUCTION_SITE_ORIGIN}/member-edit.html` }
         });
         if (error) throw error;
         const notice = "메일함을 확인해 주세요. 로그인 링크를 보냈습니다. 스팸함도 확인해 보세요.";
@@ -1150,7 +1151,7 @@ profileForm.addEventListener("submit", async event => {
         } else if (!access.is_admin && emailChanged) {
             const { error: emailError } = await supabase.auth.updateUser(
                 { email },
-                { emailRedirectTo: `${window.location.origin}/member-edit.html` }
+                { emailRedirectTo: `${PRODUCTION_SITE_ORIGIN}/member-edit.html` }
             );
             if (emailError) throw new Error(`프로필은 저장했지만 이메일 변경 요청에 실패했습니다: ${emailError.message}`);
             accountNotice = " 새 이메일 주소로 확인 메일을 보냈습니다. 메일 확인 후 변경이 완료됩니다.";
