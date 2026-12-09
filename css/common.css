@@ -1083,10 +1083,10 @@ body.press-news-page .press-news-browser iframe { display: block; box-sizing: bo
 #company h3 { font-family: 'Arita-buri-SemiBold'; font-size: 42px; vertical-align: middle; margin:0 auto; padding: 50px 0;  letter-spacing: -0.03em; }
 #company h3 img { margin:40px auto;}
 
-#company .greeting { display: block; height: 600px; margin: auto; background-color: transparent; background-image: url(../images/img_member_ceo.png), linear-gradient(to right, transparent 4%, #eeeeee 4%, #eeeeee calc(50% + 822px), transparent calc(50% + 822px)); background-repeat: no-repeat;  background-position: calc(50% + 340px) 50%, left top;
+#company .greeting { display: block; height: 600px; margin: auto; background-color: transparent; background-image: url(../images/img_member_ceo.png), linear-gradient(to right, transparent max(32px, calc(50% - 568px)), #eeeeee max(32px, calc(50% - 568px)), #eeeeee calc(50% + 822px), transparent calc(50% + 822px)); background-repeat: no-repeat;  background-position: calc(50% + 340px) 50%, left top;
     background-size: auto, 100% 100%; font-size: 36px; padding: 30px 0}
 #company .greeting h3 { display:inline-block; font-size: 32px; color: #000; text-align: left;  border-bottom: #333 solid 1px; margin-bottom: 40px; padding: 30px 0   }
-#company .greeting .ceo { display: block; width: 1200px; box-sizing: border-box; padding-left: 32px; margin: auto; text-align: left;  color: #000; font-size: 14px;  }
+#company .greeting .ceo { display: block; width: 1200px; box-sizing: border-box; padding-left: 64px; margin: auto; text-align: left;  color: #000; font-size: 14px;  }
 #company .greeting .ceo p { display: block; width: 650px; color: #555; font-size: 16px; line-height: 1.6; }
 #company .greeting .ceo span { display: block; width: 650px; margin:40px 0 0 0; text-align: right; font-size: 16px; line-height: normal;  font-family: 'Arita-buri-SemiBold'; }
 #company .greeting .ceo span em { margin:0 0 0 20px; font-size: 26px; line-height: normal; font-weight:600; font-style:normal; letter-spacing: 0.35em;}
