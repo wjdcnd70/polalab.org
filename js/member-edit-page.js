@@ -678,7 +678,7 @@ function renderProfiles(selectedId = activeProfile?.id || getRememberedProfileId
     profileForm.hidden = false;
     setStatus(access.is_admin
         ? adminApiAvailable
-            ? "관리자 로그인됨 · 홈페이지 프로필과 기부금 활용실적을 관리할 수 있습니다."
+            ? "관리자 로그인됨 · 연구소 활동, 기부금 활용실적과 구성원 프로필을 관리할 수 있습니다."
             : `관리자 로그인됨 · 서버 API 확인 실패${adminApiError ? `: ${adminApiError}` : "."}`
         : "구성원 로그인됨 · 본인 프로필을 수정할 수 있습니다.");
 }
@@ -1026,10 +1026,9 @@ loginForm.addEventListener("submit", async event => {
     loginNotice.classList.remove("member-edit-login__notice--success");
     loginNotice.textContent = "로그인 링크를 보내고 있습니다.";
     try {
-        try { localStorage.setItem("polalabMemberEditAfterLogin", "true"); } catch { /* optional */ }
         const { error } = await supabase.auth.signInWithOtp({
             email: loginForm.elements.email.value.trim(),
-            options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/member.html` }
+            options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/member-edit.html` }
         });
         if (error) throw error;
         const notice = "메일함을 확인해 주세요. 로그인 링크를 보냈습니다. 스팸함도 확인해 보세요.";
@@ -1037,7 +1036,6 @@ loginForm.addEventListener("submit", async event => {
         loginNotice.textContent = notice;
         loginNotice.classList.add("member-edit-login__notice--success");
     } catch (error) {
-        try { localStorage.removeItem("polalabMemberEditAfterLogin"); } catch { /* optional */ }
         const rateLimited = error.status === 429
             || error.code === "over_email_send_rate_limit"
             || /email rate limit exceeded/i.test(error.message || "");

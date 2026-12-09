@@ -297,11 +297,10 @@ test("editor checks account permissions and uses the protected members update fl
     assert.match(editorCss, /#member-profile-move-up:disabled[^}]*background:\s*#d9d5d2/);
 });
 
-test("magic links return through the existing member callback then continue to the editor", () => {
-    assert.match(editorScript, /localStorage\.setItem\("polalabMemberEditAfterLogin", "true"\)/);
-    assert.match(editorScript, /emailRedirectTo: `\$\{window\.location\.origin\}\/member\.html`/);
-    assert.match(memberCallback, /localStorage\.getItem\("polalabMemberEditAfterLogin"\)/);
-    assert.match(memberCallback, /window\.location\.assign\("\/member-edit\.html"\)/);
+test("magic links return directly to the homepage management page", () => {
+    assert.match(editorScript, /emailRedirectTo: `\$\{window\.location\.origin\}\/member-edit\.html`/);
+    assert.doesNotMatch(editorScript, /polalabMemberEditAfterLogin/);
+    assert.doesNotMatch(memberCallback, /polalabMemberEditAfterLogin/);
     assert.match(memberCallback, /event\.key === ORDER_CHANGE_SIGNAL_KEY/);
 });
 

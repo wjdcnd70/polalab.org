@@ -164,26 +164,8 @@ async function loadProfiles() {
     });
 }
 
-async function returnToProfileManagerAfterLogin(session) {
-    if (!session?.user) return false;
-    try {
-        if (localStorage.getItem("polalabMemberEditAfterLogin") !== "true") return false;
-        localStorage.removeItem("polalabMemberEditAfterLogin");
-        window.location.assign("/member-edit.html");
-        return true;
-    } catch {
-        // A blocked local storage must not interrupt profile access.
-        return false;
-    }
-}
-
 if (supabase) {
-    const { data: { session } } = await supabase.auth.getSession();
-    const returningToManager = await returnToProfileManagerAfterLogin(session);
-    if (!returningToManager) await loadProfiles();
-    supabase.auth.onAuthStateChange((_event, nextSession) => {
-        queueMicrotask(() => returnToProfileManagerAfterLogin(nextSession));
-    });
+    await loadProfiles();
     window.addEventListener("storage", event => {
         if (event.key === ORDER_CHANGE_SIGNAL_KEY) void loadProfiles();
     });
