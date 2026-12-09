@@ -466,6 +466,7 @@ u-full-width, .u-full-height, [class*=ncss-] * { box-sizing: border-box;}
 
 /* 메인 맴버 */
 .member .bx-wrapper { box-sizing: content-box; padding-top: 8px; }
+.member .bx-wrapper .bx-viewport { box-sizing: content-box; margin-top: -8px; padding-top: 8px; }
 .member .bx-wrapper .bx-controls-direction .bx-prev { left: calc(var(--member-arrow-gap-position, 20%) - 39px); }
 .member .bx-wrapper .bx-controls-direction .bx-next { right: calc(var(--member-arrow-gap-position, 20%) - 41px); }
 .member .member_roll .member-placeholder { cursor: default; pointer-events: none; }
