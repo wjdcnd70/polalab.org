@@ -1095,6 +1095,11 @@ body.press-news-page .press-news-browser iframe { display: block; box-sizing: bo
     #company .greeting { background-position: calc(50% + 340px) 50%, left top; }
 }
 
+@media (min-width: 601px) and (max-width: 1199px) {
+    html.greeting-page { overflow-x: auto; }
+    body.greeting-page { overflow: visible; }
+}
+
 .philosophy { width: 1200px; margin:80px auto 120px; text-align: center; }
 .philosophy h3 span { color: #989898; font-size: 30px; font-weight: 100; font-family: SF Pro Display, Century Gothic, 'CenturyGothic', nanumSqure, 'KoPub Dotum', 나눔고딕, AppleSDGothicNeo, sans-serif; letter-spacing: 0; }
 .philosophy ul li { display: inline-block; background-color: #e4eaeb; width: 240px; text-align: center; padding: 70px 0; margin: 0 60px; border-radius: 90px; }
