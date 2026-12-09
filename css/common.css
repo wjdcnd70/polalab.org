@@ -198,6 +198,14 @@ html, body { margin: 0; height: 100%;}
 
 body { max-width: 1900px; margin: auto}
 body.research-activity-page { min-width: 0; }
+@media (min-width: 601px) {
+    body.intro-content-page h1.sub_title,
+    body.intro-content-page h3.sub_title { width: 1200px; max-width: 1200px; margin-left: auto; margin-right: auto; }
+    body.intro-content-page #contents { width: 1200px; min-width: 1200px; max-width: 1200px; margin-left: auto; margin-right: auto; }
+    body.intro-content-page .history,
+    body.intro-content-page .organization,
+    body.intro-content-page .ci { width: 1200px; max-width: 1200px; margin-left: auto; margin-right: auto; }
+}
 
 .sub_banner { min-width: 1200px; max-width: calc(100% - 100px); margin: 0 auto; }
 .sub_banner img { width: 100%;}
@@ -205,6 +213,8 @@ body.research-activity-page { min-width: 0; }
 
 
 .sub_nav { position: fixed;
+    width: 180px;
+    box-sizing: border-box;
     padding: 0 20px;
     border-radius: 10px;
     left: 33px;
@@ -1083,7 +1093,7 @@ body.press-news-page .press-news-browser iframe { display: block; box-sizing: bo
 #company h3 { font-family: 'Arita-buri-SemiBold'; font-size: 42px; vertical-align: middle; margin:0 auto; padding: 50px 0;  letter-spacing: -0.03em; }
 #company h3 img { margin:40px auto;}
 
-#company .greeting { display: block; height: auto; min-height: 600px; margin: 0 auto 24px; background-color: transparent; background-image: url(../images/img_member_ceo.png), linear-gradient(to right, transparent max(32px, calc(50% - 568px)), #eeeeee max(32px, calc(50% - 568px)), #eeeeee calc(50% + 552px), transparent calc(50% + 552px)); background-repeat: no-repeat;  background-position: calc(50% + 340px) 30px, left top;
+#company .greeting { display: block; width: 1200px; height: auto; min-height: 600px; margin: 0 auto 24px; background-color: transparent; background-image: url(../images/img_member_ceo.png), linear-gradient(to right, transparent max(32px, calc(50% - 568px)), #eeeeee max(32px, calc(50% - 568px)), #eeeeee calc(50% + 552px), transparent calc(50% + 552px)); background-repeat: no-repeat;  background-position: calc(50% + 340px) 30px, left top;
     background-size: 360px auto, 100% 100%; font-size: 36px; padding: 30px 0}
 #company .greeting h3 { display:inline-block; font-size: 32px; color: #000; text-align: left;  border-bottom: #333 solid 1px; margin-bottom: 40px; padding: 30px 0   }
 #company .greeting .ceo { display: block; width: 1200px; box-sizing: border-box; padding-left: 64px; margin: auto; text-align: left;  color: #000; font-size: 14px;  }
@@ -1093,19 +1103,18 @@ body.press-news-page .press-news-browser iframe { display: block; box-sizing: bo
 
 @media (min-width: 601px) {
     #company .greeting { background-position: calc(50% + 340px) 50%, left top; }
-}
-
-@media (min-width: 601px) and (max-width: 1199px) {
-    html.greeting-page { overflow-x: auto; }
-    body.greeting-page { width: 1200px; min-width: 1200px; max-width: none; margin: 0; overflow: visible; }
-    #company .greeting { width: 1200px; }
     #company .greeting .ceo p,
     #company .greeting .ceo span { width: 619px; }
 }
 
+@media (min-width: 601px) and (max-width: 1199px) {
+    html.intro-content-page { overflow-x: auto; }
+    body.intro-content-page { width: 1200px; min-width: 1200px; max-width: none; margin: 0; overflow: visible; }
+}
+
 @media (min-width: 1200px) and (max-width: 1239px) {
-    html.greeting-page { overflow-x: auto; }
-    body.greeting-page { overflow: visible; }
+    html.intro-content-page { overflow-x: auto; }
+    body.intro-content-page { overflow: visible; }
 }
 
 .philosophy { width: 1200px; margin:80px auto 120px; text-align: center; }
@@ -2579,7 +2588,7 @@ h3.sub_title { width: 100%; font-size:18px; color:#333; padding:0; margin:30px a
 #company h3 { font-family: 'Arita-buri-SemiBold'; font-size: 32px; vertical-align: middle; margin:0 auto; padding: 25px 0;  letter-spacing: -0.03em; }
 #company h3 img { margin:40px auto;}
 
-#company .greeting {display: block;height: auto;margin: 0 auto 24px;padding-bottom: 80px;background-color: transparent;background-image: url(../images/img_member_ceo.png), linear-gradient(to right, transparent 10px, #eeeeee 10px, #eeeeee calc(100% - 10px), transparent calc(100% - 10px));background-repeat: no-repeat;background-position: 50% 30px, left top;background-size: 240px auto, 100% 100%;}
+#company .greeting {display: block;width:100%;height: auto;margin: 0 auto 24px;padding-bottom: 80px;background-color: transparent;background-image: url(../images/img_member_ceo.png), linear-gradient(to right, transparent 10px, #eeeeee 10px, #eeeeee calc(100% - 10px), transparent calc(100% - 10px));background-repeat: no-repeat;background-position: 50% 30px, left top;background-size: 240px auto, 100% 100%;}
 #company .greeting h3 {display:inline-block;color: #333;text-align: left;border-bottom: #999 solid 1px;margin-bottom: 40px;font-size: 24px;padding: 20px 0;}
 #company .greeting .ceo {display: block;width: calc(100% - 40px);margin: auto;text-align: center;color: #333;font-size: 14px;padding: 0px 0;letter-spacing: -0.03em;}
 #company .greeting .ceo p {display: block;width: 100%;text-align: left;padding-top: 350px;}
