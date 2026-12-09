@@ -1087,8 +1087,8 @@ body.press-news-page .press-news-browser iframe { display: block; box-sizing: bo
     background-size: auto, 100% 100%; font-size: 36px; padding: 30px 0}
 #company .greeting h3 { display:inline-block; font-size: 32px; color: #000; text-align: left;  border-bottom: #333 solid 1px; margin-bottom: 40px; padding: 30px 0   }
 #company .greeting .ceo { display: block; width: 1200px; box-sizing: border-box; padding-left: 64px; margin: auto; text-align: left;  color: #000; font-size: 14px;  }
-#company .greeting .ceo p { display: block; width: min(54%, calc(50vw + 19px)); color: #555; font-size: 16px; line-height: 1.6; }
-#company .greeting .ceo span { display: block; width: min(54%, calc(50vw + 19px)); margin:40px 0 0 0; text-align: right; font-size: 16px; line-height: normal;  font-family: 'Arita-buri-SemiBold'; }
+#company .greeting .ceo p { display: block; width: min(46%, calc(50vw + 19px)); color: #555; font-size: 16px; line-height: 1.6; }
+#company .greeting .ceo span { display: block; width: min(46%, calc(50vw + 19px)); margin:40px 0 0 0; text-align: right; font-size: 16px; line-height: normal;  font-family: 'Arita-buri-SemiBold'; }
 #company .greeting .ceo span em { margin:0 0 0 20px; font-size: 26px; line-height: normal; font-weight:600; font-style:normal; letter-spacing: 0.35em;}
 
 .philosophy { width: 1200px; margin:80px auto 120px; text-align: center; }
@@ -2565,8 +2565,8 @@ h3.sub_title { width: 100%; font-size:18px; color:#333; padding:0; margin:30px a
 #company .greeting {display: block;height: auto;margin: auto;padding-bottom: 80px;background-color: transparent;background-image: url(../images/img_member_ceo.png), linear-gradient(to right, transparent 4%, #eeeeee 4%, #eeeeee calc(50% + 152px), transparent calc(50% + 152px));background-repeat: no-repeat;background-position: 50% 135px, left top;background-size: 240px 240px, 100% 100%;}
 #company .greeting h3 {display:inline-block;color: #333;text-align: left;border-bottom: #999 solid 1px;margin-bottom: 40px;font-size: 24px;padding: 20px 0;}
 #company .greeting .ceo {display: block;width: calc(100% - 40px);margin: auto;text-align: center;color: #333;font-size: 14px;padding: 0px 0;letter-spacing: -0.03em;}
-#company .greeting .ceo p {display: block;width: 100%;text-align: left;padding-top: 360px;}
-#company .greeting .ceo span { display: block; width: 100%; margin:40px 0 0 0; text-align: right; font-size: 16px; line-height: normal;  font-family: 'Arita-buri-SemiBold'; }
+#company .greeting .ceo p {display: block;width: min(80%, calc(50vw + 100px));text-align: left;padding-top: 360px;}
+#company .greeting .ceo span { display: block; width: min(80%, calc(50vw + 100px)); margin:40px 0 0 0; text-align: right; font-size: 16px; line-height: normal;  font-family: 'Arita-buri-SemiBold'; }
 #company .greeting .ceo span em { margin:0 0 0 20px; font-size: 21px; line-height: normal; font-weight:600; font-style:normal; letter-spacing: 0.35em;}
 
 .philosophy { width: 100%; margin:60px auto 60px; text-align: center; }
