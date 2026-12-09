@@ -333,28 +333,6 @@
                 <script src="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.min.js"></script>
                 <script>
                     $(function () {
-                        // ✅ 클릭 시 팝업 ID를 달아서 강제 페이지 이동 (좌표 계산 방식으로 예민도 완화)
-                        var startX, startY;
-                        $(document).on('mousedown touchstart', '.bxslider .slide', function (e) {
-                                // 터치 또는 마우스 클릭 시작 좌표 저장
-                                var evt = e.originalEvent.touches ? e.originalEvent.touches[0] : e;
-                                startX = evt.clientX;
-                                startY = evt.clientY;
-                            })
-                            // mousemove touchmove 이벤트는 더 이상 필요 없으므로 삭제합니다.
-                            .on('mouseup touchend', '.bxslider .slide', function (e) {
-                                // 뗄 때의 좌표를 가져와서 시작 좌표와의 차이 계산
-                                var evt = e.originalEvent.changedTouches ? e.originalEvent.changedTouches[0] : e;
-                                var diffX = Math.abs(evt.clientX - startX);
-                                var diffY = Math.abs(evt.clientY - startY);
-                                // X, Y 이동 거리가 5px 미만일 경우에만 클릭으로 간주
-                                if (diffX < 5 && diffY < 5) {
-                                    var popupId = $(this).attr('data-id'); // 클릭한 사람의 ID 가져오기
-                                    if (popupId) {
-                                        window.dispatchEvent(new CustomEvent('member-profile-open', { detail: { memberId: popupId } }));
-                                    }
-                                }
-                            });
                         $(".btn-circle a, .btn-banner a").on("click", function (e) {
                             var targetMenu = $(this).attr("href");
                             if (targetMenu && targetMenu.indexOf('#') !== -1) {

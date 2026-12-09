@@ -3,10 +3,14 @@ import { supabase } from "./supabase-client.js";
 const carousel = document.querySelector(".member_roll");
 const defaultPhoto = "/images/default-member.svg";
 const visibleSlideCount = 5;
+const AUTO_RELOAD_KEY = "polalabMemberHomeAutoReloadCount";
+const MAX_AUTO_RELOADS = 2;
+const LOAD_TIMEOUT_MS = 5000;
 const profilesById = new Map();
 let profilePopup;
 let previousFocus;
 let previousBodyOverflow = "";
+let pointerStart;
 
 function closeProfilePopup() {
     if (!profilePopup) return;
@@ -103,17 +107,75 @@ function openProfilePopup(memberId) {
     profilePopup.querySelector(".closebtn").focus();
 }
 
-window.addEventListener("member-profile-open", event => {
-    openProfilePopup(event.detail?.memberId);
+document.addEventListener("pointerdown", event => {
+    const card = event.target.closest?.(".member_roll .slide");
+    if (!card || card.classList.contains("member-placeholder")) {
+        pointerStart = null;
+        return;
+    }
+    pointerStart = { memberId: card.dataset.id, x: event.clientX, y: event.clientY };
 });
 
-function showMessage(message) {
+document.addEventListener("pointerup", event => {
+    if (!pointerStart) return;
+    const start = pointerStart;
+    pointerStart = null;
+    const card = event.target.closest?.(".member_roll .slide");
+    const moved = Math.hypot(event.clientX - start.x, event.clientY - start.y);
+    if (card?.dataset.id === start.memberId && moved < 5) openProfilePopup(start.memberId);
+});
+
+document.addEventListener("pointercancel", () => {
+    pointerStart = null;
+});
+
+document.addEventListener("keydown", event => {
+    const card = event.target.closest?.(".member_roll .slide");
+    if (!card || card.classList.contains("member-placeholder")) return;
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openProfilePopup(card.dataset.id);
+    }
+});
+
+function showDefaultCards() {
     if (!carousel) return;
-    const item = document.createElement("li");
-    item.className = "member-loading";
-    item.setAttribute("role", "status");
-    item.textContent = message;
-    carousel.replaceChildren(item);
+    carousel.replaceChildren(...Array.from({ length: visibleSlideCount }, createPlaceholderCard));
+    carousel.setAttribute("aria-busy", "false");
+    initializeCarousel(0);
+}
+
+function scheduleSlowLoadRecovery(onReload) {
+    let timer;
+    try {
+        timer = window.setTimeout(() => {
+            try {
+                const reloadCount = Number(sessionStorage.getItem(AUTO_RELOAD_KEY)) || 0;
+                if (reloadCount >= MAX_AUTO_RELOADS) {
+                    sessionStorage.removeItem(AUTO_RELOAD_KEY);
+                    showDefaultCards();
+                    return;
+                }
+
+                sessionStorage.setItem(AUTO_RELOAD_KEY, String(reloadCount + 1));
+                onReload();
+                window.location.reload();
+            } catch {
+                showDefaultCards();
+            }
+        }, LOAD_TIMEOUT_MS);
+    } catch {
+        timer = window.setTimeout(showDefaultCards, LOAD_TIMEOUT_MS);
+    }
+
+    return () => {
+        window.clearTimeout(timer);
+        try {
+            sessionStorage.removeItem(AUTO_RELOAD_KEY);
+        } catch {
+            // 저장소 사용이 차단된 경우에는 현재 페이지의 타이머만 종료합니다.
+        }
+    };
 }
 
 function addPhotoFallback(image) {
@@ -129,12 +191,6 @@ function createProfileCard(profile) {
     card.setAttribute("role", "button");
     card.setAttribute("aria-label", `${profile.role ? `${profile.role} ` : ""}${profile.name} 상세 보기`);
     card.tabIndex = 0;
-    card.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            openProfilePopup(profile.id);
-        }
-    });
 
     const image = document.createElement("img");
     image.src = profile.photo_url || defaultPhoto;
@@ -208,20 +264,34 @@ function initializeCarousel(profileCount) {
 async function loadProfiles() {
     if (!carousel) return;
     if (!supabase) {
-        showMessage("구성원 목록을 불러오지 못했습니다.");
+        showDefaultCards();
         return;
     }
 
     carousel.setAttribute("aria-busy", "true");
-    const { data, error } = await supabase
-        .from("members")
-        .select("id,name,role,photo_url,career_items,sort_order")
-        .order("sort_order", { ascending: true });
+    let reloadStarted = false;
+    const cancelSlowLoadRecovery = scheduleSlowLoadRecovery(() => {
+        reloadStarted = true;
+    });
+    let response;
+    try {
+        response = await supabase
+            .from("members")
+            .select("id,name,role,photo_url,career_items,sort_order")
+            .order("sort_order", { ascending: true });
+    } catch (error) {
+        if (!reloadStarted) cancelSlowLoadRecovery();
+        console.error("구성원 프로필을 불러오지 못했습니다.", error);
+        if (!reloadStarted) showDefaultCards();
+        return;
+    }
+    if (reloadStarted) return;
+    cancelSlowLoadRecovery();
+    const { data, error } = response;
 
     if (error) {
         console.error("구성원 프로필을 불러오지 못했습니다.", error.message);
-        showMessage("구성원 목록을 불러오지 못했습니다.");
-        carousel.setAttribute("aria-busy", "false");
+        showDefaultCards();
         return;
     }
 
