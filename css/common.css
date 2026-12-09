@@ -1096,8 +1096,7 @@ body.press-news-page .press-news-browser iframe { display: block; box-sizing: bo
 }
 
 @media (min-width: 601px) and (max-width: 1199px) {
-    html.greeting-page { overflow-x: auto; }
-    body.greeting-page { width: 100%; min-width: 960px; max-width: 1900px; margin: 0 auto; overflow: visible; }
+    body.greeting-page .greeting-horizontal-scroll { width: 100%; overflow-x: auto; }
 }
 
 .philosophy { width: 1200px; margin:80px auto 120px; text-align: center; }
