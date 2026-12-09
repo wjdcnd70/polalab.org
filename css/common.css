@@ -1083,12 +1083,12 @@ body.press-news-page .press-news-browser iframe { display: block; box-sizing: bo
 #company h3 { font-family: 'Arita-buri-SemiBold'; font-size: 42px; vertical-align: middle; margin:0 auto; padding: 50px 0;  letter-spacing: -0.03em; }
 #company h3 img { margin:40px auto;}
 
-#company .greeting { display: block; height: auto; min-height: 600px; margin: auto; background-color: transparent; background-image: url(../images/img_member_ceo.png), linear-gradient(to right, transparent max(32px, calc(50% - 568px)), #eeeeee max(32px, calc(50% - 568px)), #eeeeee calc(50% + 597px), transparent calc(50% + 597px)); background-repeat: no-repeat;  background-position: calc(50% + 340px) 30px, left top;
-    background-size: auto, 100% 100%; font-size: 36px; padding: 30px 0}
+#company .greeting { display: block; height: auto; min-height: 600px; margin: auto; background-color: transparent; background-image: url(../images/img_member_ceo.png), linear-gradient(to right, transparent max(32px, calc(50% - 568px)), #eeeeee max(32px, calc(50% - 568px)), #eeeeee calc(50% + 552px), transparent calc(50% + 552px)); background-repeat: no-repeat;  background-position: calc(50% + 340px) 30px, left top;
+    background-size: 360px auto, 100% 100%; font-size: 36px; padding: 30px 0}
 #company .greeting h3 { display:inline-block; font-size: 32px; color: #000; text-align: left;  border-bottom: #333 solid 1px; margin-bottom: 40px; padding: 30px 0   }
 #company .greeting .ceo { display: block; width: 1200px; box-sizing: border-box; padding-left: 64px; margin: auto; text-align: left;  color: #000; font-size: 14px;  }
-#company .greeting .ceo p { display: block; width: min(46%, calc(50vw + 19px)); color: #555; font-size: 16px; line-height: 1.6; }
-#company .greeting .ceo span { display: block; width: min(46%, calc(50vw + 19px)); margin:40px 0 0 0; text-align: right; font-size: 16px; line-height: normal;  font-family: 'Arita-buri-SemiBold'; }
+#company .greeting .ceo p { display: block; width: min(58%, calc(50vw + 19px)); color: #555; font-family: 'Arita-buri-SemiBold'; font-size: 18px; line-height: 1.6; }
+#company .greeting .ceo span { display: block; width: min(58%, calc(50vw + 19px)); margin:40px 0 0 0; text-align: right; font-size: 16px; line-height: normal;  font-family: 'Arita-buri-SemiBold'; }
 #company .greeting .ceo span em { margin:0 0 0 20px; font-size: 26px; line-height: normal; font-weight:600; font-style:normal; letter-spacing: 0.35em;}
 
 .philosophy { width: 1200px; margin:80px auto 120px; text-align: center; }
@@ -2562,10 +2562,10 @@ h3.sub_title { width: 100%; font-size:18px; color:#333; padding:0; margin:30px a
 #company h3 { font-family: 'Arita-buri-SemiBold'; font-size: 32px; vertical-align: middle; margin:0 auto; padding: 25px 0;  letter-spacing: -0.03em; }
 #company h3 img { margin:40px auto;}
 
-#company .greeting {display: block;height: auto;margin: auto;padding-bottom: 80px;background-color: transparent;background-image: url(../images/img_member_ceo.png), linear-gradient(to right, transparent 10px, #eeeeee 10px, #eeeeee calc(100% - 10px), transparent calc(100% - 10px));background-repeat: no-repeat;background-position: 50% 30px, left top;background-size: 300px auto, 100% 100%;}
+#company .greeting {display: block;height: auto;margin: auto;padding-bottom: 80px;background-color: transparent;background-image: url(../images/img_member_ceo.png), linear-gradient(to right, transparent 10px, #eeeeee 10px, #eeeeee calc(100% - 10px), transparent calc(100% - 10px));background-repeat: no-repeat;background-position: 50% 30px, left top;background-size: 240px auto, 100% 100%;}
 #company .greeting h3 {display:inline-block;color: #333;text-align: left;border-bottom: #999 solid 1px;margin-bottom: 40px;font-size: 24px;padding: 20px 0;}
 #company .greeting .ceo {display: block;width: calc(100% - 40px);margin: auto;text-align: center;color: #333;font-size: 14px;padding: 0px 0;letter-spacing: -0.03em;}
-#company .greeting .ceo p {display: block;width: 100%;text-align: left;padding-top: 430px;}
+#company .greeting .ceo p {display: block;width: 100%;text-align: left;padding-top: 350px;}
 #company .greeting .ceo span { display: block; width: 100%; margin:40px 0 0 0; text-align: right; font-size: 16px; line-height: normal;  font-family: 'Arita-buri-SemiBold'; }
 #company .greeting .ceo span em { margin:0 0 0 20px; font-size: 21px; line-height: normal; font-weight:600; font-style:normal; letter-spacing: 0.35em;}
 
