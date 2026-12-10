@@ -3294,7 +3294,7 @@ body.research-activity-page[data-activity-field="옥샘서재"] #research-activi
 .homepage-member-popup .member_popup_info .career h4 { display: block; width: auto; margin: 0 0 8px; color: #555; font-size: 16px; font-weight: 600; }
 .homepage-member-popup .member_popup_info .career ul { margin: 0; padding: 0; }
 .homepage-member-popup .member_popup_info .career li { position: relative; padding: 4px 0 4px 18px; line-height: 1.6; }
-.member_popup:not(.homepage-member-popup) .member_popup_info { --member-popup-title-inset: 78px; display: flow-root; width: 540px; padding: 64px 20px 44px; box-sizing: content-box; }
+.member_popup:not(.homepage-member-popup) .member_popup_info { --member-popup-title-inset: 78px; display: flow-root; width: 540px; padding: 64px 20px 22px; box-sizing: content-box; }
 .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_photo { float: right; width: 220px; margin: -36px var(--member-popup-title-inset) 20px 20px; }
 .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_photo img { display: block; width: 220px; height: auto; object-fit: contain; border-radius: 50%; }
 .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_text { display: block; }
@@ -3338,7 +3338,7 @@ body.research-activity-page[data-activity-field="옥샘서재"] #research-activi
 
     .member_popup:not(.homepage-member-popup) .member_popup_info,
     .homepage-member-popup .member_popup_info { width: 100%; box-sizing: border-box; padding: 11.034% 0 7.586%; }
-    .member_popup:not(.homepage-member-popup) .member_popup_info { padding-top: 64px; }
+    .member_popup:not(.homepage-member-popup) .member_popup_info { padding-top: 64px; padding-bottom: 22px; }
     .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_photo,
     .homepage-member-popup .member_popup_info .popup_photo { width: 220px; margin: -6.207% calc(54.8% - 220px) 3.448% 3.448%; }
     .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_photo { margin-top: -36px; }
