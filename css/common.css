@@ -297,6 +297,7 @@ body.research-activity-page .research-activity-public__attachment { border-color
     body.research-activity-page h3.sub_title.research-activity-public-heading { width: calc(100vw - 32px); padding: 30px 22px 16px; }
     body.research-activity-page #contents.research-activity-content { padding: 0 0 30px; }
 }
+
 @media (max-width: 940px) {
     body.research-activity-page #work_01 .text_t,
     body.research-activity-page #work_02 .text_t,
@@ -3269,4 +3270,32 @@ body.research-activity-page[data-activity-field="옥샘서재"] #research-activi
     body.research-activity-page[data-activity-field="옥샘서재"] .sub_nav.work-activity-field-nav li a { font-size: 13px; }
     body.research-activity-page[data-activity-field="옥샘서재"] .sub_nav.work-activity-field-nav li a.checked { font-size: 17px; }
     body.research-activity-page[data-activity-field="옥샘서재"] h3.sub_title.research-activity-public-heading { font-size: 27px; }
+}
+
+/* 구성원 상세 팝업: 화면보다 넓은 경우 팝업 안에서만 좌우 이동 */
+.member_popup,
+.homepage-member-popup { overflow-x: auto !important; overflow-y: auto !important; overscroll-behavior: contain; }
+.homepage-member-popup .member_popup_box { position: relative; }
+.member_popup.homepage-member-popup .closebtn { top: 10px; right: 14px; z-index: 2; }
+.homepage-member-popup .member_popup_info { display: flex; flex-direction: row; align-items: flex-end; gap: 30px; }
+.homepage-member-popup .popup_text { flex: 1 1 auto; min-width: 0; }
+.homepage-member-popup .member_popup_info .popup_photo { flex: 0 0 180px; align-self: flex-end; }
+.homepage-member-popup .member_popup_info .popup_photo img { width: 180px; height: 180px; }
+.homepage-member-popup .member_popup_info .career { margin-top: 28px; }
+#contents #info_box .member_popup_info { display: flex; flex-direction: row-reverse; align-items: flex-end; gap: 30px; box-sizing: content-box; }
+#contents #info_box .member_popup_info > .popup_photo { float: none; flex: 0 0 220px; align-self: flex-end; margin: 0; }
+#contents #info_box .member_popup_info > .popup_photo img { display: block; width: 220px; height: 220px; object-fit: cover; border-radius: 50%; }
+#contents #info_box .member_popup_info > .popup_text { flex: 1 1 auto; min-width: 0; }
+#contents #info_box .member_popup_info .career { margin-top: 40px; }
+#contents #info_box .member_popup_info h3 { text-align: left; padding-top: 0; line-height: 1.5; }
+.member_popup .member_popup_box { position: relative; }
+.member_popup .member_popup_box > .closebtn { position: absolute; top: 10px; right: 14px; z-index: 3; float: none; margin: 0; font-size: 40px; }
+@media (max-width: 600px) {
+    .homepage-member-popup .member_popup_info { flex-direction: column; align-items: center; }
+    .homepage-member-popup .popup_text { width: 100%; }
+    .homepage-member-popup .member_popup_info .popup_photo { align-self: center; }
+    #contents #info_box .member_popup_info { flex-direction: column; align-items: center; }
+    #contents #info_box .member_popup_info > .popup_photo { flex-basis: auto; align-self: center; }
+    #contents #info_box .member_popup_info > .popup_text { width: 100%; }
+    #contents #info_box .member_popup_info h3 { text-align: center; }
 }

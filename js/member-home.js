@@ -8,6 +8,9 @@ const profilesById = new Map();
 let profilePopup;
 let previousFocus;
 let previousBodyOverflow = "";
+let previousRootOverflow = "";
+let previousPageScrollX = 0;
+let previousPageScrollY = 0;
 let homeRenderMarked = false;
 let carouselInitialized = false;
 
@@ -25,6 +28,8 @@ function closeProfilePopup() {
     profilePopup.style.display = "none";
     profilePopup.setAttribute("aria-hidden", "true");
     document.body.style.overflow = previousBodyOverflow;
+    document.documentElement.style.overflow = previousRootOverflow;
+    window.scrollTo(previousPageScrollX, previousPageScrollY);
     previousFocus?.focus?.();
 }
 
@@ -66,9 +71,6 @@ function createProfilePopup() {
     const careerList = document.createElement("ul");
     career.append(careerTitle, careerList);
     text.append(heading, career);
-    info.append(photo, text);
-    box.append(info);
-
     const close = document.createElement("button");
     close.type = "button";
     close.className = "closebtn";
@@ -81,7 +83,9 @@ function createProfilePopup() {
     popup.addEventListener("keydown", event => {
         if (event.key === "Escape") closeProfilePopup();
     });
-    popup.append(close, box);
+    info.append(text, photo);
+    box.append(info, close);
+    popup.append(box);
     document.body.append(popup);
     return popup;
 }
@@ -112,7 +116,11 @@ function openProfilePopup(memberId, triggerCard) {
         : [...(carousel?.querySelectorAll(".slide[data-id]") || [])]
             .find(card => card.dataset.id === memberId) || null;
     previousBodyOverflow = document.body.style.overflow;
+    previousRootOverflow = document.documentElement.style.overflow;
+    previousPageScrollX = window.scrollX;
+    previousPageScrollY = window.scrollY;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     profilePopup.style.display = "block";
     profilePopup.setAttribute("aria-hidden", "false");
     profilePopup.querySelector(".closebtn").focus();

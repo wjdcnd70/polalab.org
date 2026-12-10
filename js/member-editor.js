@@ -3,6 +3,47 @@ import { supabase } from "./supabase-client.js";
 const DEFAULT_MEMBER_PHOTO = "/images/default-member.svg";
 const ORDER_CHANGE_SIGNAL_KEY = "polalabMemberDirectoryOrderUpdatedAt";
 const profiles = new Map();
+let savedBodyOverflow = null;
+let savedRootOverflow = null;
+let savedPageScrollX = 0;
+let savedPageScrollY = 0;
+
+function syncPopupPageLock() {
+    const hasOpenPopup = [...document.querySelectorAll(".member_popup")]
+        .some(popup => getComputedStyle(popup).display !== "none");
+    if (hasOpenPopup && savedBodyOverflow === null) {
+        savedBodyOverflow = document.body.style.overflow;
+        savedRootOverflow = document.documentElement.style.overflow;
+        savedPageScrollX = window.scrollX;
+        savedPageScrollY = window.scrollY;
+        document.body.style.overflow = "hidden";
+        document.documentElement.style.overflow = "hidden";
+    } else if (!hasOpenPopup && savedBodyOverflow !== null) {
+        document.body.style.overflow = savedBodyOverflow;
+        document.documentElement.style.overflow = savedRootOverflow;
+        window.scrollTo(savedPageScrollX, savedPageScrollY);
+        savedBodyOverflow = null;
+        savedRootOverflow = null;
+    }
+}
+
+function preparePopup(popup) {
+    if (popup.dataset.popupPrepared === "true") return;
+    popup.dataset.popupPrepared = "true";
+    const box = popup.querySelector(".member_popup_box");
+    const close = popup.querySelector(".closebtn");
+    if (box && close && close.parentElement !== box) box.prepend(close);
+    popup.addEventListener("click", event => {
+        if (event.target === popup) popup.style.display = "none";
+    });
+    popup.addEventListener("keydown", event => {
+        if (event.key === "Escape") popup.style.display = "none";
+    });
+    new MutationObserver(syncPopupPageLock).observe(popup, {
+        attributes: true,
+        attributeFilter: ["style"]
+    });
+}
 
 function setCareerList(container, items) {
     if (!container) return;
@@ -54,6 +95,7 @@ function createPopup(profile) {
     info.append(photoWrap, text);
     box.append(info);
     popup.append(close, box);
+    preparePopup(popup);
     document.querySelector("#contents")?.prepend(popup);
     return popup;
 }
@@ -160,6 +202,7 @@ async function loadProfiles() {
         if (!activeIds.has(card.dataset.memberId)) card.remove();
     });
     document.querySelectorAll(".member_popup").forEach(popup => {
+        preparePopup(popup);
         if (!activeIds.has(popup.id)) popup.remove();
     });
 }
