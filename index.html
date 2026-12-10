@@ -18,6 +18,40 @@
     <link href="/css/common.css" rel="stylesheet" type="text/css">
     
     <link rel="shortcut icon" type="image/png" href="/images/favicon.png" />
+    <script>
+        (() => {
+            const retryKey = "polalabMemberHomeAutoReloadCount";
+            const retryLimit = 2;
+            const timer = window.setTimeout(() => {
+                if (document.documentElement.dataset.memberHomeRendered === "true") return;
+
+                try {
+                    const retryCount = Number(sessionStorage.getItem(retryKey)) || 0;
+                    if (retryCount < retryLimit) {
+                        sessionStorage.setItem(retryKey, String(retryCount + 1));
+                        window.location.reload();
+                        return;
+                    }
+                    sessionStorage.removeItem(retryKey);
+                } catch {
+                    // 저장소를 사용할 수 없으면 반복 새로고침 없이 현재 화면을 유지합니다.
+                }
+
+                document.documentElement.dataset.memberHomeRetriesExhausted = "true";
+                document.querySelector(".member_roll .member-loading")?.remove();
+                window.dispatchEvent(new Event("polalab:member-home-retries-exhausted"));
+            }, 5000);
+
+            window.addEventListener("polalab:member-home-rendered", () => {
+                window.clearTimeout(timer);
+                try {
+                    sessionStorage.removeItem(retryKey);
+                } catch {
+                    // 저장소를 사용할 수 없는 환경에서는 타이머만 종료합니다.
+                }
+            }, { once: true });
+        })();
+    </script>
     <script type="text/javascript" src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
     <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.3/jquery-ui.min.js"></script>
     <!--[if lt IE 9]>
@@ -428,7 +462,7 @@
     </div>
 </div>
 <!--하단 정보 끝-->
-<script type="module" src="/js/member-home.js"></script>
+<script type="module" src="/js/member-home.js?v=home-popup-click-2"></script>
     <script type="module" src="/js/member-login-menu.js"></script>
 </body>
 <script>

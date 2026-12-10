@@ -3,15 +3,22 @@ import { supabase } from "./supabase-client.js";
 const carousel = document.querySelector(".member_roll");
 const defaultPhoto = "/images/default-member.svg";
 const visibleSlideCount = 5;
-const AUTO_RELOAD_KEY = "polalabMemberHomeAutoReloadCount";
-const MAX_AUTO_RELOADS = 2;
-const LOAD_TIMEOUT_MS = 5000;
 const profilesById = new Map();
 let profilePopup;
 let previousFocus;
 let previousBodyOverflow = "";
 let pointerStart;
 let ignoreClickUntil = 0;
+let homeRenderMarked = false;
+
+function markHomeRendered() {
+    if (!carousel || homeRenderMarked) return;
+    homeRenderMarked = true;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        document.documentElement.dataset.memberHomeRendered = "true";
+        window.dispatchEvent(new Event("polalab:member-home-rendered"));
+    }));
+}
 
 function closeProfilePopup() {
     if (!profilePopup) return;
@@ -135,7 +142,7 @@ document.addEventListener("pointercancel", () => {
     pointerStart = null;
 });
 
-document.addEventListener("click", event => {
+carousel?.addEventListener("click", event => {
     const card = event.target.closest?.(".member_roll .slide");
     if (!card || card.classList.contains("member-placeholder")) return;
     if (performance.now() < ignoreClickUntil) {
@@ -143,7 +150,7 @@ document.addEventListener("click", event => {
         return;
     }
     openProfilePopup(card.dataset.id, card);
-});
+}, true);
 
 document.addEventListener("keydown", event => {
     const card = event.target.closest?.(".member_roll .slide");
@@ -159,39 +166,7 @@ function showDefaultCards() {
     carousel.replaceChildren(...Array.from({ length: visibleSlideCount }, createPlaceholderCard));
     carousel.setAttribute("aria-busy", "false");
     initializeCarousel(0);
-}
-
-function scheduleSlowLoadRecovery(onReload) {
-    let timer;
-    try {
-        timer = window.setTimeout(() => {
-            try {
-                const reloadCount = Number(sessionStorage.getItem(AUTO_RELOAD_KEY)) || 0;
-                if (reloadCount >= MAX_AUTO_RELOADS) {
-                    sessionStorage.removeItem(AUTO_RELOAD_KEY);
-                    showDefaultCards();
-                    return;
-                }
-
-                sessionStorage.setItem(AUTO_RELOAD_KEY, String(reloadCount + 1));
-                onReload();
-                window.location.reload();
-            } catch {
-                showDefaultCards();
-            }
-        }, LOAD_TIMEOUT_MS);
-    } catch {
-        timer = window.setTimeout(showDefaultCards, LOAD_TIMEOUT_MS);
-    }
-
-    return () => {
-        window.clearTimeout(timer);
-        try {
-            sessionStorage.removeItem(AUTO_RELOAD_KEY);
-        } catch {
-            // 저장소 사용이 차단된 경우에는 현재 페이지의 타이머만 종료합니다.
-        }
-    };
+    markHomeRendered();
 }
 
 function addPhotoFallback(image) {
@@ -279,16 +254,16 @@ function initializeCarousel(profileCount) {
 
 async function loadProfiles() {
     if (!carousel) return;
+    if (document.documentElement.dataset.memberHomeRetriesExhausted === "true") {
+        showDefaultCards();
+        return;
+    }
     if (!supabase) {
         showDefaultCards();
         return;
     }
 
     carousel.setAttribute("aria-busy", "true");
-    let reloadStarted = false;
-    const cancelSlowLoadRecovery = scheduleSlowLoadRecovery(() => {
-        reloadStarted = true;
-    });
     let response;
     try {
         response = await supabase
@@ -296,13 +271,10 @@ async function loadProfiles() {
             .select("id,name,role,photo_url,career_items,sort_order")
             .order("sort_order", { ascending: true });
     } catch (error) {
-        if (!reloadStarted) cancelSlowLoadRecovery();
         console.error("구성원 프로필을 불러오지 못했습니다.", error);
-        if (!reloadStarted) showDefaultCards();
+        showDefaultCards();
         return;
     }
-    if (reloadStarted) return;
-    cancelSlowLoadRecovery();
     const { data, error } = response;
 
     if (error) {
@@ -319,6 +291,8 @@ async function loadProfiles() {
     carousel.replaceChildren(...cards);
     carousel.setAttribute("aria-busy", "false");
     initializeCarousel(profiles.length);
+    markHomeRendered();
 }
 
+window.addEventListener("polalab:member-home-retries-exhausted", showDefaultCards, { once: true });
 void loadProfiles();
