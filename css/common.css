@@ -3331,7 +3331,7 @@ body.research-activity-page[data-activity-field="옥샘서재"] #research-activi
     .homepage-member-popup { overflow-x: hidden !important; }
     .member_popup:not(.homepage-member-popup) .member_popup_box,
     .homepage-member-popup .member_popup_box { width: calc(100vw - 2px); box-sizing: border-box; }
-    .member_popup:not(.homepage-member-popup) > .closebtn { top: 3.448vw; right: 3.448vw; }
+    .member_popup:not(.homepage-member-popup) .member_popup_box > .closebtn { top: 17px; right: 10px; }
     .member_popup.homepage-member-popup .member_popup_box > .closebtn { top: 17px; right: 10px; }
     .member_popup:not(.homepage-member-popup) .member_popup_box { margin-top: 1.724%; }
     .homepage-member-popup .member_popup_box { margin: 3.103% auto 18px; }
@@ -3361,7 +3361,6 @@ body.research-activity-page[data-activity-field="옥샘서재"] #research-activi
 
     .member_popup:not(.homepage-member-popup) .member-popup-nav__button,
     .homepage-member-popup .member-popup-nav__button { top: calc(4.83vw + 95px); }
-    .member_popup:not(.homepage-member-popup) > .closebtn { position: fixed; top: calc(68px + 1.724vw + 17px); right: 3.448vw; translate: none; }
     .member_popup:not(.homepage-member-popup) .member-popup-nav__button--prev,
     .homepage-member-popup .member-popup-nav__button--prev { left: calc(41.2% - 45px); }
     .member_popup:not(.homepage-member-popup) .member-popup-nav__button--next,
