@@ -3344,7 +3344,7 @@ body.research-activity-page[data-activity-field="옥샘서재"] #research-activi
     .member_popup:not(.homepage-member-popup) .member_popup_info h3 > span:first-child,
     .homepage-member-popup .member_popup_info h3 > span:first-child { margin-bottom: 2.586%; }
     .member_popup:not(.homepage-member-popup) .member_popup_info .career,
-    .homepage-member-popup .member_popup_info .career { top: -3.448%; margin: 0 3px; padding: 0; }
+    .homepage-member-popup .member_popup_info .career { top: -3.448%; margin: 0 4.83%; padding: 0; }
     .member_popup:not(.homepage-member-popup) .member_popup_info .career h4,
     .homepage-member-popup .member_popup_info .career h4 { margin-bottom: 1.379%; }
     .member_popup:not(.homepage-member-popup) .member_popup_info .career li,
