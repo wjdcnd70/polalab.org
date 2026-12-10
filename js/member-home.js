@@ -107,6 +107,7 @@ function openProfilePopup(memberId, triggerCard) {
     const items = Array.isArray(profile.career_items) ? profile.career_items : [];
     items.forEach(item => {
         const line = document.createElement("li");
+        line.classList.toggle("career-current", item.trimStart().startsWith("(현)"));
         line.textContent = item;
         careerList.append(line);
     });

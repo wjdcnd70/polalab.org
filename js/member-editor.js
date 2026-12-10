@@ -51,6 +51,7 @@ function setCareerList(container, items) {
     container.replaceChildren();
     for (const item of items) {
         const line = document.createElement("li");
+        line.classList.toggle("career-current", item.trimStart().startsWith("(현)"));
         line.textContent = item;
         container.append(line);
     }
