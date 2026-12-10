@@ -3287,11 +3287,12 @@ body.research-activity-page[data-activity-field="옥샘서재"] #research-activi
 .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_photo img { display: block; width: 220px; height: auto; object-fit: contain; border-radius: 50%; }
 .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_text { display: block; }
 .member_popup:not(.homepage-member-popup) .member_popup_info .career { margin-top: 0; padding: 0 8px; }
-.member_popup:not(.homepage-member-popup) .member_popup_info .career li { position: relative; padding-left: 14px; }
+.member_popup:not(.homepage-member-popup) .member_popup_info .career li { position: relative; padding-left: 18px; }
 .member_popup:not(.homepage-member-popup) .member_popup_info .career li::before,
-.homepage-member-popup .member_popup_info .career li::before { position: absolute; top: 17px; left: 0; width: 7px; height: 7px; border: 1px solid #b5b5b5; border-radius: 50%; background: #fff; box-sizing: border-box; content: ""; }
+.homepage-member-popup .member_popup_info .career li::before { position: absolute; top: 15px; left: 0; width: 10.5px; height: 10.5px; border: 1px solid #aeb5ba; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0 12%, #f4f5f5 35%, #dfe2e3 74%, #c9ced1 100%); box-shadow: 0 1px 2px rgba(0, 0, 0, .2); box-sizing: border-box; content: ""; }
 .member_popup:not(.homepage-member-popup) .member_popup_info .career li.career-current::before,
-.homepage-member-popup .member_popup_info .career li.career-current::before { border-color: #22a447; background: #22a447; }
+.homepage-member-popup .member_popup_info .career li.career-current::before { border-color: #188a3d; background: radial-gradient(circle at 32% 28%, #a5f3b8 0 10%, #39c96b 34%, #179a48 74%, #0d7133 100%); }
+.homepage-member-popup .member_popup_info .career li { padding-left: 18px; }
 .homepage-member-popup .member_popup_info .career li::before { top: 50%; transform: translateY(-50%); }
 .member_popup:not(.homepage-member-popup) .member_popup_info h3 { text-align: left; padding-top: 0; margin: 0 0 73px var(--member-popup-title-inset); line-height: 1.5; }
 .member_popup:not(.homepage-member-popup) .member_popup_box { position: relative; width: 580px; }
