@@ -6,6 +6,7 @@ const visibleSlideCount = 5;
 const profileCacheKey = "polalab.homepage.member-profiles.v1";
 const profilesById = new Map();
 let profilePopup;
+let currentPopupMemberId = null;
 let previousFocus;
 let previousBodyOverflow = "";
 let previousRootOverflow = "";
@@ -71,6 +72,21 @@ function createProfilePopup() {
     const careerList = document.createElement("ul");
     career.append(careerTitle, careerList);
     text.append(heading, career);
+    const navigation = document.createElement("div");
+    navigation.className = "member-popup-nav";
+    const previous = document.createElement("button");
+    previous.type = "button";
+    previous.className = "member-popup-nav__button member-popup-nav__button--prev";
+    previous.textContent = "‹";
+    previous.setAttribute("aria-label", "이전 구성원");
+    previous.addEventListener("click", () => navigateProfilePopup(-1));
+    const next = document.createElement("button");
+    next.type = "button";
+    next.className = "member-popup-nav__button member-popup-nav__button--next";
+    next.textContent = "›";
+    next.setAttribute("aria-label", "다음 구성원");
+    next.addEventListener("click", () => navigateProfilePopup(1));
+    navigation.append(previous, next);
     const close = document.createElement("button");
     close.type = "button";
     close.className = "closebtn";
@@ -83,8 +99,8 @@ function createProfilePopup() {
     popup.addEventListener("keydown", event => {
         if (event.key === "Escape") closeProfilePopup();
     });
-    info.append(text, photo);
-    box.append(info, close);
+    info.append(photo, text);
+    box.append(info, navigation, close);
     popup.append(box);
     document.body.append(popup);
     return popup;
@@ -94,6 +110,7 @@ function openProfilePopup(memberId, triggerCard) {
     const profile = profilesById.get(memberId);
     if (!profile) return;
     profilePopup ||= createProfilePopup();
+    currentPopupMemberId = memberId;
 
     const image = profilePopup.querySelector(".popup_photo img");
     image.src = profile.photo_url || defaultPhoto;
@@ -125,6 +142,14 @@ function openProfilePopup(memberId, triggerCard) {
     profilePopup.style.display = "block";
     profilePopup.setAttribute("aria-hidden", "false");
     profilePopup.querySelector(".closebtn").focus();
+}
+
+function navigateProfilePopup(direction) {
+    const memberIds = [...profilesById.keys()];
+    const currentIndex = memberIds.indexOf(currentPopupMemberId);
+    if (memberIds.length < 2 || currentIndex < 0) return;
+    const nextIndex = (currentIndex + direction + memberIds.length) % memberIds.length;
+    openProfilePopup(memberIds[nextIndex], null);
 }
 
 carousel?.addEventListener("click", event => {
