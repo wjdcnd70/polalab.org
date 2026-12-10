@@ -3,6 +3,7 @@ import { supabase } from "./supabase-client.js";
 const carousel = document.querySelector(".member_roll");
 const defaultPhoto = "/images/default-member.svg";
 const visibleSlideCount = 5;
+const profileCacheKey = "polalab.homepage.member-profiles.v1";
 const profilesById = new Map();
 let profilePopup;
 let previousFocus;
@@ -143,15 +144,14 @@ document.addEventListener("pointercancel", () => {
     pointerStart = null;
 });
 
-carousel?.addEventListener("click", event => {
-    const card = event.target.closest?.(".member_roll .slide");
+window.polalabOpenHomepageMemberPopup = card => {
     if (!card || card.classList.contains("member-placeholder")) return;
     if (performance.now() < ignoreClickUntil) {
         ignoreClickUntil = 0;
         return;
     }
     openProfilePopup(card.dataset.id, card);
-}, true);
+};
 
 document.addEventListener("keydown", event => {
     const card = event.target.closest?.(".member_roll .slide");
@@ -180,6 +180,7 @@ function createProfileCard(profile) {
     const card = document.createElement("li");
     card.className = "slide";
     card.dataset.id = profile.id;
+    card.setAttribute("onclick", "window.polalabOpenHomepageMemberPopup(this)");
     card.setAttribute("role", "button");
     card.setAttribute("aria-label", `${profile.role ? `${profile.role} ` : ""}${profile.name} 상세 보기`);
     card.tabIndex = 0;
@@ -261,38 +262,7 @@ function initializeCarousel(profileCount) {
     carousel.closest(".bx-wrapper")?.style?.setProperty("--member-arrow-gap-position", "20%");
 }
 
-async function loadProfiles() {
-    if (!carousel) return;
-    if (document.documentElement.dataset.memberHomeRetriesExhausted === "true") {
-        showDefaultCards();
-        return;
-    }
-    if (!supabase) {
-        showDefaultCards();
-        return;
-    }
-
-    carousel.setAttribute("aria-busy", "true");
-    let response;
-    try {
-        response = await supabase
-            .from("members")
-            .select("id,name,role,photo_url,career_items,sort_order")
-            .order("sort_order", { ascending: true });
-    } catch (error) {
-        console.error("구성원 프로필을 불러오지 못했습니다.", error);
-        showDefaultCards();
-        return;
-    }
-    const { data, error } = response;
-
-    if (error) {
-        console.error("구성원 프로필을 불러오지 못했습니다.", error.message);
-        showDefaultCards();
-        return;
-    }
-
-    const profiles = Array.isArray(data) ? data : [];
+function renderProfiles(profiles) {
     profilesById.clear();
     profiles.forEach(profile => profilesById.set(profile.id, profile));
     const cards = profiles.map(createProfileCard);
@@ -301,6 +271,59 @@ async function loadProfiles() {
     carousel.setAttribute("aria-busy", "false");
     initializeCarousel(profiles.length);
     markHomeRendered();
+}
+
+function readCachedProfiles() {
+    try {
+        const cached = JSON.parse(localStorage.getItem(profileCacheKey) || "null");
+        if (!Array.isArray(cached) || !cached.every(profile => profile && profile.id && profile.name)) return null;
+        return cached;
+    } catch {
+        return null;
+    }
+}
+
+function saveCachedProfiles(profiles) {
+    try {
+        localStorage.setItem(profileCacheKey, JSON.stringify(profiles));
+    } catch {
+        // 저장 공간을 사용할 수 없어도 서버에서 받은 정보는 화면에 표시합니다.
+    }
+}
+
+async function loadProfiles() {
+    if (!carousel) return;
+    const cachedProfiles = readCachedProfiles();
+    if (cachedProfiles) renderProfiles(cachedProfiles);
+
+    if (!supabase) {
+        if (!cachedProfiles) showDefaultCards();
+        return;
+    }
+
+    if (!cachedProfiles) carousel.setAttribute("aria-busy", "true");
+    let response;
+    try {
+        response = await supabase
+            .from("members")
+            .select("id,name,role,photo_url,career_items,sort_order")
+            .order("sort_order", { ascending: true });
+    } catch (error) {
+        console.error("구성원 프로필을 불러오지 못했습니다.", error);
+        if (!cachedProfiles) showDefaultCards();
+        return;
+    }
+    const { data, error } = response;
+
+    if (error) {
+        console.error("구성원 프로필을 불러오지 못했습니다.", error.message);
+        if (!cachedProfiles) showDefaultCards();
+        return;
+    }
+
+    const profiles = Array.isArray(data) ? data : [];
+    saveCachedProfiles(profiles);
+    renderProfiles(profiles);
 }
 
 window.addEventListener("polalab:member-home-retries-exhausted", showDefaultCards, { once: true });
