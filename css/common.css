@@ -3338,17 +3338,22 @@ body.research-activity-page[data-activity-field="옥샘서재"] #research-activi
 
     .member_popup:not(.homepage-member-popup) .member_popup_info,
     .homepage-member-popup .member_popup_info { width: 100%; box-sizing: border-box; padding: 11.034% 0 7.586%; }
+    .member_popup:not(.homepage-member-popup) .member_popup_info { padding-top: 64px; }
     .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_photo,
     .homepage-member-popup .member_popup_info .popup_photo { width: 220px; margin: -6.207% calc(54.8% - 220px) 3.448% 3.448%; }
+    .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_photo { margin-top: -36px; }
     .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_photo img,
     .homepage-member-popup .member_popup_info .popup_photo img { width: 220px; height: auto; }
 
     .member_popup:not(.homepage-member-popup) .member_popup_info h3,
     .homepage-member-popup .member_popup_info h3 { margin: 0 0 12.586% 8.28%; }
+    .member_popup:not(.homepage-member-popup) .member_popup_info h3 { margin-bottom: 73px; }
     .member_popup:not(.homepage-member-popup) .member_popup_info h3 > span:first-child,
     .homepage-member-popup .member_popup_info h3 > span:first-child { margin-bottom: 2.586%; }
+    .member_popup:not(.homepage-member-popup) .member_popup_info h3 > span:first-child { margin-bottom: 15px; }
     .member_popup:not(.homepage-member-popup) .member_popup_info .career,
     .homepage-member-popup .member_popup_info .career { top: -3.448%; margin: 0 4.83%; padding: 0; }
+    .member_popup:not(.homepage-member-popup) .member_popup_info .career { top: -20px; }
     .member_popup:not(.homepage-member-popup) .member_popup_info .career h4,
     .homepage-member-popup .member_popup_info .career h4 { margin-bottom: 1.379%; }
     .member_popup:not(.homepage-member-popup) .member_popup_info .career li,
@@ -3356,6 +3361,7 @@ body.research-activity-page[data-activity-field="옥샘서재"] #research-activi
 
     .member_popup:not(.homepage-member-popup) .member-popup-nav__button,
     .homepage-member-popup .member-popup-nav__button { top: calc(4.83vw + 95px); }
+    .member_popup:not(.homepage-member-popup) > .closebtn { top: calc(1.724vw + 10px); }
     .member_popup:not(.homepage-member-popup) .member-popup-nav__button--prev,
     .homepage-member-popup .member-popup-nav__button--prev { left: calc(41.2% - 45px); }
     .member_popup:not(.homepage-member-popup) .member-popup-nav__button--next,
