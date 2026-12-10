@@ -8,8 +8,6 @@ const profilesById = new Map();
 let profilePopup;
 let previousFocus;
 let previousBodyOverflow = "";
-let pointerStart;
-let suppressNextMemberClick = false;
 let homeRenderMarked = false;
 let carouselInitialized = false;
 
@@ -120,40 +118,8 @@ function openProfilePopup(memberId, triggerCard) {
     profilePopup.querySelector(".closebtn").focus();
 }
 
-document.addEventListener("pointerdown", event => {
-    const card = event.target.closest?.(".member_roll .slide");
-    if (!card || card.classList.contains("member-placeholder")) {
-        pointerStart = null;
-        return;
-    }
-    pointerStart = { memberId: card.dataset.id, x: event.clientX, y: event.clientY };
-});
-
-document.addEventListener("pointerup", event => {
-    if (!pointerStart) return;
-    const start = pointerStart;
-    pointerStart = null;
-    const card = event.target.closest?.(".member_roll .slide");
-    const moved = Math.hypot(event.clientX - start.x, event.clientY - start.y);
-    if (card?.dataset.id === start.memberId && moved >= 10) {
-        suppressNextMemberClick = true;
-        window.setTimeout(() => {
-            suppressNextMemberClick = false;
-        }, 0);
-    }
-});
-
-document.addEventListener("pointercancel", () => {
-    pointerStart = null;
-    suppressNextMemberClick = false;
-});
-
 window.polalabOpenHomepageMemberPopup = card => {
     if (!card || card.classList.contains("member-placeholder")) return;
-    if (suppressNextMemberClick) {
-        suppressNextMemberClick = false;
-        return;
-    }
     openProfilePopup(card.dataset.id, card);
 };
 
@@ -185,6 +151,7 @@ function createProfileCard(profile) {
     card.className = "slide";
     card.dataset.id = profile.id;
     card.setAttribute("onclick", "window.polalabOpenHomepageMemberPopup(this)");
+    card.draggable = false;
     card.setAttribute("role", "button");
     card.setAttribute("aria-label", `${profile.role ? `${profile.role} ` : ""}${profile.name} 상세 보기`);
     card.tabIndex = 0;
@@ -193,6 +160,7 @@ function createProfileCard(profile) {
     image.src = profile.photo_url || defaultPhoto;
     image.alt = `${profile.name} 사진`;
     image.loading = "lazy";
+    image.draggable = false;
     addPhotoFallback(image);
 
     const heading = document.createElement("h3");
@@ -252,7 +220,7 @@ function initializeCarousel(profileCount) {
         speed: 600,
         pause: 3500,
         autoHover: true,
-        touchEnabled: true
+        touchEnabled: false
     };
 
     if (carouselInitialized) {
