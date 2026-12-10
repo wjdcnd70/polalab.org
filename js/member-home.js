@@ -118,10 +118,11 @@ function openProfilePopup(memberId, triggerCard) {
     profilePopup.querySelector(".closebtn").focus();
 }
 
-window.polalabOpenHomepageMemberPopup = card => {
+carousel?.addEventListener("click", event => {
+    const card = event.target.closest?.(".member_roll .slide[data-id]");
     if (!card || card.classList.contains("member-placeholder")) return;
     openProfilePopup(card.dataset.id, card);
-};
+}, true);
 
 document.addEventListener("keydown", event => {
     const card = event.target.closest?.(".member_roll .slide");
@@ -150,7 +151,6 @@ function createProfileCard(profile) {
     const card = document.createElement("li");
     card.className = "slide";
     card.dataset.id = profile.id;
-    card.setAttribute("onclick", "window.polalabOpenHomepageMemberPopup(this)");
     card.draggable = false;
     card.setAttribute("role", "button");
     card.setAttribute("aria-label", `${profile.role ? `${profile.role} ` : ""}${profile.name} 상세 보기`);
