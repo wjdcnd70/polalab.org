@@ -9,7 +9,7 @@ let profilePopup;
 let previousFocus;
 let previousBodyOverflow = "";
 let pointerStart;
-let ignoreClickUntil = 0;
+let suppressNextMemberClick = false;
 let homeRenderMarked = false;
 let carouselInitialized = false;
 
@@ -135,19 +135,23 @@ document.addEventListener("pointerup", event => {
     pointerStart = null;
     const card = event.target.closest?.(".member_roll .slide");
     const moved = Math.hypot(event.clientX - start.x, event.clientY - start.y);
-    if (card?.dataset.id !== start.memberId || moved >= 5) {
-        ignoreClickUntil = performance.now() + 500;
+    if (card?.dataset.id === start.memberId && moved >= 10) {
+        suppressNextMemberClick = true;
+        window.setTimeout(() => {
+            suppressNextMemberClick = false;
+        }, 0);
     }
 });
 
 document.addEventListener("pointercancel", () => {
     pointerStart = null;
+    suppressNextMemberClick = false;
 });
 
 window.polalabOpenHomepageMemberPopup = card => {
     if (!card || card.classList.contains("member-placeholder")) return;
-    if (performance.now() < ignoreClickUntil) {
-        ignoreClickUntil = 0;
+    if (suppressNextMemberClick) {
+        suppressNextMemberClick = false;
         return;
     }
     openProfilePopup(card.dataset.id, card);
