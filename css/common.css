@@ -3322,3 +3322,39 @@ body.research-activity-page[data-activity-field="옥샘서재"] #research-activi
 }
 .member_popup { z-index: 2147483000 !important; }
 .homepage-member-popup { z-index: 2147483000 !important; }
+
+/* 최소 가로폭 모드: 팝업은 화면보다 2px 좁게, 고정 크기의 항목은 비율에 맞춰 재배치 */
+@media (max-width: 600px) {
+    .member_popup,
+    .homepage-member-popup { overflow-x: hidden !important; }
+    .member_popup:not(.homepage-member-popup) .member_popup_box,
+    .homepage-member-popup .member_popup_box { width: calc(100vw - 2px); box-sizing: border-box; }
+    .member_popup:not(.homepage-member-popup) .member_popup_box { margin-top: 1.724%; }
+    .homepage-member-popup .member_popup_box { margin: 3.103% auto 18px; }
+
+    .member_popup:not(.homepage-member-popup) .member_popup_info,
+    .homepage-member-popup .member_popup_info { width: 100%; box-sizing: border-box; padding: 11.034% 0 7.586%; }
+    .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_photo,
+    .homepage-member-popup .member_popup_info .popup_photo { width: 220px; margin: -6.207% calc(54.8% - 220px) 3.448% 3.448%; }
+    .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_photo img,
+    .homepage-member-popup .member_popup_info .popup_photo img { width: 220px; height: auto; }
+
+    .member_popup:not(.homepage-member-popup) .member_popup_info h3,
+    .homepage-member-popup .member_popup_info h3 { margin: 0 0 12.586% 8.28%; }
+    .member_popup:not(.homepage-member-popup) .member_popup_info h3 > span:first-child,
+    .homepage-member-popup .member_popup_info h3 > span:first-child { margin-bottom: 2.586%; }
+    .member_popup:not(.homepage-member-popup) .member_popup_info .career,
+    .homepage-member-popup .member_popup_info .career { top: -3.448%; margin: 0 3px; padding: 0; }
+    .member_popup:not(.homepage-member-popup) .member_popup_info .career h4,
+    .homepage-member-popup .member_popup_info .career h4 { margin-bottom: 1.379%; }
+    .member_popup:not(.homepage-member-popup) .member_popup_info .career li,
+    .homepage-member-popup .member_popup_info .career li { padding-top: .69%; padding-bottom: .69%; }
+
+    .member_popup:not(.homepage-member-popup) .member-popup-nav__button,
+    .homepage-member-popup .member-popup-nav__button { top: calc(4.83% + 110px); }
+    .member_popup:not(.homepage-member-popup) .member-popup-nav__button--prev,
+    .homepage-member-popup .member-popup-nav__button--prev { left: calc(41.2% - 45px); }
+    .member_popup:not(.homepage-member-popup) .member-popup-nav__button--next,
+    .homepage-member-popup .member-popup-nav__button--next { right: calc(51% - 265px); }
+    .homepage-member-popup .closebtn { right: 4.83%; }
+}
