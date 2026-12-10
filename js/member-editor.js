@@ -33,6 +33,7 @@ function preparePopup(popup) {
     const box = popup.querySelector(".member_popup_box");
     const close = popup.querySelector(".closebtn");
     if (box && close && close.parentElement !== box) box.prepend(close);
+    if (popup.parentElement !== document.body) document.body.append(popup);
     popup.addEventListener("click", event => {
         if (event.target === popup) popup.style.display = "none";
     });
@@ -96,7 +97,6 @@ function createPopup(profile) {
     box.append(info);
     popup.append(close, box);
     preparePopup(popup);
-    document.querySelector("#contents")?.prepend(popup);
     return popup;
 }
 
