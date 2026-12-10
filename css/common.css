@@ -3286,7 +3286,7 @@ body.research-activity-page[data-activity-field="옥샘서재"] #research-activi
 .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_photo { float: right; width: 220px; margin: -36px var(--member-popup-title-inset) 20px 20px; }
 .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_photo img { display: block; width: 220px; height: auto; object-fit: contain; border-radius: 50%; }
 .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_text { display: block; }
-.member_popup:not(.homepage-member-popup) .member_popup_info .career { margin-top: 0; padding: 0 8px; }
+.member_popup:not(.homepage-member-popup) .member_popup_info .career { position: relative; top: -10px; margin-top: 0; padding: 0 8px; }
 .member_popup:not(.homepage-member-popup) .member_popup_info .career li { position: relative; padding-left: 18px; }
 .member_popup:not(.homepage-member-popup) .member_popup_info .career li::before,
 .homepage-member-popup .member_popup_info .career li::before { position: absolute; top: 15px; left: 0; width: 10.5px; height: 10.5px; border: 1px solid #aeb6ba; border-radius: 50%; background: radial-gradient(circle at 72% 76%, rgba(255, 255, 255, .92) 0 7%, rgba(255, 255, 255, .34) 8% 18%, transparent 32%), radial-gradient(circle at 22% 20%, rgba(55, 64, 70, .28), transparent 58%), radial-gradient(circle at 70% 72%, #d8dcde 10%, #aeb6ba 62%, #747f85 100%); box-shadow: inset -1px -1px 2px rgba(255, 255, 255, .8), inset 1px 1px 2px rgba(43, 52, 56, .32), 0 1px 1px rgba(0, 0, 0, .24); box-sizing: border-box; content: ""; }
