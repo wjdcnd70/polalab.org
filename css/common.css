@@ -500,7 +500,7 @@ u-full-width, .u-full-height, [class*=ncss-] * { box-sizing: border-box;}
 .homepage-member-popup { overflow-y: auto; z-index: 10002; }
 .homepage-member-popup .member_popup_box { position: relative; width: 580px; margin: 130px auto 0; padding: 0; text-align: left; }
 .member_popup.homepage-member-popup .closebtn { position: absolute; top: 10px; right: 14px; float: none; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: transparent; color: #555; font-size: 32px; line-height: 1; cursor: pointer; }
-.homepage-member-popup .member_popup_info { display: flow-root; width: 540px; margin: 0; padding: 64px 20px 44px; box-sizing: content-box; border-radius: 80px 0 80px 80px; }
+.homepage-member-popup .member_popup_info { display: flow-root; width: 540px; margin: 0; padding: 64px 20px 12px; box-sizing: content-box; border-radius: 80px 0 80px 80px; }
 .homepage-member-popup .member_popup_info .popup_photo { float: right; width: 220px; margin: -36px 78px 20px 20px; }
 .homepage-member-popup .member_popup_info .popup_photo img { display: block; width: 220px; height: auto; max-width: none; border-radius: 50%; object-fit: contain; box-shadow: 0 2px 4px rgba(0, 0, 0, .24); }
 .homepage-member-popup .popup_text { text-align: left; }
@@ -3318,7 +3318,7 @@ body.research-activity-page[data-activity-field="옥샘서재"] #research-activi
 @media (max-width: 600px) {
     .member_popup:not(.homepage-member-popup) .member_popup_box { width: 580px; }
     .homepage-member-popup .member_popup_box { width: 580px; margin: 18px auto; }
-    .homepage-member-popup .member_popup_info { display: flow-root; width: 540px; padding: 64px 20px 44px; }
+    .homepage-member-popup .member_popup_info { display: flow-root; width: 540px; padding: 64px 20px 12px; }
     .homepage-member-popup .member_popup_info .popup_photo { float: right; width: 220px; margin: -36px 78px 20px 20px; }
     .homepage-member-popup .member_popup_info .popup_photo img { width: 220px; height: auto; margin: 0; }
 }
@@ -3334,11 +3334,12 @@ body.research-activity-page[data-activity-field="옥샘서재"] #research-activi
     .member_popup:not(.homepage-member-popup) .member_popup_box > .closebtn { top: 17px; right: 10px; }
     .member_popup.homepage-member-popup .member_popup_box > .closebtn { top: 17px; right: 10px; }
     .member_popup:not(.homepage-member-popup) .member_popup_box { margin-top: 1.724%; }
-    .homepage-member-popup .member_popup_box { margin: 3.103% auto 18px; }
+    .homepage-member-popup .member_popup_box { margin: 1.724% auto 10px; }
 
     .member_popup:not(.homepage-member-popup) .member_popup_info,
     .homepage-member-popup .member_popup_info { width: 100%; box-sizing: border-box; padding: 11.034% 0 7.586%; }
-    .member_popup:not(.homepage-member-popup) .member_popup_info { padding-top: 64px; padding-bottom: 12px; }
+    .member_popup:not(.homepage-member-popup) .member_popup_info,
+    .homepage-member-popup .member_popup_info { padding-top: 64px; padding-bottom: 12px; }
     .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_photo,
     .homepage-member-popup .member_popup_info .popup_photo { width: 220px; margin: -6.207% calc(54.8% - 220px) 3.448% 3.448%; }
     .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_photo { margin-top: -36px; }
