@@ -3282,20 +3282,20 @@ body.research-activity-page[data-activity-field="옥샘서재"] #research-activi
 .homepage-member-popup .member_popup_info .popup_photo { flex: 0 0 180px; align-self: flex-end; }
 .homepage-member-popup .member_popup_info .popup_photo img { width: 180px; height: 180px; }
 .homepage-member-popup .member_popup_info .career { margin-top: 28px; }
-.member_popup:not(.homepage-member-popup) .member_popup_info { display: flow-root; width: 536px; padding: 64px 20px 44px; box-sizing: content-box; }
+.member_popup:not(.homepage-member-popup) .member_popup_info { display: flow-root; width: 540px; padding: 64px 20px 44px; box-sizing: content-box; }
 .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_photo { float: right; width: 220px; margin: -20px 0 20px 20px; }
 .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_photo img { display: block; width: 220px; height: auto; object-fit: contain; border-radius: 50%; }
 .member_popup:not(.homepage-member-popup) .member_popup_info > .popup_text { display: block; }
 .member_popup:not(.homepage-member-popup) .member_popup_info .career { margin-top: 0; }
 .member_popup:not(.homepage-member-popup) .member_popup_info h3 { text-align: left; padding-top: 0; margin: 0 0 73px 2em; line-height: 1.5; }
-.member_popup:not(.homepage-member-popup) .member_popup_box { position: relative; width: 576px; }
+.member_popup:not(.homepage-member-popup) .member_popup_box { position: relative; width: 580px; }
 .homepage-member-popup .member_popup_box { position: relative; }
 .member_popup .member_popup_box > .closebtn { position: absolute; top: 10px; right: 28px; z-index: 3; float: none; margin: 0; font-size: 40px; }
 @media (max-width: 600px) {
     .homepage-member-popup .member_popup_info { flex-direction: column; align-items: center; }
     .homepage-member-popup .popup_text { width: 100%; }
     .homepage-member-popup .member_popup_info .popup_photo { align-self: center; }
-    .member_popup:not(.homepage-member-popup) .member_popup_box { width: 576px; }
+    .member_popup:not(.homepage-member-popup) .member_popup_box { width: 580px; }
 }
 .member_popup { z-index: 2147483000 !important; }
 .homepage-member-popup { z-index: 2147483000 !important; }
