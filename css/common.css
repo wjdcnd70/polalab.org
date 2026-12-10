@@ -3296,6 +3296,9 @@ body.research-activity-page[data-activity-field="옥샘서재"] #research-activi
 .homepage-member-popup .member_popup_info .career li::before { top: 50%; transform: translateY(-50%); }
 .member_popup:not(.homepage-member-popup) .member_popup_info h3 { position: static; width: auto; transform: none; text-align: left; padding-top: 0; margin: 0 0 73px 28px; line-height: 1.5; }
 .member_popup:not(.homepage-member-popup) .member_popup_box { position: relative; width: 580px; }
+.member_popup:not(.homepage-member-popup) .member-popup-nav { position: absolute; top: 12px; left: 16px; z-index: 4; display: flex; gap: 6px; }
+.member_popup:not(.homepage-member-popup) .member-popup-nav__button { display: grid; width: 32px; height: 32px; padding: 0; place-items: center; border: 1px solid #d6c9ba; border-radius: 50%; background: rgba(255, 255, 255, .92); color: #795b49; font-size: 24px; line-height: 1; cursor: pointer; }
+.member_popup:not(.homepage-member-popup) .member-popup-nav__button:hover { background: #f4eee7; }
 .homepage-member-popup .member_popup_box { position: relative; }
 .member_popup .member_popup_box > .closebtn { position: absolute; top: 10px; right: 28px; z-index: 3; float: none; margin: 0; font-size: 40px; }
 @media (max-width: 600px) {
