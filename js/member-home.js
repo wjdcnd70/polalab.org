@@ -10,6 +10,7 @@ let previousBodyOverflow = "";
 let pointerStart;
 let ignoreClickUntil = 0;
 let homeRenderMarked = false;
+let carouselInitialized = false;
 
 function markHomeRendered() {
     if (!carousel || homeRenderMarked) return;
@@ -232,7 +233,7 @@ function initializeCarousel(profileCount) {
     const $ = window.jQuery;
     if (!$?.fn?.bxSlider || !carousel) return;
 
-    const wrapper = $(carousel).bxSlider({
+    const options = {
         slideWidth: 2000,
         slideMargin: 80,
         minSlides: visibleSlideCount,
@@ -247,9 +248,17 @@ function initializeCarousel(profileCount) {
         pause: 3500,
         autoHover: true,
         touchEnabled: true
-    });
+    };
 
-    wrapper.closest(".bx-wrapper")?.style.setProperty("--member-arrow-gap-position", "20%");
+    if (carouselInitialized) {
+        const slider = $(carousel).data("bxSlider");
+        slider?.reloadSlider?.(options);
+    } else {
+        $(carousel).bxSlider(options);
+        carouselInitialized = true;
+    }
+
+    carousel.closest(".bx-wrapper")?.style?.setProperty("--member-arrow-gap-position", "20%");
 }
 
 async function loadProfiles() {
