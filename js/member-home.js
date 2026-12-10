@@ -11,6 +11,7 @@ let profilePopup;
 let previousFocus;
 let previousBodyOverflow = "";
 let pointerStart;
+let ignoreClickUntil = 0;
 
 function closeProfilePopup() {
     if (!profilePopup) return;
@@ -78,7 +79,7 @@ function createProfilePopup() {
     return popup;
 }
 
-function openProfilePopup(memberId) {
+function openProfilePopup(memberId, triggerCard) {
     const profile = profilesById.get(memberId);
     if (!profile) return;
     profilePopup ||= createProfilePopup();
@@ -99,7 +100,10 @@ function openProfilePopup(memberId) {
         careerList.append(line);
     });
 
-    previousFocus = carousel?.querySelector(`[data-id="${CSS.escape(memberId)}"]`);
+    previousFocus = triggerCard?.isConnected
+        ? triggerCard
+        : [...(carousel?.querySelectorAll(".slide[data-id]") || [])]
+            .find(card => card.dataset.id === memberId) || null;
     previousBodyOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     profilePopup.style.display = "block";
@@ -122,11 +126,23 @@ document.addEventListener("pointerup", event => {
     pointerStart = null;
     const card = event.target.closest?.(".member_roll .slide");
     const moved = Math.hypot(event.clientX - start.x, event.clientY - start.y);
-    if (card?.dataset.id === start.memberId && moved < 5) openProfilePopup(start.memberId);
+    if (card?.dataset.id !== start.memberId || moved >= 5) {
+        ignoreClickUntil = performance.now() + 500;
+    }
 });
 
 document.addEventListener("pointercancel", () => {
     pointerStart = null;
+});
+
+document.addEventListener("click", event => {
+    const card = event.target.closest?.(".member_roll .slide");
+    if (!card || card.classList.contains("member-placeholder")) return;
+    if (performance.now() < ignoreClickUntil) {
+        ignoreClickUntil = 0;
+        return;
+    }
+    openProfilePopup(card.dataset.id, card);
 });
 
 document.addEventListener("keydown", event => {
@@ -134,7 +150,7 @@ document.addEventListener("keydown", event => {
     if (!card || card.classList.contains("member-placeholder")) return;
     if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        openProfilePopup(card.dataset.id);
+        openProfilePopup(card.dataset.id, card);
     }
 });
 
