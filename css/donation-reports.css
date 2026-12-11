@@ -58,10 +58,13 @@
 .donation-reports li a.donation-reports__view:hover { border-color: #9a6c58; background: #f8f3ea; }
 .collaboration-proposal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 92px; width: 100%; max-width: none; margin: 0 auto; color: #666; font-family: 'Noto Sans KR', sans-serif; }
 .collaboration-proposal__copy { min-width: 0; margin-right: 2em; }
+.collaboration-proposal__title { margin: 0 0 8px; color: inherit; font-size: 20px; font-weight: 700; line-height: 1.8; letter-spacing: -.03em; text-align: left; }
 .collaboration-proposal__intro { margin: 0 0 22px; font-size: 18px; line-height: 1.8; letter-spacing: -.03em; }
+.collaboration-proposal__intro { text-align: left; }
 .collaboration-proposal__intro p { margin: 0 0 16px; }
-.collaboration-proposal__intro ul { margin: 0 0 16px; padding-left: 1.3em; }
-.collaboration-proposal__intro li { margin: 4px 0; }
+.collaboration-proposal__intro ul { margin: 0 0 16px; padding: 0; list-style: none; }
+.collaboration-proposal__intro li { position: relative; margin: 4px 0; padding-left: 18px; }
+.collaboration-proposal__intro li::before { position: absolute; top: .75em; left: 0; width: 8px; height: 8px; transform: translateY(-50%); background: url('/images/common/ico_bullet.svg') center / contain no-repeat; content: ''; }
 .collaboration-proposal__form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
 .collaboration-proposal__form > label { display: grid; gap: 7px; color: #55514b; font-size: 15px; font-weight: 600; }
 .collaboration-proposal__form > label span { color: #a86e55; }
