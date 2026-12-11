@@ -2,8 +2,9 @@ for (const 복사버튼 of document.querySelectorAll("[data-copy-target]")) {
     복사버튼.addEventListener("click", async () => {
         const 원본 = document.getElementById(복사버튼.dataset.copyTarget);
         const 상태 = document.getElementById(복사버튼.dataset.copyStatus);
-        const 복사할내용 = 원본?.textContent.trim();
+        let 복사할내용 = 원본?.textContent.trim();
         if (!복사할내용 || !상태) return;
+        if (복사버튼.dataset.copyFormat === "account") 복사할내용 = 복사할내용.replace(/-/g, "");
 
         try {
             if (navigator.clipboard?.writeText) {
