@@ -36,7 +36,7 @@
 .donation-reports { width: min(1280px, calc(100% - 32px)); margin: 0 auto 36px; }
 #contents #info_box { margin-bottom: 20px; }
 .donation-reports p { color: #625d59; line-height: 1.7; }
-.donation-reports-copy > p { margin: 0 0 18px; color: #8a756b; font-size: 20px; font-weight: 400; }
+.donation-reports-copy > p { margin: 0 0 18px; color: #666; font-family: 'Noto Sans KR', sans-serif; font-size: 20px; font-weight: 400; line-height: 1.8; letter-spacing: -.03em; }
 .donation-reports { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 76px; }
 .donation-reports-copy { min-width: 0; }
 .donation-reports-copy > p,
@@ -52,7 +52,7 @@
 .donation-reports-pagination button:enabled:hover { border-color: #9a6c58; }
 .donation-reports li { --marker-left: 16px; --marker-width: 8px; --marker-gap: 10px; position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 14px 16px 14px calc(var(--marker-left) + var(--marker-width) + var(--marker-gap)); border-top: 1px solid #e7e2df; }
 .donation-reports li::before { position: absolute; top: 50%; left: var(--marker-left); width: var(--marker-width); height: 8px; transform: translateY(-50%); background: url("/images/common/ico_bullet.svg") center / contain no-repeat; content: ""; }
-.donation-reports li a { color: #76503f; font-size: 18px; font-weight: 400; text-underline-offset: 3px; }
+.donation-reports li a { color: #666; font-size: 20px; font-weight: 400; line-height: 1.8; letter-spacing: -.03em; text-underline-offset: 3px; }
 .donation-reports li a.donation-reports__view { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; box-sizing: border-box; padding: 4px 12px; border: 1px solid #d9cfc0; border-radius: 5px; color: #76503f; background: #fffdf8; font-size: 14px; text-decoration: none; white-space: nowrap; }
 .donation-reports li a.donation-reports__view:hover { border-color: #9a6c58; background: #f8f3ea; }
 @media (max-width: 760px) {
