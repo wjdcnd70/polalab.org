@@ -185,11 +185,15 @@
             return false;
         });
     </script><h1 class="sub_title">후원하기</h1>
+<div class="donation-tabs" role="tablist" aria-label="후원 정보">
+    <button type="button" id="donation-tab-support" class="donation-tabs__button is-active" role="tab" aria-selected="true" aria-controls="donation-panel-support" tabindex="0">후원하기</button>
+    <button type="button" id="donation-tab-reports" class="donation-tabs__button" role="tab" aria-selected="false" aria-controls="donation-panel-reports" tabindex="-1">기부금 활용실적</button>
+</div>
 <!--컨텐츠내용-->
-<div id="contents">
-    <!-- 3단 이미지 게시판 시작 -->
-    <div id="info_box">
-        <article class="donation-wrap">
+<div id="contents" class="donation-tab-content">
+    <section id="donation-panel-support" class="donation-tab-panel" role="tabpanel" aria-labelledby="donation-tab-support" tabindex="0">
+        <div id="info_box">
+            <article class="donation-wrap">
             <div class="info"> <strong class="subtitle-field">정책법령연구소에 대한 후원</strong> 사단법인 정책법령연구소는 개인 또는 기업, 단체의 후원을 받고 있습니다.
                 <br>
                 <!--
@@ -231,15 +235,13 @@
                 <div class="info">
                 </div>
 -->
-        </article>
-    </div>
-    
-    
-    <div class="line_box3"></div>
-    
-<h1 class="sub_title">기부금 활용실적</h1>
+            </article>
+        </div>
+    </section>
 
-    <section class="donation-reports" aria-label="기부금 활용실적 명세서">
+    <section id="donation-panel-reports" class="donation-tab-panel" role="tabpanel" aria-labelledby="donation-tab-reports" tabindex="0" hidden>
+        <h2 class="donation-tab-panel__heading">기부금 활용실적</h2>
+        <section class="donation-reports" aria-label="기부금 활용실적 명세서">
         <p id="donation-reports-status" role="status" aria-live="polite">기부금 활용실적을 불러오고 있습니다.</p>
         <div class="donation-reports-layout">
             <div class="donation-reports-list-panel">
@@ -254,8 +256,8 @@
                 <p id="donation-report-preview-empty">왼쪽 목록에서 실적을 선택해 주세요.</p>
             </section>
         </div>
+        </section>
     </section>
-    
     </div>
     
 
@@ -318,6 +320,7 @@
 <!--하단 정보 끝-->
     <script type="module" src="/js/member-login-menu.js"></script>
     <script type="module" src="/js/donation-reports.js"></script>
+    <script src="/js/donation-tabs.js" defer></script>
 </body>
 <script>
     $(function() {
