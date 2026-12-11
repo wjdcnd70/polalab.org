@@ -17,7 +17,7 @@
 .donation-tab-content .donation-intro-copy .info > .subtitle-field { display: block; margin-bottom: 8px; font-size: inherit; line-height: inherit; font-weight: 700; }
 .donation-tab-content .donation-intro-copy > .info:first-child { margin-top: 0; }
 .donation-tab-content .donation-wrap .enquire > .subtitle-field,
-.donation-tab-content .donation-wrap .account > .subtitle-field { display: block; margin-bottom: 8px; }
+.donation-tab-content .donation-wrap .account > .subtitle-field { display: block; margin-bottom: 8px; font-weight: 700; }
 .donation-tab-content .donation-wrap .enquire,
 .donation-tab-content .donation-wrap .account { margin-top: 48px; }
 .donation-tab-content .donation-details { margin: 0; }
