@@ -252,7 +252,7 @@ body.research-activity-page .sub_nav.work-activity-field-nav { width: min(1200px
 body.research-activity-page .sub_nav.work-activity-field-nav ul { align-items: flex-end; justify-content: flex-start; gap: 5px; }
 body.research-activity-page .sub_nav.work-activity-field-nav li { flex: 0 0 136px; }
 body.research-activity-page .sub_nav.work-activity-field-nav li:has(> a.checked) { flex-basis: 176px; }
-body.research-activity-page .sub_nav.work-activity-field-nav li a { display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; width: 100%; min-width: 0; height: 44px; box-sizing: border-box; padding: 6px 5px; border: 1px solid #d9cfc0; border-radius: 8px 8px 0 0; color: #55514b; background: linear-gradient(180deg, #fff 0%, #eeece8 100%); filter: drop-shadow(0 3px 3px rgba(57, 52, 45, .10)); font-family: 'Noto Sans KR', sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; transition: filter .2s ease, transform .2s ease, height .2s ease; }
+body.research-activity-page .sub_nav.work-activity-field-nav li a { display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; width: 100%; min-width: 0; height: 44px; box-sizing: border-box; padding: 6px 5px; border: 1px solid #d9cfc0; border-radius: 8px 8px 0 0; color: #55514b; background: linear-gradient(180deg, #fff 0%, #eeece8 100%); filter: drop-shadow(0 3px 3px rgba(57, 52, 45, .10)); font-family: 'Noto Sans KR', sans-serif; font-size: 15px; font-weight: 500; text-decoration: none; transition: filter .2s ease, transform .2s ease, height .2s ease; }
 body.research-activity-page .sub_nav.work-activity-field-nav li a:hover { filter: drop-shadow(0 4px 4px rgba(57, 52, 45, .16)); transform: translateY(-2px); }
 body.research-activity-page .sub_nav.work-activity-field-nav li a.checked { height: 58px; color: #292724; background: #fffdf8; border-bottom-color: #fffdf8; font-size: 18px; text-decoration: none; }
 body.research-activity-page .work_info { position: relative; width: min(1200px, calc(100% - 48px)); margin: 0 auto; box-sizing: border-box; border: 1px solid #d9cfc0; border-radius: 0 0 5px 5px; background: linear-gradient(90deg, #fffdf8 0%, #fffdf8 46%, #e5dccd 49%, #d7ccbb 50%, #f4eee3 51%, #fffdf8 54%, #fffdf8 100%); box-shadow: 0 18px 36px rgba(69, 54, 35, .12); }
@@ -282,7 +282,7 @@ body.research-activity-page .research-activity-public__attachment { border-color
     body.research-activity-page .sub_nav.work-activity-field-nav { width: calc(100% - 32px); margin-top: 24px; }
     body.research-activity-page .sub_nav.work-activity-field-nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
     body.research-activity-page .sub_nav.work-activity-field-nav li { width: 100%; }
-    body.research-activity-page .sub_nav.work-activity-field-nav li a { min-width: 0; height: 38px; gap: 5px; padding: 5px 3px; font-size: 12px; }
+    body.research-activity-page .sub_nav.work-activity-field-nav li a { min-width: 0; height: 38px; gap: 5px; padding: 5px 3px; font-size: 13px; }
     body.research-activity-page .sub_nav.work-activity-field-nav li a.checked { height: 48px; font-size: 16px; }
     body.research-activity-page .work_info { width: calc(100% - 32px); background: #fffdf8; }
     body.research-activity-page .work_info::before { display: none; }
@@ -3251,7 +3251,7 @@ div#work_02 {}
 #contents.research-activity-content #research-activity-public .library-pagination button:disabled { color: #c5bbb2; cursor: default; }
 
 /* 옥샘서재 페이지만 글자 크기와 굵기를 조정 */
-body.research-activity-page[data-activity-field="옥샘서재"] .sub_nav.work-activity-field-nav li a { font-size: 15px; font-weight: 700; }
+body.research-activity-page[data-activity-field="옥샘서재"] .sub_nav.work-activity-field-nav li a { font-size: 16px; font-weight: 700; }
 body.research-activity-page[data-activity-field="옥샘서재"] .sub_nav.work-activity-field-nav li a.checked { font-size: 19px; }
 body.research-activity-page[data-activity-field="옥샘서재"] #work_library .text_t { font-size: 20px; font-weight: 700; }
 body.research-activity-page[data-activity-field="옥샘서재"] #work_library .text_t p { font-size: 18px; font-weight: 400; }
@@ -3266,7 +3266,7 @@ body.research-activity-page[data-activity-field="옥샘서재"] #contents.resear
 body.research-activity-page[data-activity-field="옥샘서재"] #research-activity-public .library-item-navigation button { font-size: 14px; }
 body.research-activity-page[data-activity-field="옥샘서재"] #research-activity-public .library-item-navigation__position .library-item-current { font-size: 14px; }
 @media (max-width: 760px) {
-    body.research-activity-page[data-activity-field="옥샘서재"] .sub_nav.work-activity-field-nav li a { font-size: 13px; }
+    body.research-activity-page[data-activity-field="옥샘서재"] .sub_nav.work-activity-field-nav li a { font-size: 14px; }
     body.research-activity-page[data-activity-field="옥샘서재"] .sub_nav.work-activity-field-nav li a.checked { font-size: 17px; }
     body.research-activity-page[data-activity-field="옥샘서재"] h3.sub_title.research-activity-public-heading { font-size: 27px; }
 }
