@@ -51,25 +51,26 @@ const pdfTools = document.querySelector("#research-activity-public-pdf-tools");
 const pdfOpenLink = document.querySelector("#research-activity-public-pdf-open");
 const pdfDownloadLink = document.querySelector("#research-activity-public-pdf-download");
 const sourceLink = document.querySelector("#research-activity-public-source-link");
-const activityField = document.body.dataset.activityField || "정책·법령 연구";
-const activityLabel = document.body.dataset.activityLabel || `${activityField} 분야`;
-const activityKind = document.body.dataset.activityKind || "활동";
+const 분야탭목록 = Array.from(document.querySelectorAll(".work-activity-field-nav [role='tab']"));
+const 소개패널목록 = Array.from(document.querySelectorAll("#work_info .work_info_l"));
+const 활동제목 = document.querySelector("#research-activity-public-heading");
+const 페이지이동목록 = Array.from(browser.querySelectorAll(".library-list-pagination"));
+const 글이동목록 = Array.from(browser.querySelectorAll(".library-list-navigation"));
+const 페이지크기 = 10;
+let 선택된분야탭 = 분야탭목록.find(tab => tab.hash === window.location.hash) || 분야탭목록.find(tab => tab.getAttribute("aria-selected") === "true") || 분야탭목록[0];
+let 전체활동목록 = [];
+let 분야활동목록 = [];
+let 현재페이지 = 1;
+let 현재글번호 = 0;
+let 전체페이지수 = 0;
+let 불러오는중 = true;
+let 불러오기실패 = false;
 let attachmentPreviewGeneration = 0;
 
 function getPublicUrl(path) {
     if (path.startsWith("/")) return new URL(path, window.location.origin).href;
     if (/^https?:\/\//i.test(path)) return path;
     return supabase.storage.from("research-activity-assets").getPublicUrl(path).data.publicUrl;
-}
-
-function getFallbackActivities() {
-    const fallbackData = document.querySelector("#research-activity-fallback-data")?.textContent;
-    if (!fallbackData) return [];
-    try {
-        return JSON.parse(fallbackData);
-    } catch {
-        return [];
-    }
 }
 
 function showPdfPreview(url, filename) {
@@ -126,132 +127,208 @@ function renderActivity(activity, selectedButton) {
     }
 }
 
-let data = null;
-let error = null;
-if (supabase) {
-    ({ data, error } = await supabase
-        .from("research_activities")
-        .select("activity_id,activity_date,title,content,attachment_path,display_order")
-        .eq("activity_field", activityField)
-        .order("activity_date", { ascending: false })
-        .order("display_order", { ascending: true })
-        .order("created_at", { ascending: true }));
-}
-
-const activities = data?.length ? data : getFallbackActivities();
-if (error && !activities.length) {
-    status.textContent = `${activityLabel} ${activityKind}을 불러오지 못했습니다.`;
-} else if (!activities.length) {
-    status.textContent = `등록된 ${activityLabel} ${activityKind}이 없습니다.`;
-} else {
-    status.hidden = true;
-    browser.hidden = false;
-    const 페이지이동목록 = Array.from(browser.querySelectorAll(".library-list-pagination"));
-    const 페이지크기 = 페이지이동목록.length ? 10 : activities.length;
-    const 페이지수 = Math.ceil(activities.length / 페이지크기);
-    const 글이동목록 = Array.from(browser.querySelectorAll(".library-list-navigation"));
-    let 현재페이지 = 1;
-    let 현재글 = 0;
-
-    function 글이동하기(이동할번호) {
-        const 번호 = (이동할번호 + activities.length) % activities.length;
-        const 페이지 = Math.floor(번호 / 페이지크기) + 1;
-        if (페이지 !== 현재페이지) {
-            목록표시(페이지, 번호);
-        } else {
-            list.children[번호 % 페이지크기]?.querySelector("button")?.click();
-        }
-    }
-
-    function 목록표시(페이지, 선택할글 = (페이지 - 1) * 페이지크기) {
-        if (페이지 < 1 || 페이지 > 페이지수) return;
-        현재페이지 = 페이지;
-        const 시작 = (페이지 - 1) * 페이지크기;
-        list.replaceChildren();
-
-        for (const [인덱스, activity] of activities.slice(시작, 시작 + 페이지크기).entries()) {
-            const item = document.createElement("li");
+function 목록도구갱신() {
+    전체페이지수 = Math.ceil(분야활동목록.length / 페이지크기);
+    for (const navigation of 페이지이동목록) {
+        navigation.hidden = 전체페이지수 <= 1;
+        const pageButtons = navigation.querySelector(".library-pagination__pages");
+        pageButtons.replaceChildren();
+        const firstPage = Math.max(1, Math.min(현재페이지 - 1, 전체페이지수 - 2));
+        for (let page = firstPage; page <= Math.min(전체페이지수, firstPage + 2); page += 1) {
             const button = document.createElement("button");
             button.type = "button";
-            button.textContent = activity.title;
-            button.title = activity.title;
-            button.setAttribute("aria-label", activity.title);
-            button.setAttribute("aria-pressed", "false");
-            button.addEventListener("click", () => {
-                현재글 = 시작 + 인덱스;
-                if (글이동목록.length) {
-                    for (const 이동도구 of 글이동목록) {
-                        이동도구.querySelector(".library-item-current").textContent = String(현재글 + 1);
-                    }
-                }
-                renderActivity(activity, button);
-            });
-            item.append(button);
-            list.append(item);
+            button.className = "library-pagination__page";
+            button.setAttribute("aria-controls", list.id);
+            button.addEventListener("click", () => 페이지표시(page));
+            pageButtons.append(button);
         }
-
-        for (const 이동도구 of 페이지이동목록) {
-            이동도구.querySelectorAll(".library-pagination__page").forEach((버튼, 인덱스) => {
-                const 번호 = (페이지 + 페이지수 + 인덱스 - 2) % 페이지수 + 1;
-                버튼.hidden = 페이지수 === 2 && 인덱스 === (페이지 === 1 ? 0 : 2);
-                버튼.dataset.page = String(번호);
-                if (번호 === 페이지) {
-                    const 현재페이지표시 = document.createElement("span");
-                    현재페이지표시.className = "library-pagination__current-page";
-                    현재페이지표시.textContent = String(번호);
-                    const 전체페이지표시 = document.createElement("span");
-                    전체페이지표시.className = "library-pagination__total-pages";
-                    전체페이지표시.textContent = String(페이지수);
-                    버튼.replaceChildren(현재페이지표시, document.createTextNode(" / "), 전체페이지표시);
-                } else {
-                    버튼.textContent = String(번호);
-                }
-                버튼.setAttribute("aria-label", 번호 === 페이지 ? `전체 ${페이지수} 페이지 중 ${번호} 페이지` : `${번호} 페이지`);
-                if (번호 === 페이지) {
-                    버튼.setAttribute("aria-current", "page");
-                } else {
-                    버튼.removeAttribute("aria-current");
-                }
-            });
-        }
-        list.children[선택할글 - 시작]?.querySelector("button")?.click();
+        navigation.querySelector('[data-page-action="previous"]').disabled = 전체페이지수 <= 1;
+        navigation.querySelector('[data-page-action="next"]').disabled = 전체페이지수 <= 1;
     }
 
-    function 페이지이동하기(페이지) {
-        if (페이지 === 현재페이지) return;
-        const 시작 = (페이지 - 1) * 페이지크기;
-        const 선택할글 = Math.min(시작 + 현재글 % 페이지크기, activities.length - 1);
-        목록표시(페이지, 선택할글);
+    for (const navigation of 글이동목록) {
+        navigation.hidden = 분야활동목록.length === 0;
+        navigation.querySelector(".library-item-current").textContent = 분야활동목록.length ? String(현재글번호 + 1) : "0";
+        navigation.querySelector(".library-item-total").textContent = String(분야활동목록.length);
     }
 
-    if (페이지수 > 1) {
-        for (const 이동도구 of 페이지이동목록) {
-            const 번호목록 = 이동도구.querySelector(".library-pagination__pages");
-            이동도구.querySelector('[data-page-action="previous"]')?.addEventListener("click", () => 페이지이동하기((현재페이지 + 페이지수 - 2) % 페이지수 + 1));
-            이동도구.querySelector('[data-page-action="next"]')?.addEventListener("click", () => 페이지이동하기(현재페이지 % 페이지수 + 1));
-            for (let 자리 = 0; 자리 < 3; 자리++) {
-                const 버튼 = document.createElement("button");
-                버튼.type = "button";
-                버튼.className = "library-pagination__page";
-                버튼.setAttribute("aria-controls", list.id);
-                버튼.addEventListener("click", () => {
-                    페이지이동하기(Number(버튼.dataset.page));
-                    번호목록.querySelector('[aria-current="page"]')?.focus({ preventScroll: true });
-                });
-                번호목록.append(버튼);
+    for (const navigation of 페이지이동목록) {
+        navigation.querySelectorAll(".library-pagination__page").forEach((button, index) => {
+            const firstPage = Math.max(1, Math.min(현재페이지 - 1, 전체페이지수 - 2));
+            const page = firstPage + index;
+            button.hidden = page > 전체페이지수;
+            button.dataset.page = String(page);
+            if (page === 현재페이지) {
+                const current = document.createElement("span");
+                current.className = "library-pagination__current-page";
+                current.textContent = String(page);
+                const total = document.createElement("span");
+                total.className = "library-pagination__total-pages";
+                total.textContent = String(전체페이지수);
+                button.replaceChildren(current, document.createTextNode(" / "), total);
+                button.setAttribute("aria-current", "page");
+                button.setAttribute("aria-label", `전체 ${전체페이지수} 페이지 중 ${page} 페이지`);
+            } else {
+                button.textContent = String(page);
+                button.removeAttribute("aria-current");
+                button.setAttribute("aria-label", `${page} 페이지`);
             }
-            이동도구.hidden = false;
-        }
+        });
     }
-
-    if (글이동목록.length) {
-        for (const 이동도구 of 글이동목록) {
-            이동도구.querySelector(".library-item-total").textContent = String(activities.length);
-            이동도구.querySelector(".library-item-previous").addEventListener("click", () => 글이동하기(현재글 - 1));
-            이동도구.querySelector(".library-item-next").addEventListener("click", () => 글이동하기(현재글 + 1));
-            이동도구.hidden = false;
-        }
-    }
-
-    목록표시(1);
 }
+
+function 활동선택(index) {
+    if (!분야활동목록.length) return;
+    현재글번호 = (index + 분야활동목록.length) % 분야활동목록.length;
+    const page = Math.floor(현재글번호 / 페이지크기) + 1;
+    if (page !== 현재페이지) {
+        페이지표시(page, 현재글번호);
+        return;
+    }
+    for (const navigation of 글이동목록) {
+        navigation.querySelector(".library-item-current").textContent = String(현재글번호 + 1);
+    }
+    const localButton = list.children[현재글번호 % 페이지크기]?.querySelector("button");
+    if (localButton) renderActivity(분야활동목록[현재글번호], localButton);
+}
+
+function 페이지표시(page, selectedIndex = (page - 1) * 페이지크기) {
+    if (!분야활동목록.length || page < 1 || page > 전체페이지수) return;
+    현재페이지 = page;
+    const start = (page - 1) * 페이지크기;
+    list.replaceChildren();
+    for (const [index, activity] of 분야활동목록.slice(start, start + 페이지크기).entries()) {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = activity.title;
+        button.title = activity.title;
+        button.setAttribute("aria-label", activity.title);
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", () => {
+            현재글번호 = start + index;
+            for (const navigation of 글이동목록) navigation.querySelector(".library-item-current").textContent = String(현재글번호 + 1);
+            renderActivity(activity, button);
+        });
+        item.append(button);
+        list.append(item);
+    }
+    목록도구갱신();
+    const buttonIndex = Math.max(0, Math.min(selectedIndex - start, list.children.length - 1));
+    list.children[buttonIndex]?.querySelector("button")?.click();
+}
+
+function 선택분야표시() {
+    const field = 선택된분야탭.dataset.activityField;
+    const label = 선택된분야탭.dataset.activityLabel;
+    status.hidden = false;
+    browser.hidden = true;
+    detail.hidden = true;
+    attachment.hidden = true;
+    list.replaceChildren();
+    if (불러오기실패) {
+        status.textContent = `${label}을 불러오지 못했습니다.`;
+        return;
+    }
+    분야활동목록 = 전체활동목록.filter(activity => activity.activity_field === field);
+    if (!분야활동목록.length) {
+        status.textContent = `등록된 ${label}이 없습니다.`;
+        목록도구갱신();
+        return;
+    }
+    현재페이지 = 1;
+    현재글번호 = 0;
+    status.hidden = true;
+    browser.hidden = false;
+    목록도구갱신();
+    페이지표시(1);
+}
+
+function 분야선택(tab, updateAddress = true) {
+    선택된분야탭 = tab;
+    const tabPanelId = tab.getAttribute("aria-controls");
+    for (const fieldTab of 분야탭목록) {
+        const selected = fieldTab === tab;
+        fieldTab.setAttribute("aria-selected", String(selected));
+        fieldTab.tabIndex = selected ? 0 : -1;
+        fieldTab.classList.toggle("checked", selected);
+        if (selected) fieldTab.setAttribute("aria-current", "page");
+        else fieldTab.removeAttribute("aria-current");
+    }
+    for (const panel of 소개패널목록) panel.hidden = panel.id !== tabPanelId;
+    document.body.dataset.activityField = tab.dataset.activityField;
+    document.body.dataset.activityLabel = tab.dataset.activityLabel;
+    활동제목.textContent = tab.dataset.heading;
+    document.querySelector(".research-activity-public__list-panel").setAttribute("aria-label", `${tab.dataset.activityLabel} 목록`);
+    if (updateAddress) history.replaceState(null, "", `${location.pathname}${location.search}${tab.hash}`);
+    if (불러오는중) {
+        status.hidden = false;
+        browser.hidden = true;
+        status.textContent = `${tab.dataset.activityLabel}을 불러오고 있습니다.`;
+    } else {
+        선택분야표시();
+    }
+}
+
+for (const [index, tab] of 분야탭목록.entries()) {
+    tab.addEventListener("click", event => {
+        event.preventDefault();
+        분야선택(tab);
+    });
+    tab.addEventListener("keydown", event => {
+        let nextIndex = index;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % 분야탭목록.length;
+        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + 분야탭목록.length) % 분야탭목록.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = 분야탭목록.length - 1;
+        else return;
+        event.preventDefault();
+        분야선택(분야탭목록[nextIndex]);
+        분야탭목록[nextIndex].focus();
+    });
+}
+
+document.addEventListener("click", event => {
+    const link = event.target.closest('a[href*="#field-"]');
+    if (!link || link.matches('[role="tab"]')) return;
+    const address = new URL(link.href, location.href);
+    if (address.origin !== location.origin || address.pathname !== location.pathname) return;
+    const tab = 분야탭목록.find(fieldTab => fieldTab.hash === address.hash);
+    if (!tab) return;
+    event.preventDefault();
+    분야선택(tab);
+});
+
+const 초기분야탭 = 분야탭목록.find(tab => tab.hash === location.hash) || 선택된분야탭;
+분야선택(초기분야탭, false);
+
+for (const navigation of 페이지이동목록) {
+    navigation.addEventListener("click", event => {
+        const action = event.target.closest("[data-page-action]")?.dataset.pageAction;
+        if (!action || 전체페이지수 <= 1) return;
+        const nextPage = action === "previous"
+            ? (현재페이지 + 전체페이지수 - 2) % 전체페이지수 + 1
+            : 현재페이지 % 전체페이지수 + 1;
+        페이지표시(nextPage);
+    });
+}
+for (const navigation of 글이동목록) {
+    navigation.querySelector(".library-item-previous").addEventListener("click", () => 활동선택(현재글번호 - 1));
+    navigation.querySelector(".library-item-next").addEventListener("click", () => 활동선택(현재글번호 + 1));
+}
+
+if (supabase) {
+    const { data, error } = await supabase
+        .from("research_activities")
+        .select("activity_id,activity_field,activity_date,title,content,attachment_path,display_order,created_at")
+        .in("activity_field", 분야탭목록.map(tab => tab.dataset.activityField))
+        .order("activity_date", { ascending: false })
+        .order("display_order", { ascending: true })
+        .order("created_at", { ascending: true });
+    전체활동목록 = data || [];
+    불러오기실패 = Boolean(error);
+} else {
+    불러오기실패 = true;
+}
+불러오는중 = false;
+선택분야표시();

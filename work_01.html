@@ -93,8 +93,8 @@
                     <li class="dropbtn checked" aria-current="page" onclick="window.location.href='work_01.html'">연구소 활동</li>
                     <div class="dropdown-content">
                         <a class="ico_right" href="work_01.html">정책·법령 연구</a>
-        <a class="ico_right" href="work_05.html">공익활동</a>
-                        <a class="ico_right" href="work_04.html">기타 분야</a>
+        <a class="ico_right" href="work_01.html#field-public-interest">공익활동</a>
+                        <a class="ico_right" href="work_01.html#field-other">기타 분야</a>
                     </div>
                 </div>
 
@@ -154,7 +154,7 @@
                 <li>
                     <h1>연구소 활동</h1>
                     <a class="ico_right" href="work_01.html">정책·법령 연구</a>
-                    <a class="ico_right" href="work_05.html">공익활동</a>
+                    <a class="ico_right" href="work_01.html#field-public-interest">공익활동</a>
                 </li>
                 <li class="etc_btns">
                     <h1>연구소 소식</h1>
@@ -175,33 +175,46 @@
     
     <script>
         //클래스의 a링크(메뉴)클릭시 스크롤바 자연스럽게 내려간다
-        $(".mainmenu a").on("click", function() {
-            var targetMenu = $(this).attr("href");
-            var pos = $(targetMenu).offset().top - 0;
-            $("body, html").animate({
-                scrollTop: pos
-            }, 1000);
-            return false;
+        $(".mainmenu a").on("click", function(event) {
+            const url = new URL(this.href, window.location.href);
+            if (url.origin !== window.location.origin || url.pathname !== window.location.pathname || !url.hash) return;
+            const target = document.querySelector(url.hash);
+            if (!target) return;
+            event.preventDefault();
+            $("body, html").animate({ scrollTop: $(target).offset().top }, 1000);
         });
     </script>
 
 
 <div class="sub_nav work-activity-field-nav">
-    <ul>
-        <li><a href="work_01.html" class="checked" aria-current="page">정책·법령 연구</a></li>
-        <li><a href="work_05.html">공익활동</a></li>
-        <li><a href="work_04.html">기타 분야</a></li>
+    <ul role="tablist" aria-label="연구소 활동 분야">
+        <li><a href="#field-policy" id="activity-tab-policy" class="checked" role="tab" aria-selected="true" aria-controls="activity-panel-policy" tabindex="0" data-activity-field="정책·법령 연구" data-activity-label="정책·법령 연구 활동" data-heading="정책·법령 연구 활동">정책·법령 연구</a></li>
+        <li><a href="#field-public-interest" id="activity-tab-public-interest" role="tab" aria-selected="false" aria-controls="activity-panel-public-interest" tabindex="-1" data-activity-field="공익활동" data-activity-label="공익활동" data-heading="공익활동">공익활동</a></li>
+        <li><a href="#field-other" id="activity-tab-other" role="tab" aria-selected="false" aria-controls="activity-panel-other" tabindex="-1" data-activity-field="기타" data-activity-label="기타 분야 활동" data-heading="기타 분야 활동">기타 분야</a></li>
     </ul>
 </div>
 
 
 <div class="work_info" id="work_info">
-    <div class="work_info_l" id="work_01">
+    <div class="work_info_l" id="activity-panel-policy" role="tabpanel" aria-labelledby="activity-tab-policy">
         <div class="text_t">
             <strong>정책과 법령이 헌법에 부합하고, 현장에서 효과적이고 일관되게 집행되도록 연구합니다.</strong><br>
             지방분권 시대의 자치법령을 비롯해 새로운 정책과 법령이 널리 이해되고 안정적으로 정착하도록 살핍니다. 정책의 영향을 받는 시민·기업·기관의 목소리를 경청하고, 여러 분야의 자료와 의견을 바탕으로 변화의 흐름을 파악해 필요한 대응과 실효성 있는 정책 방향을 모색합니다.
         </div>
         <div class="work_img_t"> <img src="/images/img_work_03.jpg" alt="정책·법령 연구를 위해 자료를 함께 검토하는 연구진"> </div>
+    </div>
+    <div class="work_info_l" id="activity-panel-public-interest" role="tabpanel" aria-labelledby="activity-tab-public-interest" hidden>
+        <div class="text_t">
+            <strong>지역사회와 공익을 위한 연구·강연·법률 지원과 연대 활동을 소개합니다.</strong>
+            <p>연구소는 지역사회가 마주한 공익적 과제를 함께 살피고, 분야별 전문가와 시민의 지식과 경험을 나누는 활동을 이어갑니다. 연구와 토론, 법률 지원과 연대를 통해 사회의 다양한 목소리를 듣고 실질적인 대안을 모색하며, 그 과정과 성과를 지역사회와 공유합니다. 앞으로도 공익을 넓히는 협력의 장을 꾸준히 마련하겠습니다.</p>
+        </div>
+        <div class="work_img_t"><img src="/images/img_work_02.jpg" alt="지역사회와 협력하고 연대하는 공익활동 이미지"></div>
+    </div>
+    <div class="work_info_l" id="activity-panel-other" role="tabpanel" aria-labelledby="activity-tab-other" hidden>
+        <div class="text_t">
+            <strong>상사, 인권 등 신장을 위한 문화행사의 기획 및 개최, 관련 개인 및 단체 지원, 국제교류 및 연대활동 등을 합니다.</strong>
+        </div>
+        <div class="work_img_t"><img src="/images/img_work_04.jpg" alt="인권과 공익을 위한 문화행사와 연대활동 이미지"></div>
     </div>
 </div>
 
@@ -211,7 +224,7 @@
 <div class="line_box">&nbsp;</div>
 
 
-<h3 class="sub_title research-activity-public-heading">정책·법령 연구 활동</h3>
+<h3 id="research-activity-public-heading" class="sub_title research-activity-public-heading">정책·법령 연구 활동</h3>
 
 
 
@@ -288,8 +301,8 @@
                 <li>
                     <h1>연구소 활동</h1>
                     <a class="ico_right" href="work_01.html">정책·법령 연구</a>
-                    <a class="ico_right" href="work_05.html">공익활동</a>
-                    <a class="ico_right" href="work_04.html">기타 분야</a>
+                    <a class="ico_right" href="work_01.html#field-public-interest">공익활동</a>
+                    <a class="ico_right" href="work_01.html#field-other">기타 분야</a>
                 </li>
                 <li class="etc_btns">
                     <h1>연구소 소식</h1>

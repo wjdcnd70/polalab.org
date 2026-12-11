@@ -93,8 +93,8 @@
                     <li class="dropbtn" onclick="window.location.href='work_01.html'">연구소 활동</li>
                     <div class="dropdown-content">
                         <a class="ico_right" href="work_01.html">정책·법령 연구</a>
-        <a class="ico_right" href="work_05.html">공익활동</a>
-                        <a class="ico_right" href="work_04.html">기타 분야</a>
+        <a class="ico_right" href="work_01.html#field-public-interest">공익활동</a>
+                        <a class="ico_right" href="work_01.html#field-other">기타 분야</a>
                     </div>
                 </div>
 
@@ -154,7 +154,7 @@
                 <li>
                     <h1>연구소 활동</h1>
                     <a class="ico_right" href="work_01.html">정책·법령 연구</a>
-                    <a class="ico_right" href="work_05.html">공익활동</a>
+                    <a class="ico_right" href="work_01.html#field-public-interest">공익활동</a>
                 </li>
                 <li class="etc_btns">
                     <h1>연구소 소식</h1>
@@ -175,13 +175,13 @@
     
     <script>
         //클래스의 a링크(메뉴)클릭시 스크롤바 자연스럽게 내려간다
-        $(".mainmenu a").on("click", function() {
-            var targetMenu = $(this).attr("href");
-            var pos = $(targetMenu).offset().top - 0;
-            $("body, html").animate({
-                scrollTop: pos
-            }, 1000);
-            return false;
+        $(".mainmenu a").on("click", function(event) {
+            const url = new URL(this.href, window.location.href);
+            if (url.origin !== window.location.origin || url.pathname !== window.location.pathname || !url.hash) return;
+            const target = document.querySelector(url.hash);
+            if (!target) return;
+            event.preventDefault();
+            $("body, html").animate({ scrollTop: $(target).offset().top }, 1000);
         });
     </script>
 <div class="sub_nav">
@@ -237,8 +237,8 @@
                 <li>
                     <h1>연구소 활동</h1>
                     <a class="ico_right" href="work_01.html">정책·법령 연구</a>
-                    <a class="ico_right" href="work_05.html">공익활동</a>
-                    <a class="ico_right" href="work_04.html">기타 분야</a>
+                    <a class="ico_right" href="work_01.html#field-public-interest">공익활동</a>
+                    <a class="ico_right" href="work_01.html#field-other">기타 분야</a>
                 </li>
                 <li class="etc_btns">
                     <h1>연구소 소식</h1>
