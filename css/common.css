@@ -834,6 +834,7 @@ u-full-width, .u-full-height, [class*=ncss-] * { box-sizing: border-box;}
 #contents.research-activity-content #research-activity-public { display: grid; grid-template-columns: minmax(0, 25fr) minmax(0, 75fr); gap: 28px; min-width: 0; text-align: left; }
 body.research-activity-page[data-activity-field="입법"] #contents.research-activity-content #research-activity-public { grid-template-columns: minmax(0, 35fr) minmax(0, 65fr); }
 body.research-activity-page[data-activity-field="입법"] #research-activity-public .research-activity-public__text h4 { font-size: 20px; }
+body.research-activity-page[data-activity-field="입법"] #research-activity-public .research-activity-public__list-panel button { font-size: 16px; }
 #contents.research-activity-content #research-activity-public .research-activity-public__list-panel { min-width: 0; max-width: none; width: calc(100% + 30px); height: auto; margin-left: -20px; overflow: visible; }
 .research-activity-public__list-panel ul { margin: 0; padding: 0; list-style: none; }
 .research-activity-public__list-panel li { position: relative; margin: 0; padding: 14px 2px; border-top: 1px solid #e7e2df; }
