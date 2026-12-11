@@ -227,9 +227,9 @@ const RESEARCH_ACTIVITY_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image
 const RESEARCH_ACTIVITY_FILE_TYPES = new Set(["application/pdf", ...RESEARCH_ACTIVITY_IMAGE_TYPES]);
 let RESEARCH_ACTIVITY_FIELDS = new Set(["정책·법령 연구", "공익활동", "기타", "언론보도", "옥샘서재"]);
 const ADMIN_PAGE_BY_FIELD = new Map([
-	["정책·법령 연구", "/work_01.html"],
-	["공익활동", "/work_01.html#field-public-interest"],
-    ["기타", "/work_01.html#field-other"],
+	["정책·법령 연구", "/work.html"],
+	["공익활동", "/work.html#field-public-interest"],
+    ["기타", "/work.html#field-other"],
     ["언론보도", "/news.html"],
     ["옥샘서재", "/library.html"]
 ]);

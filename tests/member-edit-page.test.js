@@ -4,7 +4,7 @@ import test from "node:test";
 
 const page = await readFile(new URL("../member-edit.html", import.meta.url), "utf8");
 const homePage = await readFile(new URL("../index.html", import.meta.url), "utf8");
-const legislativeActivitiesPage = await readFile(new URL("../work_01.html", import.meta.url), "utf8");
+const legislativeActivitiesPage = await readFile(new URL("../work.html", import.meta.url), "utf8");
 const publicResearchActivitiesScript = await readFile(new URL("../js/research-activities-public.js", import.meta.url), "utf8");
 const defaultResearchActivityPdf = await readFile(new URL("../output/pdf/research-activity-default.pdf", import.meta.url));
 const bookRingsImage = await readFile(new URL("../images/common/book-rings.svg", import.meta.url), "utf8");
