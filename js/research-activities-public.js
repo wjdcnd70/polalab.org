@@ -1,5 +1,43 @@
 import { supabase } from "./supabase-client.js";
 
+function setActivityFieldTabWidths() {
+    const nav = document.querySelector(".sub_nav.work-activity-field-nav");
+    const list = nav?.querySelector("ul");
+    if (!nav || !list) return;
+
+    for (const item of list.querySelectorAll(":scope > li")) {
+        const link = item.querySelector(":scope > a");
+        if (!link) continue;
+
+        const measuredItem = item.cloneNode(true);
+        const measuredLink = measuredItem.querySelector(":scope > a");
+        measuredItem.removeAttribute("style");
+        measuredLink.removeAttribute("style");
+        measuredItem.style.cssText = "position:absolute!important;left:-10000px!important;top:0!important;flex:0 0 auto!important;width:max-content!important;visibility:hidden!important;";
+        measuredLink.style.cssText = "width:max-content!important;transition:none!important;";
+        list.append(measuredItem);
+
+        measuredLink.classList.remove("checked");
+        const inactiveWidth = measuredLink.getBoundingClientRect().width;
+        measuredLink.classList.add("checked");
+        const activeWidth = measuredLink.getBoundingClientRect().width;
+        measuredItem.remove();
+
+        const stableWidth = Math.ceil(Math.max(inactiveWidth, activeWidth));
+        item.style.flex = `0 0 ${stableWidth}px`;
+        item.style.width = `${stableWidth}px`;
+        link.style.width = `${stableWidth}px`;
+    }
+}
+
+setActivityFieldTabWidths();
+document.fonts?.ready.then(setActivityFieldTabWidths);
+let activityFieldTabResizeTimer;
+window.addEventListener("resize", () => {
+    window.clearTimeout(activityFieldTabResizeTimer);
+    activityFieldTabResizeTimer = window.setTimeout(setActivityFieldTabWidths, 100);
+});
+
 const status = document.querySelector("#research-activity-public-status");
 const browser = document.querySelector("#research-activity-public");
 const list = document.querySelector("#research-activity-public-list");
