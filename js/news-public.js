@@ -1,12 +1,16 @@
 import { supabase } from "./supabase-client.js";
 
-const status = document.querySelector("#research-activity-public-status");
-const browser = document.querySelector("#research-activity-public");
-const list = document.querySelector("#research-activity-public-list");
-const detail = document.querySelector("#research-activity-public-detail");
-const title = document.querySelector("#research-activity-public-title");
-const previewFrame = document.querySelector("#press-news-preview-frame");
-const previewZoom = document.querySelector("#press-news-preview-zoom");
+const panel = document.querySelector("#press-panel") || document;
+const status = panel.querySelector("#research-activity-public-status");
+const browser = panel.querySelector("#research-activity-public");
+const list = panel.querySelector("#research-activity-public-list");
+const detail = panel.querySelector("#research-activity-public-detail");
+const title = panel.querySelector("#research-activity-public-title");
+const previewFrame = panel.querySelector("#press-news-preview-frame");
+const previewZoom = panel.querySelector("#press-news-preview-zoom");
+if (!status || !browser || !list || !detail || !title || !previewFrame || !previewZoom) {
+    throw new Error("언론보도 패널 구성을 찾을 수 없습니다.");
+}
 const activityField = document.body.dataset.activityField || "언론보도";
 
 function updatePreviewZoom() {

@@ -103,7 +103,7 @@
                     <li class="dropbtn" onclick="window.location.href='news.html'">연구소 소식</li>
                     <div class="dropdown-content">
                         <a href="news.html">언론보도</a>
-                       <a href="library.html">옥샘서재</a>
+                       <a href="news.html#field-oksam">옥샘서재</a>
                     </div>
                 </div>
 
@@ -159,7 +159,7 @@
                 <li class="etc_btns">
                     <h1>연구소 소식</h1>
                     <a href="news.html">언론보도</a>
-                    <a href="library.html">옥샘서재</a>
+                    <a href="news.html#field-oksam">옥샘서재</a>
                 </li>
                 <li class="etc_btns">
                     <h1>후원하기</h1>
@@ -186,15 +186,13 @@
     </script>
 
 
-<div class="sub_nav work-activity-field-nav" aria-label="연구소 소식 메뉴">
-    <ul>
-        <li><a href="news.html" class="checked" aria-current="page">언론보도</a></li>
-<!--        <li><a href="letter.html">뉴스레터</a></li>-->
-        <li><a href="library.html">옥샘서재</a></li>
+<div class="sub_nav work-activity-field-nav news-field-nav" aria-label="연구소 소식 메뉴">
+    <ul role="tablist">
+        <li><a id="news-tab-press" href="#field-press" role="tab" aria-controls="press-panel" aria-selected="true" aria-current="page" class="checked">언론보도</a></li>
+        <li><a id="news-tab-oksam" href="#field-oksam" role="tab" aria-controls="oksam-panel" aria-selected="false" tabindex="-1">옥샘서재</a></li>
     </ul>
 </div>
-
-
+<section id="press-panel" class="news-tab-panel" role="tabpanel" aria-labelledby="news-tab-press">
 <div class="work_info" id="work_info">
     <div class="work_info_l" id="work_news">
         <div class="text_t">
@@ -265,6 +263,77 @@
         </div>
     </div>
 </div>
+</section>
+<section id="oksam-panel" class="news-tab-panel" role="tabpanel" aria-labelledby="news-tab-oksam" data-activity-field="옥샘서재" data-activity-label="옥샘서재" hidden>
+<div class="work_info" id="work_info">
+    <div class="work_info_l" id="work_library">
+        <div class="text_t">
+            <strong>옥샘서재는 김인회 교수가 감사원의 감사위원으로 재직하는 동안 작성한 글입니다.</strong>
+            <p>옥샘은 김인회 교수가 태어난 부산 동래구 복천동에 있었던 맑은 샘이었던 옥샘에서 유래했다고 합니다.</p>
+            <p>옥샘의 한자 표현이 복스러운 샘이라는 뜻의 복천입니다.</p>
+            <p>당시 복천동에는 옥샘서점이 있었는데 김인회 교수는 초등학교 때 그 서점에 놀러가서 책을 보는 것을 즐겼습니다.</p>
+            <p>동네 수준에 비해서는 매우 큰 서점이어서 책이 많았습니다. 책 구경은 가장 신나는 놀이 중 하나였습니다.</p>
+            <p>아마 그때 책을 본 경험이 공부와 독서에 큰 도움이 되었을 것이라고 김인회 교수는 말합니다.</p>
+        </div>
+        <div class="work_img_t">
+            <img class="library-intro-image" src="/images/oksem-seojae-introduction-approved.png" alt="복천동 옛 서점에서 책을 읽는 어린이와 옥샘 풍경">
+        </div>
+    </div>
+</div>
+<div class="line_box">&nbsp;</div>
+<h3 class="sub_title research-activity-public-heading">옥샘서재</h3>
+<div id="contents" class="research-activity-content">
+    <div id="info_box">
+        <p id="research-activity-public-status" class="research-activity-public__status" role="status" aria-live="polite">옥샘서재 목록을 불러오고 있습니다.</p>
+        <div class="research-activity-public" id="research-activity-public" hidden>
+            <aside class="research-activity-public__list-panel" aria-label="옥샘서재 목록">
+                <nav id="library-pagination-top" class="library-pagination library-list-pagination library-pagination--top" aria-label="옥샘서재 목록 페이지 이동 위" hidden>
+                    <div class="library-pagination__buttons">
+                        <button type="button" id="library-pagination-previous-top" data-page-action="previous" aria-controls="research-activity-public-list">이전</button>
+                        <div class="library-pagination__buttons library-pagination__pages"></div>
+                        <button type="button" id="library-pagination-next-top" data-page-action="next" aria-controls="research-activity-public-list">다음</button>
+                    </div>
+                </nav>
+                <nav id="library-item-navigation-top" class="library-pagination library-item-navigation library-list-navigation library-list-navigation--top" aria-label="옥샘서재 목록 이동 위" hidden>
+                    <button type="button" class="library-item-previous" aria-label="위 글" aria-controls="research-activity-public-detail"><span aria-hidden="true">▲</span></button>
+                    <div class="library-item-navigation__position" role="status"><span class="library-pagination__label">목록</span><span class="library-item-current"></span> / <span class="library-item-total library-pagination__total"></span></div>
+                    <button type="button" class="library-item-next" aria-label="아래 글" aria-controls="research-activity-public-detail"><span aria-hidden="true">▼</span></button>
+                </nav>
+                <ul id="research-activity-public-list"></ul>
+                <nav id="library-item-navigation" class="library-pagination library-item-navigation library-list-navigation library-list-navigation--bottom" aria-label="옥샘서재 목록 이동 아래" hidden>
+                    <button type="button" id="library-item-previous" class="library-item-previous" aria-label="위 글" aria-controls="research-activity-public-detail"><span aria-hidden="true">▲</span></button>
+                    <div class="library-item-navigation__position" role="status"><span class="library-pagination__label">목록</span><span id="library-item-current" class="library-item-current"></span> / <span id="library-item-total" class="library-item-total library-pagination__total"></span></div>
+                    <button type="button" id="library-item-next" class="library-item-next" aria-label="아래 글" aria-controls="research-activity-public-detail"><span aria-hidden="true">▼</span></button>
+                </nav>
+                <nav id="library-pagination" class="library-pagination library-list-pagination library-pagination--bottom" aria-label="옥샘서재 목록 페이지 이동 아래" hidden>
+                    <div class="library-pagination__buttons">
+                        <button type="button" id="library-pagination-previous" data-page-action="previous" aria-controls="research-activity-public-list">이전</button>
+                        <div class="library-pagination__buttons library-pagination__pages"></div>
+                        <button type="button" id="library-pagination-next" data-page-action="next" aria-controls="research-activity-public-list">다음</button>
+                    </div>
+                </nav>
+            </aside>
+            <div class="research-activity-public__detail" id="research-activity-public-detail" hidden>
+                <div class="research-activity-public__main">
+                    <div class="research-activity-public__text">
+                        <h4 id="research-activity-public-title"></h4>
+                        <p id="research-activity-public-content"></p>
+                        <a id="research-activity-public-source-link" class="research-activity-public__source-link" href="#" target="_blank" rel="noopener noreferrer" hidden>기존 상세 보기</a>
+                    </div>
+                </div>
+                <div class="research-activity-public__attachment" id="research-activity-public-attachment" hidden>
+                    <div class="research-activity-public__pdf-tools" id="research-activity-public-pdf-tools" aria-label="파일 미리보기 도구" hidden>
+                        <a id="research-activity-public-pdf-open" href="#" target="_blank" rel="noopener noreferrer">새 창에서 보기</a>
+                        <a id="research-activity-public-pdf-download" href="#" download>다운로드</a>
+                    </div>
+                    <iframe id="research-activity-public-pdf" title="옥샘서재 PDF 미리보기" hidden></iframe>
+                    <img id="research-activity-public-photo" alt="옥샘서재 이미지 미리보기" hidden>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
 <!--하단 정보 시작-->
 <div class="footer">
     <div class="footer_info">
@@ -322,6 +391,8 @@
 </div>
 <!--하단 정보 끝-->
     <script type="module" src="/js/news-public.js"></script>
+    <script type="module" src="/js/research-activities-public.js"></script>
+    <script type="module" src="/js/news-tabs.js"></script>
     <script type="module" src="/js/member-login-menu.js"></script>
 </body>
 <script>

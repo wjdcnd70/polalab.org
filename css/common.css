@@ -866,6 +866,8 @@ body.press-news-page .press-news-browser__control label { margin: 0; font-size: 
 body.press-news-page .press-news-browser__control select { box-sizing: border-box; min-height: 38px; padding: 6px 8px; border: 1px solid #d5cfca; border-radius: 4px; color: inherit; background: #fff; font: inherit; }
 body.press-news-page .press-news-browser__viewport { width: 100%; height: 80vh; overflow: auto; border: 1px solid #d5cfca; border-radius: 4px; background: #fff; }
 body.press-news-page .press-news-browser iframe { display: block; box-sizing: border-box; width: 1366px; height: 1280px; margin-inline: auto; zoom: .75; border: 1px solid #d5cfca; background: #fff; }
+.news-tab-panel[hidden] { display: none !important; }
+.news-tab-panel { min-width: 0; }
 .research-activity-public__attachment [hidden] { display: none !important; }
 .research-activity-public__pdf-tools { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 10px; }
 .research-activity-public__pdf-tools[hidden] { display: none; }

@@ -231,7 +231,7 @@ const ADMIN_PAGE_BY_FIELD = new Map([
 	["공익활동", "/work.html#field-public-interest"],
     ["기타", "/work.html#field-other"],
     ["언론보도", "/news.html"],
-    ["옥샘서재", "/library.html"]
+    ["옥샘서재", "/news.html#field-oksam"]
 ]);
 const RESEARCH_ACTIVITY_MAX_FILE_SIZE = 20 * 1024 * 1024;
 

@@ -38,22 +38,26 @@ window.addEventListener("resize", () => {
     activityFieldTabResizeTimer = window.setTimeout(setActivityFieldTabWidths, 100);
 });
 
-const status = document.querySelector("#research-activity-public-status");
-const browser = document.querySelector("#research-activity-public");
-const list = document.querySelector("#research-activity-public-list");
-const detail = document.querySelector("#research-activity-public-detail");
-const title = document.querySelector("#research-activity-public-title");
-const content = document.querySelector("#research-activity-public-content");
-const attachment = document.querySelector("#research-activity-public-attachment");
-const pdfPreview = document.querySelector("#research-activity-public-pdf");
-const photoPreview = document.querySelector("#research-activity-public-photo");
-const pdfTools = document.querySelector("#research-activity-public-pdf-tools");
-const pdfOpenLink = document.querySelector("#research-activity-public-pdf-open");
-const pdfDownloadLink = document.querySelector("#research-activity-public-pdf-download");
-const sourceLink = document.querySelector("#research-activity-public-source-link");
-const 분야탭목록 = Array.from(document.querySelectorAll(".work-activity-field-nav [role='tab']"));
-const 소개패널목록 = Array.from(document.querySelectorAll("#work_info .work_info_l"));
-const 활동제목 = document.querySelector("#research-activity-public-heading");
+const activityRoot = document.querySelector("#oksam-panel") || document;
+const status = activityRoot.querySelector("#research-activity-public-status");
+const browser = activityRoot.querySelector("#research-activity-public");
+const list = activityRoot.querySelector("#research-activity-public-list");
+const detail = activityRoot.querySelector("#research-activity-public-detail");
+const title = activityRoot.querySelector("#research-activity-public-title");
+const content = activityRoot.querySelector("#research-activity-public-content");
+const attachment = activityRoot.querySelector("#research-activity-public-attachment");
+const pdfPreview = activityRoot.querySelector("#research-activity-public-pdf");
+const photoPreview = activityRoot.querySelector("#research-activity-public-photo");
+const pdfTools = activityRoot.querySelector("#research-activity-public-pdf-tools");
+const pdfOpenLink = activityRoot.querySelector("#research-activity-public-pdf-open");
+const pdfDownloadLink = activityRoot.querySelector("#research-activity-public-pdf-download");
+const sourceLink = activityRoot.querySelector("#research-activity-public-source-link");
+if (!status || !browser || !list || !detail || !title || !content || !attachment || !pdfPreview || !photoPreview || !pdfTools || !pdfOpenLink || !pdfDownloadLink || !sourceLink) {
+    throw new Error("옥샘서재 패널 구성을 찾을 수 없습니다.");
+}
+const 분야탭목록 = Array.from(document.querySelectorAll(".work-activity-field-nav [role='tab'][data-activity-field]"));
+const 소개패널목록 = Array.from(activityRoot.querySelectorAll("#work_info .work_info_l"));
+const 활동제목 = activityRoot.querySelector("#research-activity-public-heading");
 const 페이지이동목록 = Array.from(browser.querySelectorAll(".library-list-pagination"));
 const 글이동목록 = Array.from(browser.querySelectorAll(".library-list-navigation"));
 const 페이지크기 = 10;
@@ -219,8 +223,8 @@ function 페이지표시(page, selectedIndex = (page - 1) * 페이지크기) {
 }
 
 function 선택분야표시() {
-    const field = 선택된분야탭.dataset.activityField;
-    const label = 선택된분야탭.dataset.activityLabel;
+    const field = 선택된분야탭?.dataset.activityField || activityRoot.dataset.activityField || document.body.dataset.activityField || "옥샘서재";
+    const label = 선택된분야탭?.dataset.activityLabel || activityRoot.dataset.activityLabel || document.body.dataset.activityLabel || "옥샘서재";
     status.hidden = false;
     browser.hidden = true;
     detail.hidden = true;
@@ -299,8 +303,10 @@ document.addEventListener("click", event => {
     분야선택(tab);
 });
 
-const 초기분야탭 = 분야탭목록.find(tab => tab.hash === location.hash) || 선택된분야탭;
-분야선택(초기분야탭, false);
+if (분야탭목록.length) {
+    const 초기분야탭 = 분야탭목록.find(tab => tab.hash === location.hash) || 선택된분야탭;
+    분야선택(초기분야탭, false);
+}
 
 for (const navigation of 페이지이동목록) {
     navigation.addEventListener("click", event => {
@@ -321,7 +327,7 @@ if (supabase) {
     const { data, error } = await supabase
         .from("research_activities")
         .select("activity_id,activity_field,activity_date,title,content,attachment_path,display_order,created_at")
-        .in("activity_field", 분야탭목록.map(tab => tab.dataset.activityField))
+        .in("activity_field", 분야탭목록.length ? 분야탭목록.map(tab => tab.dataset.activityField) : [activityRoot.dataset.activityField || document.body.dataset.activityField || "옥샘서재"])
         .order("activity_date", { ascending: false })
         .order("display_order", { ascending: true })
         .order("created_at", { ascending: true });
