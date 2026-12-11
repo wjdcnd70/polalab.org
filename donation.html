@@ -255,7 +255,17 @@
         <section class="donation-reports" aria-label="기부금 활용실적 명세서">
             <div class="donation-reports-copy">
                 <p id="donation-reports-status" role="status" aria-live="polite">기부금 활용실적을 불러오고 있습니다.</p>
+                <nav class="donation-reports-pagination" aria-label="기부금 활용실적 페이지 이동 위" hidden>
+                    <button type="button" data-report-page="previous">이전</button>
+                    <div class="donation-reports-pagination__pages"></div>
+                    <button type="button" data-report-page="next">다음</button>
+                </nav>
                 <ul id="donation-reports-list"></ul>
+                <nav class="donation-reports-pagination" aria-label="기부금 활용실적 페이지 이동 아래" hidden>
+                    <button type="button" data-report-page="previous">이전</button>
+                    <div class="donation-reports-pagination__pages"></div>
+                    <button type="button" data-report-page="next">다음</button>
+                </nav>
             </div>
             <img class="donation-reports-illustration" src="/images/donation_hearts_tower.png" alt="지역 주민들이 마음을 모은 하트로 공든탑을 함께 쌓는 모습">
         </section>
