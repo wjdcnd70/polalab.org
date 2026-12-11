@@ -828,7 +828,6 @@ u-full-width, .u-full-height, [class*=ncss-] * { box-sizing: border-box;}
 .section_newslist_3rd ul li a .section_info p.section_title { font-size: 18px; line-height: 1.2em; color: #000; margin-bottom: 10px; display: -webkit-box; ; overflow: hidden; text-overflow: ellipsis; -webkit-box-orient: vertical; -webkit-line-clamp: 2;}
 .section_newslist_3rd ul li a .section_info p.section_date { font-size: 18px; color: #333; font-weight: 300;}
 .research-activity-public__status { margin: 12px 0; color: #625d59; }
-.introduce .intro_box p { letter-spacing: -.02em; }
 .sub_title.research-activity-public-heading { color: #3059dc; font-size: 20px; font-weight: 700; }
 .research-activity-content#contents { width: calc(100vw - 48px); min-width: 0; max-width: 1200px; }
 .research-activity-content#contents #info_box { width: 100%; max-width: none; }
