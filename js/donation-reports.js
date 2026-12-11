@@ -35,6 +35,13 @@ if (!supabase) {
             링크.rel = "noopener noreferrer";
             링크.textContent = `${실적.report_year}년 기부금 활용실적`;
             항목.append(링크);
+            const 보기버튼 = document.createElement("a");
+            보기버튼.className = "donation-reports__view";
+            보기버튼.href = 주소;
+            보기버튼.target = "_blank";
+            보기버튼.rel = "noopener noreferrer";
+            보기버튼.textContent = "활용실적 보기";
+            항목.append(보기버튼);
             return 항목;
         });
 
