@@ -82,8 +82,9 @@
 .collaboration-proposal__actions p[data-state="error"] { color: #a33425; }
 .collaboration-proposal__actions p[data-state="success"] { color: #357646; }
 .collaboration-proposal__illustration { display: block; width: calc(100% - 2em); height: auto; aspect-ratio: 5 / 3; object-fit: cover; border-radius: 16px; box-shadow: 0 12px 28px rgba(55, 45, 35, .16); transform: translateX(2em); }
-#contents h3.collaboration-proposal-form-heading { width: 100% !important; max-width: none; margin: 50px 0 30px !important; color: #333; font-size: 25px; font-weight: 500; letter-spacing: .3em; }
-.collaboration-proposal-form-section { width: 100%; margin: 0 auto 12px; }
+#contents .collaboration-proposal-form-area { position: relative; z-index: 2; margin: 0 -48px -54px; border-top: 1px solid #d9cfc0; background: #fffdf8; box-shadow: 0 18px 36px rgba(69, 54, 35, .12); }
+#contents h3.collaboration-proposal-form-heading { width: 100% !important; max-width: none; margin: 0 !important; padding: 38px 40px 20px; box-sizing: border-box; color: #333; background: #fffdf8; font-size: 25px; font-weight: 500; letter-spacing: .3em; }
+.collaboration-proposal-form-section { width: 100%; margin: 0 auto; padding: 0 40px 44px; box-sizing: border-box; }
 @media (max-width: 760px) {
     .donation-tabs { width: calc(100% - 32px); margin-top: 8px; gap: 3px; }
     .donation-tabs__button { height: 38px; padding: 5px 8px; font-size: 13px; }
@@ -101,7 +102,9 @@
     .collaboration-proposal { grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 26px; }
     .collaboration-proposal__copy { margin-right: 0; }
     .collaboration-proposal__illustration { width: 100%; transform: none; }
-    .collaboration-proposal-form-heading { margin: 30px 0 20px !important; }
+    #contents .collaboration-proposal-form-area { margin: 0 -22px -30px; }
+    #contents h3.collaboration-proposal-form-heading { padding: 30px 22px 16px; }
+    .collaboration-proposal-form-section { padding: 0 22px 30px; }
     .collaboration-proposal__form { grid-template-columns: minmax(0, 1fr); gap: 13px; }
     .collaboration-proposal__message,
     .collaboration-proposal__actions { grid-column: auto; }
