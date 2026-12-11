@@ -834,13 +834,12 @@ u-full-width, .u-full-height, [class*=ncss-] * { box-sizing: border-box;}
 #contents.research-activity-content #research-activity-public { display: grid; grid-template-columns: minmax(0, 25fr) minmax(0, 75fr); gap: 28px; min-width: 0; text-align: left; }
 body.research-activity-page[data-activity-field="입법"] #contents.research-activity-content #research-activity-public { grid-template-columns: minmax(0, 35fr) minmax(0, 65fr); }
 body.research-activity-page[data-activity-field="입법"] #research-activity-public .research-activity-public__text h4 { font-size: 20px; }
-body.research-activity-page[data-activity-field="입법"] #research-activity-public .research-activity-public__list-panel button { font-size: 16px; }
 #contents.research-activity-content #research-activity-public .research-activity-public__list-panel { min-width: 0; max-width: none; width: calc(100% + 30px); height: auto; margin-left: -20px; overflow: visible; }
 .research-activity-public__list-panel ul { margin: 0; padding: 0; list-style: none; }
 .research-activity-public__list-panel li { position: relative; margin: 0; padding: 14px 2px; border-top: 1px solid #e7e2df; }
 .research-activity-public__list-panel li::before { position: absolute; top: 50%; left: 2px; width: 8px; height: 8px; transform: translateY(-50%); background: url("/images/common/ico_bullet.svg") center / contain no-repeat; content: ""; }
 .research-activity-public__list-panel li:has(> button[aria-pressed="true"]) { border-radius: 6px; background: #f7f2eb; }
-.research-activity-public__list-panel button { display: block; width: 100%; padding: 0 0 0 15px; border: 0; color: #76503f; background: transparent; text-align: left; text-decoration: none; font: inherit; font-size: 18px; font-weight: 700; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.research-activity-public__list-panel button { display: block; width: 100%; padding: 0 0 0 15px; border: 0; color: #76503f; background: transparent; text-align: left; text-decoration: none; font: inherit; font-size: 16px; font-weight: 700; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 .research-activity-public__list-panel button:hover { color: #543729; text-decoration: none; }
 .research-activity-public__list-panel button[aria-pressed="true"] { color: #543729; text-decoration: none; }
 #contents.research-activity-content #research-activity-public .research-activity-public__list-panel button { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -3258,7 +3257,7 @@ body.research-activity-page[data-activity-field="옥샘서재"] .sub_nav.work-ac
 body.research-activity-page[data-activity-field="옥샘서재"] #work_library .text_t { font-size: 21px; font-weight: 700; }
 body.research-activity-page[data-activity-field="옥샘서재"] #work_library .text_t p { font-weight: 400; }
 body.research-activity-page[data-activity-field="옥샘서재"] h3.sub_title.research-activity-public-heading { font-size: 26px; font-weight: 700; }
-body.research-activity-page[data-activity-field="옥샘서재"] #research-activity-public .research-activity-public__list-panel button { font-size: 19px; font-weight: 700; }
+body.research-activity-page[data-activity-field="옥샘서재"] #research-activity-public .research-activity-public__list-panel button { font-weight: 700; }
 body.research-activity-page[data-activity-field="옥샘서재"] #research-activity-public .research-activity-public__text h4 { font-size: 23px; font-weight: 700; text-align: center; }
 body.research-activity-page[data-activity-field="옥샘서재"] #research-activity-public .research-activity-public__text p { font-size: 18px; font-weight: 700; text-align: center; }
 body.research-activity-page[data-activity-field="옥샘서재"] #research-activity-public .research-activity-public__source-link { font-size: 16px; font-weight: 700; }
