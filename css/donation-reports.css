@@ -59,8 +59,7 @@
 .collaboration-proposal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 92px; width: 100%; max-width: none; margin: 0 auto; color: #666; font-family: 'Noto Sans KR', sans-serif; }
 .collaboration-proposal__copy { min-width: 0; margin-right: 2em; }
 .collaboration-proposal__title { margin: 0 0 8px; color: inherit; font-size: 20px; font-weight: 700; line-height: 1.8; letter-spacing: -.03em; text-align: left; }
-.collaboration-proposal__intro { margin: 0 0 22px; font-size: 18px; line-height: 1.8; letter-spacing: -.03em; }
-.collaboration-proposal__intro { text-align: left; }
+.collaboration-proposal__intro { margin: 0 0 22px; font-size: 20px; line-height: 1.8; letter-spacing: -.03em; text-align: left; }
 .collaboration-proposal__intro p { margin: 0 0 16px; }
 .collaboration-proposal__intro ul { margin: 0 0 16px; padding: 0; list-style: none; }
 .collaboration-proposal__intro li { position: relative; margin: 4px 0; padding-left: 18px; }
