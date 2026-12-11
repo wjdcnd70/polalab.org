@@ -82,7 +82,7 @@
 .collaboration-proposal__actions p[data-state="error"] { color: #a33425; }
 .collaboration-proposal__actions p[data-state="success"] { color: #357646; }
 .collaboration-proposal__illustration { display: block; width: calc(100% - 2em); height: auto; aspect-ratio: 5 / 3; object-fit: cover; border-radius: 16px; box-shadow: 0 12px 28px rgba(55, 45, 35, .16); transform: translateX(2em); }
-#contents .collaboration-proposal-form-area { position: relative; z-index: 2; margin: 0 -48px -54px; border-top: 1px solid #d9cfc0; background: #fffdf8; box-shadow: 0 18px 36px rgba(69, 54, 35, .12); }
+#contents .collaboration-proposal-form-area { position: relative; z-index: 2; margin: 0 -48px -54px; border-top: 1px solid #d9cfc0; background: #fffdf8; box-shadow: 0 18px 36px rgba(69, 54, 35, .18); }
 #contents h3.collaboration-proposal-form-heading { width: 100% !important; max-width: none; margin: 0 !important; padding: 38px 40px 20px; box-sizing: border-box; border-left: 1px solid #d9cfc0; border-right: 1px solid #d9cfc0; color: #333; background: #fffdf8; font-size: 25px; font-weight: 500; letter-spacing: .3em; }
 .collaboration-proposal-form-section { width: 100%; margin: 0 auto; padding: 0 40px 44px; box-sizing: border-box; border: 1px solid #d9cfc0; border-top: 0; border-radius: 0 0 5px 5px; background: #fffdf8; }
 @media (max-width: 760px) {
