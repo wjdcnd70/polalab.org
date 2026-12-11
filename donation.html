@@ -218,14 +218,14 @@
             <div class="enquire"> <strong class="subtitle-field">후원문의</strong>
                 <dl class="donation-details">
                     <div><dt>전화</dt><dd>051-502-2008</dd></div>
-                    <div><dt>이메일</dt><dd><a href="mailto:polalab2019@gmail.com">polalab2019@gmail.com</a></dd></div>
+                    <div class="donation-details__copy-row"><dt>이메일</dt><dd><a id="donation-email-address" href="mailto:polalab2019@gmail.com">polalab2019@gmail.com</a><button type="button" class="donation-account-copy" data-copy-target="donation-email-address" data-copy-status="donation-email-copy-status" aria-label="이메일 주소 복사">복사</button><span id="donation-email-copy-status" class="donation-account-copy-status" role="status" aria-live="polite"></span></dd></div>
                 </dl>
             </div>
             <div class="account">
                 <strong class="subtitle-field">후원계좌</strong>
                 <dl class="donation-details">
                     <div><dt>은행명</dt><dd>부산은행</dd></div>
-                    <div><dt>계좌번호</dt><dd>113-2017-3893-00</dd></div>
+                    <div class="donation-details__copy-row"><dt>계좌번호</dt><dd><span id="donation-account-number">113-2017-3893-00</span><button type="button" class="donation-account-copy" data-copy-target="donation-account-number" data-copy-status="donation-account-copy-status" aria-label="계좌번호 복사">복사</button><span id="donation-account-copy-status" class="donation-account-copy-status" role="status" aria-live="polite"></span></dd></div>
                     <div><dt>예금주</dt><dd>사단법인 정책법령연구소</dd></div>
                 </dl>
             </div>
@@ -321,6 +321,7 @@
     <script type="module" src="/js/member-login-menu.js"></script>
     <script type="module" src="/js/donation-reports.js"></script>
     <script src="/js/donation-tabs.js" defer></script>
+    <script src="/js/donation-account-copy.js" defer></script>
 </body>
 <script>
     $(function() {
