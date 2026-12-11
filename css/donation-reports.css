@@ -8,7 +8,11 @@
 .donation-tab-panel { position: relative; z-index: 1; }
 .donation-tab-panel[hidden] { display: none !important; }
 .donation-tab-panel__heading { margin: 4px 0 24px; color: #333; font-size: 25px; font-weight: 500; }
-.donation-tab-content .donation-wrap { max-width: 960px; }
+.donation-tab-content .donation-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 76px; width: 100%; max-width: none; }
+.donation-tab-content .donation-wrap > .donation-intro-copy,
+.donation-tab-content .donation-wrap > .donation-intro-image { min-width: 0; margin: 0; }
+.donation-tab-content .donation-intro-copy > .info:first-child { margin-top: 0; }
+.donation-tab-content .donation-intro-image img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; box-shadow: 0 12px 28px rgba(55, 45, 35, .16); }
 .donation-tab-content #info_box { margin: 0; }
 .donation-tab-content .donation-wrap > div:first-child { margin-top: 0; }
 .donation-tab-content .donation-reports { width: 100%; margin-bottom: 0; }
@@ -27,4 +31,5 @@
     .donation-tab-content { width: calc(100% - 32px); margin-bottom: 28px; padding: 30px 22px; background: #fffdf8; }
     .donation-tab-content::before { display: none; }
     .donation-tab-panel__heading { margin-bottom: 18px; font-size: 21px; }
+    .donation-tab-content .donation-wrap { grid-template-columns: minmax(0, 1fr); gap: 26px; }
 }
