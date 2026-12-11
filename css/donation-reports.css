@@ -56,7 +56,7 @@
 .donation-reports li a { color: #666; font-size: 20px; font-weight: 400; line-height: 1.8; letter-spacing: -.03em; text-underline-offset: 3px; }
 .donation-reports li a.donation-reports__view { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; box-sizing: border-box; padding: 4px 12px; border: 1px solid #d9cfc0; border-radius: 5px; color: #76503f; background: #fffdf8; font-size: 14px; text-decoration: none; white-space: nowrap; }
 .donation-reports li a.donation-reports__view:hover { border-color: #9a6c58; background: #f8f3ea; }
-.collaboration-proposal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 92px; width: 100%; max-width: none; margin: 0 auto; color: #666; font-family: 'Noto Sans KR', sans-serif; }
+.collaboration-proposal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 76px; width: 100%; max-width: none; margin: 0 auto; color: #666; font-family: 'Noto Sans KR', sans-serif; }
 .collaboration-proposal__copy { min-width: 0; margin-right: 2em; }
 #contents .collaboration-proposal__title { margin: 0 0 8px; color: inherit; font-size: 20px; font-weight: 700; line-height: 1.8; letter-spacing: -.03em; text-align: left; }
 .collaboration-proposal__intro { margin: 0 0 22px; font-size: 20px; line-height: 1.8; letter-spacing: -.03em; text-align: left; }
@@ -80,7 +80,9 @@
 .collaboration-proposal__actions p { margin: 0; color: #76503f; font-size: 14px; }
 .collaboration-proposal__actions p[data-state="error"] { color: #a33425; }
 .collaboration-proposal__actions p[data-state="success"] { color: #357646; }
-.collaboration-proposal__illustration { display: block; width: calc(100% - 2em); height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; box-shadow: 0 12px 28px rgba(55, 45, 35, .16); transform: translateX(2em); }
+.collaboration-proposal__illustration { display: block; width: calc(100% - 2em); height: auto; aspect-ratio: 5 / 3; object-fit: cover; border-radius: 16px; box-shadow: 0 12px 28px rgba(55, 45, 35, .16); transform: translateX(2em); }
+.collaboration-proposal-form-heading { width: 100% !important; max-width: none; margin: 50px 0 30px !important; }
+.collaboration-proposal-form-section { width: 100%; margin: 0 auto 12px; }
 @media (max-width: 760px) {
     .donation-tabs { width: calc(100% - 32px); margin-top: 8px; gap: 3px; }
     .donation-tabs__button { height: 38px; padding: 5px 8px; font-size: 13px; }
@@ -97,6 +99,7 @@
     .collaboration-proposal { grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 26px; }
     .collaboration-proposal__copy { margin-right: 0; }
     .collaboration-proposal__illustration { width: 100%; transform: none; }
+    .collaboration-proposal-form-heading { margin: 30px 0 20px !important; }
     .collaboration-proposal__form { grid-template-columns: minmax(0, 1fr); gap: 13px; }
     .collaboration-proposal__message,
     .collaboration-proposal__actions { grid-column: auto; }
