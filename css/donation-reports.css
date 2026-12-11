@@ -37,7 +37,7 @@
 #contents #info_box { margin-bottom: 20px; }
 .donation-reports p { color: #625d59; line-height: 1.7; }
 .donation-reports-copy > p { margin: 0 0 18px; color: #666; font-family: 'Noto Sans KR', sans-serif; font-size: 20px; font-weight: 400; line-height: 1.8; letter-spacing: -.03em; }
-.donation-reports { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 76px; }
+.donation-reports { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 40px; }
 .donation-reports-copy { min-width: 0; }
 .donation-reports-copy > p,
 .donation-reports-copy > ul { text-align: left; }
