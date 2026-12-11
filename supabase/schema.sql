@@ -35,13 +35,11 @@ create table if not exists public.site_content_categories (
 
 insert into public.site_content_categories (category_key, category_label, category_group, display_order)
 values
-    ('legislation', '입법', 'activity', 1),
-    ('education', '교육', 'activity', 2),
-    ('research', '연구', 'activity', 3),
-    ('other', '기타', 'activity', 4),
-    ('notice', '공지사항', 'news', 5),
-    ('press', '언론보도', 'news', 6),
-    ('oksam-library', '옥샘서재', 'news', 7)
+    ('policy-law-research', '정책·법령 연구', 'activity', 1),
+    ('public-interest', '공익활동', 'activity', 2),
+    ('other', '기타', 'activity', 3),
+    ('press', '언론보도', 'news', 4),
+    ('oksam-library', '옥샘서재', 'news', 5)
 on conflict (category_key) do update set
     category_label = excluded.category_label,
     category_group = excluded.category_group,

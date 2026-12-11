@@ -97,8 +97,8 @@ async function showAdminView(view) {
     if (showDonationUsage) await loadDonationUsageReports();
     if (showResearchActivities) {
         await loadResearchActivityFields();
-        updateAdminPagePreview(researchActivityField.value || "입법");
-        await loadResearchActivities({ activityField: researchActivityField.value || "입법" });
+        updateAdminPagePreview(researchActivityField.value || "정책·법령 연구");
+        await loadResearchActivities({ activityField: researchActivityField.value || "정책·법령 연구" });
     }
 }
 
@@ -225,13 +225,11 @@ const RESEARCH_ACTIVITY_MIME_BY_EXTENSION = new Map([
 ]);
 const RESEARCH_ACTIVITY_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 const RESEARCH_ACTIVITY_FILE_TYPES = new Set(["application/pdf", ...RESEARCH_ACTIVITY_IMAGE_TYPES]);
-let RESEARCH_ACTIVITY_FIELDS = new Set(["입법", "교육", "연구", "기타", "공지사항", "언론보도", "옥샘서재"]);
+let RESEARCH_ACTIVITY_FIELDS = new Set(["정책·법령 연구", "공익활동", "기타", "언론보도", "옥샘서재"]);
 const ADMIN_PAGE_BY_FIELD = new Map([
-    ["입법", "/work_01.html"],
-    ["교육", "/work_02.html"],
-    ["연구", "/work_03.html"],
+	["정책·법령 연구", "/work_01.html"],
+	["공익활동", "/work_05.html"],
     ["기타", "/work_04.html"],
-    ["공지사항", "/notice.html"],
     ["언론보도", "/news.html"],
     ["옥샘서재", "/library.html"]
 ]);
@@ -344,7 +342,7 @@ function createAdminPagePreview(frame, pages, fallbackKey) {
 const updateAdminPagePreview = createAdminPagePreview(
     adminPagePreviewFrame,
     ADMIN_PAGE_BY_FIELD,
-    "입법"
+    "정책·법령 연구"
 );
 
 function getResearchActivityFileMime(file, allowedTypes) {
