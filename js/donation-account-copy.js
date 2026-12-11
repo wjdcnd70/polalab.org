@@ -1,5 +1,9 @@
+let 최신복사요청 = 0;
+
 for (const 복사버튼 of document.querySelectorAll("[data-copy-target]")) {
     복사버튼.addEventListener("click", async () => {
+        const 요청번호 = ++최신복사요청;
+        for (const 이전상태 of document.querySelectorAll(".donation-account-copy-status")) 이전상태.textContent = "";
         const 원본 = document.getElementById(복사버튼.dataset.copyTarget);
         const 상태 = document.getElementById(복사버튼.dataset.copyStatus);
         let 복사할내용 = 원본?.textContent.trim();
@@ -20,9 +24,9 @@ for (const 복사버튼 of document.querySelectorAll("[data-copy-target]")) {
                 임시입력.remove();
                 if (!복사성공) throw new Error("copy failed");
             }
-            상태.textContent = "복사됨";
+            if (요청번호 === 최신복사요청) 상태.textContent = "복사됨";
         } catch {
-            상태.textContent = "복사할 수 없습니다";
+            if (요청번호 === 최신복사요청) 상태.textContent = "복사할 수 없습니다";
         }
     });
 }
