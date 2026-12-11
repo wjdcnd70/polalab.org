@@ -250,8 +250,8 @@ body.research-activity-page { background: #fff; }
 body.research-activity-page > .nav-wrap { background: #fff; }
 body.research-activity-page .sub_nav.work-activity-field-nav { width: min(1200px, calc(100% - 48px)); margin: 38px auto 0; border: 0; }
 body.research-activity-page .sub_nav.work-activity-field-nav ul { align-items: flex-end; justify-content: flex-start; gap: 5px; }
-body.research-activity-page .sub_nav.work-activity-field-nav li { flex: 0 0 136px; }
-body.research-activity-page .sub_nav.work-activity-field-nav li:has(> a.checked) { flex-basis: 176px; }
+body.research-activity-page .sub_nav.work-activity-field-nav li { flex: 0 0 116px; }
+body.research-activity-page .sub_nav.work-activity-field-nav li:has(> a.checked) { flex-basis: 150px; }
 body.research-activity-page .sub_nav.work-activity-field-nav li a { display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; width: 100%; min-width: 0; height: 44px; box-sizing: border-box; padding: 6px 5px; border: 1px solid #d9cfc0; border-radius: 8px 8px 0 0; color: #55514b; background: linear-gradient(180deg, #fff 0%, #eeece8 100%); filter: drop-shadow(0 3px 3px rgba(57, 52, 45, .10)); font-family: 'Noto Sans KR', sans-serif; font-size: 15px; font-weight: 500; text-decoration: none; transition: filter .2s ease, transform .2s ease, height .2s ease; }
 body.research-activity-page .sub_nav.work-activity-field-nav li a:hover { filter: drop-shadow(0 4px 4px rgba(57, 52, 45, .16)); transform: translateY(-2px); }
 body.research-activity-page .sub_nav.work-activity-field-nav li a.checked { height: 58px; color: #292724; background: #fffdf8; border-bottom-color: #fffdf8; font-size: 18px; text-decoration: none; }
@@ -281,7 +281,7 @@ body.research-activity-page .research-activity-public__attachment { border-color
 @media (max-width: 760px) {
     body.research-activity-page .sub_nav.work-activity-field-nav { width: calc(100% - 32px); margin-top: 24px; }
     body.research-activity-page .sub_nav.work-activity-field-nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
-    body.research-activity-page .sub_nav.work-activity-field-nav li { width: 100%; }
+    body.research-activity-page .sub_nav.work-activity-field-nav li { width: 85%; justify-self: center; }
     body.research-activity-page .sub_nav.work-activity-field-nav li a { min-width: 0; height: 38px; gap: 5px; padding: 5px 3px; font-size: 13px; }
     body.research-activity-page .sub_nav.work-activity-field-nav li a.checked { height: 48px; font-size: 16px; }
     body.research-activity-page .work_info { width: calc(100% - 32px); background: #fffdf8; }
