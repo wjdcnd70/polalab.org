@@ -15,6 +15,8 @@
 .donation-tab-content .donation-intro-copy > .info:first-child { margin-top: 0; }
 .donation-tab-content .donation-wrap .enquire > .subtitle-field,
 .donation-tab-content .donation-wrap .account > .subtitle-field { display: block; margin-bottom: 8px; }
+.donation-tab-content .donation-wrap .enquire,
+.donation-tab-content .donation-wrap .account { margin-top: 48px; }
 .donation-tab-content .donation-details { margin: 0; }
 .donation-tab-content .donation-details > div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 8px; padding: 4px 0; border-top: 1px solid #e7e2df; }
 .donation-tab-content .donation-details dt { font-weight: 500; }
