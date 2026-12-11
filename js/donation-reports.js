@@ -18,7 +18,11 @@ if (!supabase) {
     } else {
         상태표시.replaceChildren();
         const 안내문 = document.createElement("strong");
-        안내문.textContent = "공익법인법에 따라, 사단법인 정책법령연구소의 해당 연도 \u00a0연간 기부금 모금액 및 활용실적 명세서를 공개합니다.";
+        안내문.append(
+            "공익법인법에 따라, 사단법인 정책법령연구소의 해당 연도",
+            document.createElement("br"),
+            "연간 기부금 모금액 및 활용실적 명세서를 공개합니다."
+        );
         상태표시.append(안내문);
 
         const 페이지크기 = 10;
