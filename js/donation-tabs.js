@@ -25,3 +25,9 @@ for (const [순서, 탭] of 탭목록.entries()) {
         탭선택(탭목록[다음순서], true);
     });
 }
+
+const 해시탭 = 탭목록.find(탭 =>
+    탭.id === window.location.hash.slice(1) ||
+    탭.getAttribute("aria-controls") === window.location.hash.slice(1)
+);
+if (해시탭) 탭선택(해시탭);
