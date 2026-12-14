@@ -3,12 +3,15 @@ const 탭목록 = [...document.querySelectorAll('.donation-tabs [role="tab"]')];
 function 탭선택(선택탭, 초점이동 = false) {
     for (const 탭 of 탭목록) {
         const 선택됨 = 탭 === 선택탭;
-        const 패널 = document.getElementById(탭.getAttribute("aria-controls"));
+        const 패널목록 = 탭.getAttribute("aria-controls").split(/\s+/)
+            .map(패널아이디 => document.getElementById(패널아이디))
+            .filter(Boolean);
         탭.setAttribute("aria-selected", String(선택됨));
         탭.tabIndex = 선택됨 ? 0 : -1;
         탭.classList.toggle("is-active", 선택됨);
-        if (패널) 패널.hidden = !선택됨;
+        for (const 패널 of 패널목록) 패널.hidden = !선택됨;
     }
+    document.getElementById("contents")?.classList.toggle("is-collaboration-selected", 선택탭.id === "donation-tab-collaboration");
     if (초점이동) 선택탭.focus();
 }
 
@@ -40,8 +43,9 @@ for (const [순서, 탭] of 탭목록.entries()) {
     });
 }
 
+const 해시패널아이디 = window.location.hash.slice(1);
 const 해시탭 = 탭목록.find(탭 =>
-    탭.id === window.location.hash.slice(1) ||
-    탭.getAttribute("aria-controls") === window.location.hash.slice(1)
+    탭.id === 해시패널아이디 ||
+    탭.getAttribute("aria-controls").split(/\s+/).includes(해시패널아이디)
 );
 if (해시탭) 탭선택(해시탭);

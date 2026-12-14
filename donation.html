@@ -191,7 +191,7 @@
 <div class="donation-tabs" role="tablist" aria-label="후원 정보">
     <button type="button" id="donation-tab-support" class="donation-tabs__button is-active" role="tab" aria-selected="true" aria-controls="donation-panel-support" tabindex="0">후원하기</button>
     <button type="button" id="donation-tab-reports" class="donation-tabs__button" role="tab" aria-selected="false" aria-controls="donation-panel-reports" tabindex="-1">기부금 활용실적</button>
-    <button type="button" id="donation-tab-collaboration" class="donation-tabs__button" role="tab" aria-selected="false" aria-controls="donation-panel-collaboration" tabindex="-1">공동연구 제안</button>
+    <button type="button" id="donation-tab-collaboration" class="donation-tabs__button" role="tab" aria-selected="false" aria-controls="donation-panel-collaboration donation-panel-collaboration-form" tabindex="-1">공동연구 제안</button>
 </div>
 <!--컨텐츠내용-->
 <div id="contents" class="donation-tab-content">
@@ -292,9 +292,13 @@
             </div>
             <img class="collaboration-proposal__illustration" src="/images/donation_collaboration_library.png" alt="두 사람이 도서관에서 법전을 함께 살펴보는 모습">
         </div>
-        <section class="collaboration-proposal-form-area" aria-labelledby="collaboration-proposal-form-heading">
-            <h3 id="collaboration-proposal-form-heading" class="sub_title collaboration-proposal-form-heading">공동연구 제안</h3>
-            <div class="collaboration-proposal-form-section">
+    </section>
+    </div>
+
+    <section id="donation-panel-collaboration-form" class="donation-tab-panel collaboration-proposal-form-panel" role="tabpanel" aria-labelledby="donation-tab-collaboration" tabindex="0" hidden>
+        <div class="line_box" aria-hidden="true"></div>
+        <h3 id="collaboration-proposal-form-heading" class="sub_title collaboration-proposal-form-heading">공동연구 제안</h3>
+        <div class="collaboration-proposal-form-section">
             <form id="collaboration-proposal-form" class="collaboration-proposal__form">
                 <label>이름 <span aria-hidden="true">*</span><input name="name" type="text" autocomplete="name" maxlength="80" required></label>
                 <label>직책 <span aria-hidden="true">*</span><input name="role" type="text" autocomplete="organization-title" maxlength="100" required></label>
@@ -305,10 +309,8 @@
                 <div class="collaboration-proposal__trap" aria-hidden="true"><label>웹사이트<input name="website" tabindex="-1" autocomplete="off"></label></div>
                 <div class="collaboration-proposal__actions"><button type="submit">제안서 보내기</button><p id="collaboration-proposal-status" role="status" aria-live="polite"></p></div>
             </form>
-            </div>
-        </section>
+        </div>
     </section>
-    </div>
     
 
 
