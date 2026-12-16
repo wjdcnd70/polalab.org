@@ -298,18 +298,9 @@
 
     <section id="donation-panel-collaboration-form" class="donation-tab-panel collaboration-proposal-form-panel" role="tabpanel" aria-labelledby="donation-tab-collaboration" tabindex="0" hidden>
         <div class="line_box" aria-hidden="true"></div>
-        <h3 id="collaboration-proposal-form-heading" class="sub_title collaboration-proposal-form-heading">공동연구 제안</h3>
+        <h3 id="collaboration-proposal-form-heading" class="sub_title collaboration-proposal-form-heading">안내</h3>
         <div class="collaboration-proposal-form-section">
-            <form id="collaboration-proposal-form" class="collaboration-proposal__form">
-                <label>이름 <span aria-hidden="true">*</span><input name="name" type="text" autocomplete="name" maxlength="80" required></label>
-                <label>직책 <span aria-hidden="true">*</span><input name="role" type="text" autocomplete="organization-title" maxlength="100" required></label>
-                <label>소속 기관·기업명 <span aria-hidden="true">*</span><input name="organization" type="text" autocomplete="organization" maxlength="160" required></label>
-                <label>이메일 <span aria-hidden="true">*</span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
-                <label>연락처 <span aria-hidden="true">*</span><input name="phone" type="tel" autocomplete="tel" maxlength="40" required></label>
-                <label class="collaboration-proposal__message">문의 내용 <span aria-hidden="true">*</span><textarea name="message" rows="7" maxlength="5000" required></textarea></label>
-                <div class="collaboration-proposal__trap" aria-hidden="true"><label>웹사이트<input name="website" tabindex="-1" autocomplete="off"></label></div>
-                <div class="collaboration-proposal__actions"><button type="submit">제안서 보내기</button><p id="collaboration-proposal-status" role="status" aria-live="polite"></p></div>
-            </form>
+            <p class="collaboration-proposal-notice" role="status">공동연구 제안은 현재 홈페이지에서 접수하지 않습니다. 제안 접수 방법은 연구소에 문의해 주세요.</p>
         </div>
     </section>
     
@@ -374,7 +365,6 @@
     <script type="module" src="/js/member-login-menu.js"></script>
     <script type="module" src="/js/donation-reports.js"></script>
     <script src="/js/donation-tabs.js" defer></script>
-    <script src="/js/collaboration-proposal.js" defer></script>
     <script src="/js/donation-account-copy.js" defer></script>
 </body>
 <script>
