@@ -1,4 +1,5 @@
 const DEFAULT_PHOTO = "/images/default-member.svg";
+const 권한설정관리자이메일 = "wjdcnd70@naver.com";
 
 export function respond(body, status = 200) {
     return Response.json(body, {
@@ -45,6 +46,10 @@ export async function authorizeAdmin(request, config) {
     }
     if (!data?.length) return { error: respond({ error: "관리자만 구성원 목록을 관리할 수 있습니다." }, 403) };
     return { user, token };
+}
+
+function canManageAdminRoles(user) {
+    return user?.email?.trim().toLowerCase() === 권한설정관리자이메일;
 }
 
 async function listUsers(config) {
@@ -210,6 +215,10 @@ export async function onRequest({ request, env }) {
 
             let linkedAccount = accessRows?.[0] || null;
             if (!linkedAccount && !email) return respond({ error: "계정을 연결하려면 이메일을 입력해 주세요." }, 400);
+            if (linkedAccount && !canManageAdminRoles(auth.user)
+                && nextIsAdmin !== (linkedAccount.is_admin === true)) {
+                return respond({ error: "어드민 권한 설정은 지정된 계정에서만 변경할 수 있습니다." }, 403);
+            }
 
             if (email) {
                 const duplicateQuery = new URLSearchParams({ email: `eq.${email}`, select: "member_id", limit: "2" });
@@ -253,6 +262,10 @@ export async function onRequest({ request, env }) {
                     if (userAccessRows?.[0]?.member_id && userAccessRows[0].member_id !== id) {
                         return respond({ error: "이 이메일은 이미 다른 구성원 프로필에 연결되어 있습니다." }, 409);
                     }
+                    if (!canManageAdminRoles(auth.user)
+                        && nextIsAdmin !== (userAccessRows?.[0]?.is_admin === true)) {
+                        return respond({ error: "어드민 권한 설정은 지정된 계정에서만 변경할 수 있습니다." }, 403);
+                    }
                 }
                 if (!linkedAccount && nextIsAdmin && !matchingUser) {
                     return respond({ error: "로그인 계정이 없는 구성원에게는 어드민 권한을 줄 수 없습니다. 계정을 먼저 연결해 주세요." }, 409);
@@ -295,6 +308,10 @@ export async function onRequest({ request, env }) {
                     return respond({ error: "이 이메일은 이미 다른 구성원 프로필에 연결되어 있습니다." }, 409);
                 }
                 const resultingAdminRole = nextIsAdmin || existingAccess?.is_admin === true;
+                if (!canManageAdminRoles(auth.user)
+                    && resultingAdminRole !== (existingAccess?.is_admin === true)) {
+                    return respond({ error: "어드민 권한 설정은 지정된 계정에서만 변경할 수 있습니다." }, 403);
+                }
                 if (existingAccess) {
                     const { response, data } = await supabaseRequest(
                         config,

@@ -3,6 +3,7 @@ import { supabase } from "./supabase-client.js";
 const DEFAULT_MEMBER_PHOTO = "/images/default-member.svg";
 const DEFAULT_RESEARCH_ACTIVITY_ATTACHMENT_URL = "/output/pdf/research-activity-default.pdf";
 const PRODUCTION_SITE_ORIGIN = "https://polalab-org.pages.dev";
+const 권한설정관리자이메일 = "wjdcnd70@naver.com";
 const status = document.querySelector("#member-edit-status");
 const loginForm = document.querySelector("#member-edit-login");
 const loginNotice = document.querySelector("#member-edit-login-notice");
@@ -80,6 +81,11 @@ function setStatus(value) {
 
 function canEdit() {
     return Boolean(access?.is_admin || access?.member_id);
+}
+
+function canManageAdminRoles() {
+    return Boolean(access?.is_admin
+        && activeUser?.email?.trim().toLowerCase() === 권한설정관리자이메일);
 }
 
 async function showAdminView(view) {
@@ -635,7 +641,7 @@ function renderProfile(profile) {
     photoPreview.src = profile.photo_url || DEFAULT_MEMBER_PHOTO;
     photoPreview.hidden = false;
     adminRoleInput.checked = profile.is_admin === true;
-    adminRoleWrap.hidden = !access?.is_admin || creatingProfile;
+    adminRoleWrap.hidden = !canManageAdminRoles() || creatingProfile;
     deleteButton.hidden = !access?.is_admin || creatingProfile || !adminApiAvailable;
     deleteButton.disabled = access?.member_id === profile.id || profile.is_admin === true;
     deleteButton.title = access?.member_id === profile.id
@@ -1071,7 +1077,8 @@ profileForm.addEventListener("submit", async event => {
 
         if (!creatingProfile && access.is_admin && activeProfile) {
             const emailChanged = email && email.toLowerCase() !== (activeProfile.email || "").toLowerCase();
-            const adminRoleChanged = adminRoleInput.checked !== (activeProfile.is_admin === true);
+            const adminRoleChanged = canManageAdminRoles()
+                && adminRoleInput.checked !== (activeProfile.is_admin === true);
             if ((emailChanged || adminRoleChanged) && !adminApiAvailable) {
                 throw new Error("로그인 계정이나 어드민 권한을 변경할 수 없습니다. Cloudflare Pages의 SUPABASE_URL과 SUPABASE_SECRET_KEY 설정 및 최신 Preview 배포를 확인한 뒤 다시 시도해 주세요.");
             }
@@ -1102,7 +1109,9 @@ profileForm.addEventListener("submit", async event => {
         if (!activeProfile) throw new Error("수정할 프로필을 선택해 주세요.");
         const currentProfile = activeProfile;
         const emailChanged = email && email.toLowerCase() !== (currentProfile.email || "").toLowerCase();
-        let nextIsAdmin = access.is_admin ? adminRoleInput.checked : currentProfile.is_admin === true;
+        let nextIsAdmin = canManageAdminRoles()
+            ? adminRoleInput.checked
+            : currentProfile.is_admin === true;
         if (access.is_admin && nextIsAdmin && !currentProfile.is_admin
             && currentProfile.email_is_placeholder && !emailChanged) {
             throw new Error("어드민 계정을 연결하려면 실제 로그인 이메일 주소를 입력해 주세요.");
