@@ -92,21 +92,32 @@ function smtp본문읽기(소켓) {
 }
 
 async function 네이버메일보내기(앱비밀번호, 제목, 본문, 회신주소) {
+    let 현재단계 = "SMTP 연결";
     let 소켓 = connect({ hostname: "smtp.naver.com", port: 587 }, { secureTransport: "starttls" });
-    await 소켓.opened;
-    let 연결 = smtp본문읽기(소켓);
+    let 연결;
     try {
+        await 소켓.opened;
+        연결 = smtp본문읽기(소켓);
         const 인사응답 = await 연결.응답읽기();
         if (인사응답.code !== 220) throw new Error(`SMTP 서버 인사 실패 (${인사응답.code})`);
+        현재단계 = "서버 인사";
         await 연결.명령("EHLO polalab.org", [250]);
+        현재단계 = "STARTTLS 협상";
         await 연결.명령("STARTTLS", [220]);
         await 연결.startTls();
+        현재단계 = "TLS 이후 서버 인사";
         await 연결.명령("EHLO polalab.org", [250]);
+        현재단계 = "SMTP 로그인 시작";
         await 연결.명령("AUTH LOGIN", [334]);
+        현재단계 = "SMTP 계정 인증";
         await 연결.명령(base64(발신주소), [334]);
+        현재단계 = "SMTP 앱 비밀번호 인증";
         await 연결.명령(base64(앱비밀번호), [235]);
+        현재단계 = "발신 주소 승인";
         await 연결.명령(`MAIL FROM:<${발신주소}>`, [250]);
+        현재단계 = "수신 주소 승인";
         await 연결.명령(`RCPT TO:<${받는사람}>`, [250, 251]);
+        현재단계 = "메일 본문 전송 시작";
         await 연결.명령("DATA", [354]);
 
         const 메시지 = [
@@ -126,9 +137,18 @@ async function 네이버메일보내기(앱비밀번호, 제목, 본문, 회신�
         await 연결.응답읽기().then(결과 => {
             if (결과.code !== 250) throw new Error(`SMTP 본문 전송 실패 (${결과.code})`);
         });
+        현재단계 = "SMTP 연결 종료";
         await 연결.명령("QUIT", [221]);
+    } catch (오류) {
+        console.error("[공동연구 제안] SMTP 발송 실패", {
+            단계: 현재단계,
+            오류종류: 오류 instanceof Error ? 오류.name : "알 수 없음",
+            오류내용: 오류 instanceof Error ? 오류.message : "알 수 없는 SMTP 오류"
+        });
+        throw 오류;
     } finally {
-        await 연결.종료();
+        if (연결) await 연결.종료();
+        else try { await 소켓.close(); } catch { /* 연결되지 않음 */ }
     }
 }
 
