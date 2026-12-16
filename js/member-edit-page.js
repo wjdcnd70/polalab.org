@@ -27,10 +27,6 @@ const adminMenu = document.querySelector("#member-admin-menu");
 const adminProfileView = document.querySelector("#member-admin-profile-view");
 const adminDonationView = document.querySelector("#member-admin-donation-view");
 const adminResearchView = document.querySelector("#member-admin-research-view");
-const adminSmtpView = document.querySelector("#member-admin-smtp-view");
-const smtpAuthTestForm = document.querySelector("#smtp-auth-test-form");
-const smtpAuthTestPassword = document.querySelector("#smtp-auth-test-password");
-const smtpAuthTestStatus = document.querySelector("#smtp-auth-test-status");
 const memberEditMain = document.querySelector(".member-edit-main");
 const donationUsageStatus = document.querySelector("#donation-usage-status");
 const donationUsageList = document.querySelector("#donation-usage-list");
@@ -90,13 +86,11 @@ async function showAdminView(view) {
     if (!access?.is_admin) return;
     const showDonationUsage = view === "donation-usage";
     const showResearchActivities = view === "research-activities";
-    const showSmtpTest = view === "smtp-test";
     memberEditMain.classList.toggle("member-edit-main--research", showResearchActivities);
     adminMenu.hidden = false;
-    adminProfileView.hidden = showDonationUsage || showResearchActivities || showSmtpTest;
+    adminProfileView.hidden = showDonationUsage || showResearchActivities;
     adminDonationView.hidden = !showDonationUsage;
     adminResearchView.hidden = !showResearchActivities;
-    adminSmtpView.hidden = !showSmtpTest;
     for (const button of adminMenuButtons) {
         button.setAttribute("aria-pressed", String(button.dataset.adminView === view));
     }
@@ -808,7 +802,6 @@ async function updateSession(session) {
     adminProfileView.hidden = false;
     adminDonationView.hidden = true;
     adminResearchView.hidden = true;
-    adminSmtpView.hidden = true;
     memberEditMain.classList.remove("member-edit-main--research");
     addButton.hidden = true;
     logoutButton.hidden = !activeUser;
@@ -1057,39 +1050,6 @@ loginForm.addEventListener("submit", async event => {
 logoutButton.addEventListener("click", async () => {
     const { error } = await supabase.auth.signOut();
     if (error) setStatus(`로그아웃하지 못했습니다: ${error.message}`);
-});
-
-smtpAuthTestForm?.addEventListener("submit", async event => {
-    event.preventDefault();
-    if (!access?.is_admin || !supabase) return;
-    const button = smtpAuthTestForm.querySelector("button[type=submit]");
-    let password = smtpAuthTestPassword.value;
-    smtpAuthTestPassword.value = "";
-    button.disabled = true;
-    smtpAuthTestStatus.textContent = "SMTP 인증을 확인하고 있습니다.";
-    smtpAuthTestStatus.dataset.state = "sending";
-    try {
-        const { data: { session } } = await supabase.auth.getSession();
-        if (!session?.access_token) throw new Error("관리자 로그인 세션이 필요합니다.");
-        const response = await fetch("/api/smtp-auth-test", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${session.access_token}`
-            },
-            body: JSON.stringify({ password })
-        });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(result.error || "SMTP 인증을 확인하지 못했습니다.");
-        smtpAuthTestStatus.textContent = result.message;
-        smtpAuthTestStatus.dataset.state = result.authenticated ? "success" : "error";
-    } catch (error) {
-        smtpAuthTestStatus.textContent = error.message || "SMTP 인증을 확인하지 못했습니다.";
-        smtpAuthTestStatus.dataset.state = "error";
-    } finally {
-        password = "";
-        button.disabled = false;
-    }
 });
 
 profileForm.addEventListener("submit", async event => {

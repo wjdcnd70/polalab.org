@@ -110,19 +110,7 @@
             <button class="member-admin-menu__item" type="button" data-admin-view="research-activities" aria-pressed="false">연구소 활동</button>
             <button class="member-admin-menu__item" type="button" data-admin-view="donation-usage" aria-pressed="false">기부금 활용실적</button>
             <button class="member-admin-menu__item" type="button" data-admin-view="profiles" aria-pressed="true">프로필</button>
-            <button class="member-admin-menu__item" type="button" data-admin-view="smtp-test" aria-pressed="false">메일 설정 점검</button>
         </nav>
-
-        <section id="member-admin-smtp-view" class="member-admin-view" aria-label="네이버 SMTP 인증 점검" hidden>
-            <h2>네이버 SMTP 인증 점검</h2>
-            <p>앱 비밀번호 인증만 확인합니다. 메일은 보내지 않으며 입력값은 저장하지 않습니다.</p>
-            <form id="smtp-auth-test-form">
-                <label for="smtp-auth-test-password">네이버 앱 비밀번호</label>
-                <input id="smtp-auth-test-password" name="password" type="password" autocomplete="new-password" maxlength="256" required>
-                <button class="member-edit-button member-edit-button--save" type="submit">인증만 확인</button>
-            </form>
-            <p id="smtp-auth-test-status" class="member-edit-status" role="status" aria-live="polite"></p>
-        </section>
 
         <section id="member-admin-donation-view" class="member-admin-view" aria-label="기부금 활용실적" hidden>
             <h2>기부금 활용실적</h2>
