@@ -1,13 +1,13 @@
 const DEFAULT_PHOTO = "/images/default-member.svg";
 
-function respond(body, status = 200) {
+export function respond(body, status = 200) {
     return Response.json(body, {
         status,
         headers: { "Cache-Control": "no-store, private" }
     });
 }
 
-function getConfig(env) {
+export function getConfig(env) {
     const url = String(env.SUPABASE_URL || "").replace(/\/$/, "");
     const key = env.SUPABASE_SECRET_KEY || env.SUPABASE_SERVICE_ROLE_KEY;
     return url && key ? { url, key } : null;
@@ -30,7 +30,7 @@ async function supabaseRequest(config, path, options = {}) {
     return { response, data };
 }
 
-async function authorizeAdmin(request, config) {
+export async function authorizeAdmin(request, config) {
     const token = request.headers.get("Authorization")?.match(/^Bearer\s+(.+)$/i)?.[1];
     if (!token) return { error: respond({ error: "로그인이 필요합니다." }, 401) };
 

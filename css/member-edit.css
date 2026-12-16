@@ -12,6 +12,12 @@ body { min-height: 100vh; background: #fff; color: #292624; }
 .member-admin-menu__item:focus-visible { outline: 2px solid #76503f; outline-offset: 2px; }
 .member-admin-view { padding: 26px; background: #fff; border: 1px solid #e7e2df; border-radius: 8px; box-shadow: 0 8px 24px rgba(40, 30, 20, .04); }
 .member-admin-view h2 { margin: 0 0 18px; font-size: 1.3em; }
+#member-admin-smtp-view > p { color: #625d59; line-height: 1.7; }
+#smtp-auth-test-form { display: grid; gap: 10px; max-width: 520px; }
+#smtp-auth-test-form label { margin-top: 8px; font-weight: 700; }
+#smtp-auth-test-form input { box-sizing: border-box; width: 100%; padding: 12px; color: inherit; background: #fff; border: 1px solid #d5cfca; border-radius: 4px; font: inherit; }
+#smtp-auth-test-status[data-state="success"] { color: #17683c; font-weight: 700; }
+#smtp-auth-test-status[data-state="error"] { color: #9b392f; font-weight: 700; }
 .donation-usage-list { margin: 0; padding: 0; list-style: none; }
 .donation-usage-list li { padding: 14px 0; border-top: 1px solid #eee9e5; }
 .donation-usage-list a { color: #76503f; font-weight: 700; text-underline-offset: 3px; }
