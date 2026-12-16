@@ -1137,7 +1137,7 @@ profileForm.addEventListener("submit", async event => {
         if (access.is_admin && (emailChanged || nextIsAdmin !== (currentProfile.is_admin === true))) {
             const result = await callProfileApi("PATCH", {
                 id: currentProfile.id,
-                email: emailChanged ? email : "",
+                email,
                 is_admin: nextIsAdmin
             });
             nextIsAdmin = result.is_admin;
