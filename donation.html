@@ -192,7 +192,7 @@
 <div class="donation-tabs" role="tablist" aria-label="후원 정보">
     <button type="button" id="donation-tab-support" class="donation-tabs__button is-active" role="tab" aria-selected="true" aria-controls="donation-panel-support" tabindex="0">후원하기</button>
     <button type="button" id="donation-tab-reports" class="donation-tabs__button" role="tab" aria-selected="false" aria-controls="donation-panel-reports" tabindex="-1">기부금 활용실적</button>
-    <button type="button" id="donation-tab-collaboration" class="donation-tabs__button" role="tab" aria-selected="false" aria-controls="donation-panel-collaboration donation-panel-collaboration-form" tabindex="-1">공동연구 제안</button>
+    <button type="button" id="donation-tab-collaboration" class="donation-tabs__button" role="tab" aria-selected="false" aria-controls="donation-panel-collaboration" tabindex="-1">공동연구 제안</button>
 </div>
 <!--컨텐츠내용-->
 <div id="contents" class="donation-tab-content">
@@ -293,16 +293,40 @@
             </div>
             <img class="collaboration-proposal__illustration" src="/images/donation_collaboration_library.png" alt="두 사람이 도서관에서 법전을 함께 살펴보는 모습">
         </div>
+        <section class="collaboration-proposal-mail" aria-labelledby="collaboration-proposal-mail-heading">
+            <h3 id="collaboration-proposal-mail-heading">공동 연구 제안 메일</h3>
+            <p>아래 내용을 메일에 작성해 보내 주세요.</p>
+            <ul class="collaboration-proposal-mail__fields">
+                <li>이름</li>
+                <li>직책</li>
+                <li>소속 기관·기업명</li>
+                <li>이메일</li>
+                <li>연락처</li>
+                <li>문의 내용</li>
+                <li class="collaboration-proposal-mail__recipient">
+                    <span>수신 메일</span>
+                    <a id="collaboration-proposal-recipient" href="mailto:ykshin@jipyong.com">ykshin@jipyong.com</a>
+                    <button type="button" class="donation-account-copy" data-copy-target="collaboration-proposal-recipient" data-copy-status="collaboration-proposal-recipient-copy-status" aria-label="수신 메일 주소 복사">주소 복사</button>
+                    <span id="collaboration-proposal-recipient-copy-status" class="donation-account-copy-status" role="status" aria-live="polite"></span>
+                </li>
+            </ul>
+            <div class="collaboration-proposal-mail__actions">
+                <a class="collaboration-proposal-mail__button" href="mailto:ykshin@jipyong.com?subject=%EA%B3%B5%EB%8F%99%20%EC%97%B0%EA%B5%AC%20%EC%A0%9C%EC%95%88&amp;body=%EC%9D%B4%EB%A6%84%3A%0A%EC%A7%81%EC%B1%85%3A%0A%EC%86%8C%EC%86%8D%20%EA%B8%B0%EA%B4%80%C2%B7%EA%B8%B0%EC%97%85%EB%AA%85%3A%0A%EC%9D%B4%EB%A9%94%EC%9D%BC%3A%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%0A%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%3A%0A">메일 작성</a>
+                <button type="button" class="collaboration-proposal-mail__button" data-copy-target="collaboration-proposal-mail-draft" data-copy-status="collaboration-proposal-draft-copy-status">메일 초안 복사</button>
+                <span id="collaboration-proposal-draft-copy-status" class="donation-account-copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <pre id="collaboration-proposal-mail-draft" hidden>받는 메일: ykshin@jipyong.com
+제목: 공동 연구 제안
+
+이름:
+직책:
+소속 기관·기업명:
+이메일:
+연락처:
+문의 내용:</pre>
+        </section>
     </section>
     </div>
-
-    <section id="donation-panel-collaboration-form" class="donation-tab-panel collaboration-proposal-form-panel" role="tabpanel" aria-labelledby="donation-tab-collaboration" tabindex="0" hidden>
-        <div class="line_box" aria-hidden="true"></div>
-        <h3 id="collaboration-proposal-form-heading" class="sub_title collaboration-proposal-form-heading">안내</h3>
-        <div class="collaboration-proposal-form-section">
-            <p class="collaboration-proposal-notice" role="status">공동연구 제안은 현재 홈페이지에서 접수하지 않습니다. 제안 접수 방법은 연구소에 문의해 주세요.</p>
-        </div>
-    </section>
     
 
 
