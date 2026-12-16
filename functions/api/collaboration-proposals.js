@@ -2,6 +2,7 @@ import { connect } from "cloudflare:sockets";
 
 // 개발 단계의 제안 메일은 내부 확인용 주소로 전달합니다.
 const 발신주소 = "wjdcnd@naver.com";
+const SMTP사용자명 = "wjdcnd";
 const 받는사람 = "chjeong@dlive.kr";
 const 입력한도 = { name: 80, role: 100, organization: 160, email: 254, phone: 40, message: 5000 };
 
@@ -110,7 +111,7 @@ async function 네이버메일보내기(앱비밀번호, 제목, 본문, 회신�
         현재단계 = "SMTP 로그인 시작";
         await 연결.명령("AUTH LOGIN", [334]);
         현재단계 = "SMTP 계정 인증";
-        await 연결.명령(base64(발신주소), [334]);
+        await 연결.명령(base64(SMTP사용자명), [334]);
         현재단계 = "SMTP 앱 비밀번호 인증";
         await 연결.명령(base64(앱비밀번호), [235]);
         현재단계 = "발신 주소 승인";
