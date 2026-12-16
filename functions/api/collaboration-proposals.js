@@ -1,7 +1,7 @@
 import { connect } from "cloudflare:sockets";
 
 // 개발 단계의 제안 메일은 내부 확인용 주소로 전달합니다.
-const 발신주소 = "wjdcnd@naver.com";
+const 발신주소 = "wjdcnd70@naver.com";
 const SMTP사용자명 = "wjdcnd70@naver.com";
 const 받는사람 = "chjeong@dlive.kr";
 const 입력한도 = { name: 80, role: 100, organization: 160, email: 254, phone: 40, message: 5000 };
