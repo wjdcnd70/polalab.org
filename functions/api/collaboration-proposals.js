@@ -1,4 +1,5 @@
-const 받는사람 = "ykshin@jipyong.com";
+// 개발 기간에는 제안 메일을 내부 확인용 주소로 받고, 공개 전 운영 주소로 되돌립니다.
+const 받는사람 = "chjeong@dlive.kr";
 const 입력한도 = { name: 80, role: 100, organization: 160, email: 254, phone: 40, message: 5000 };
 
 function 응답보내기(내용, 상태코드 = 200) {
