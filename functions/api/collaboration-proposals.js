@@ -1,4 +1,7 @@
-// 개발 기간에는 제안 메일을 내부 확인용 주소로 받고, 공개 전 운영 주소로 되돌립니다.
+import { connect } from "cloudflare:sockets";
+
+// 개발 단계의 제안 메일은 내부 확인용 주소로 전달합니다.
+const 발신주소 = "wjdcnd@naver.com";
 const 받는사람 = "chjeong@dlive.kr";
 const 입력한도 = { name: 80, role: 100, organization: 160, email: 254, phone: 40, message: 5000 };
 
@@ -8,6 +11,125 @@ function 응답보내기(내용, 상태코드 = 200) {
 
 function 입력정리(값, 제한) {
     return String(값 || "").trim().slice(0, 제한);
+}
+
+function base64(값) {
+    const 바이트 = new TextEncoder().encode(값);
+    let 이진문자열 = "";
+    for (const 바이트값 of 바이트) 이진문자열 += String.fromCharCode(바이트값);
+    return btoa(이진문자열);
+}
+
+function base64본문(값) {
+    const 인코딩값 = base64(값);
+    return 인코딩값.match(/.{1,76}/g)?.join("\r\n") || "";
+}
+
+function smtp본문읽기(소켓) {
+    let 읽기버퍼 = "";
+    let 읽기기 = 소켓.readable.getReader();
+    const 인코더 = new TextEncoder();
+    const 디코더 = new TextDecoder();
+    let 쓰기기 = 소켓.writable.getWriter();
+
+    async function 한줄읽기() {
+        while (true) {
+            const 줄끝 = 읽기버퍼.indexOf("\r\n");
+            if (줄끝 !== -1) {
+                const 줄 = 읽기버퍼.slice(0, 줄끝);
+                읽기버퍼 = 읽기버퍼.slice(줄끝 + 2);
+                return 줄;
+            }
+            const { value, done } = await 읽기기.read();
+            if (done) throw new Error("SMTP 연결이 종료되었습니다.");
+            읽기버퍼 += 디코더.decode(value, { stream: true });
+        }
+    }
+
+    async function 응답읽기() {
+        const 줄들 = [];
+        let 코드 = 0;
+        while (true) {
+            const 줄 = await 한줄읽기();
+            const 일치 = 줄.match(/^(\d{3})([ -])(.*)$/);
+            if (!일치) throw new Error("SMTP 응답 형식이 올바르지 않습니다.");
+            코드 = Number(일치[1]);
+            줄들.push(일치[3]);
+            if (일치[2] === " ") return { code: 코드, lines: 줄들 };
+        }
+    }
+
+    async function 쓰기(값) {
+        await 쓰기기.write(인코더.encode(값));
+    }
+
+    async function 명령(값, 허용코드) {
+        await 쓰기(`${값}\r\n`);
+        const 결과 = await 응답읽기();
+        if (!허용코드.includes(결과.code)) throw new Error(`SMTP 명령 실패 (${결과.code})`);
+        return 결과;
+    }
+
+    return {
+        응답읽기,
+        명령,
+        쓰기,
+        async startTls() {
+            쓰기기.releaseLock();
+            읽기기.releaseLock();
+            소켓 = 소켓.startTls();
+            읽기버퍼 = "";
+            읽기기 = 소켓.readable.getReader();
+            쓰기기 = 소켓.writable.getWriter();
+        },
+        async 본문전송(값) {
+            await 쓰기기.write(인코더.encode(값));
+        },
+        async 종료() {
+            try { await 소켓.close(); } catch { /* 이미 닫힌 연결 */ }
+        }
+    };
+}
+
+async function 네이버메일보내기(앱비밀번호, 제목, 본문, 회신주소) {
+    let 소켓 = connect({ hostname: "smtp.naver.com", port: 587 }, { secureTransport: "starttls" });
+    await 소켓.opened;
+    let 연결 = smtp본문읽기(소켓);
+    try {
+        const 인사응답 = await 연결.응답읽기();
+        if (인사응답.code !== 220) throw new Error(`SMTP 서버 인사 실패 (${인사응답.code})`);
+        await 연결.명령("EHLO polalab.org", [250]);
+        await 연결.명령("STARTTLS", [220]);
+        await 연결.startTls();
+        await 연결.명령("EHLO polalab.org", [250]);
+        await 연결.명령("AUTH LOGIN", [334]);
+        await 연결.명령(base64(발신주소), [334]);
+        await 연결.명령(base64(앱비밀번호), [235]);
+        await 연결.명령(`MAIL FROM:<${발신주소}>`, [250]);
+        await 연결.명령(`RCPT TO:<${받는사람}>`, [250, 251]);
+        await 연결.명령("DATA", [354]);
+
+        const 메시지 = [
+            `From: <${발신주소}>`,
+            `To: <${받는사람}>`,
+            `Reply-To: ${회신주소}`,
+            `Subject: =?UTF-8?B?${base64(제목)}?=`,
+            "MIME-Version: 1.0",
+            "Content-Type: text/plain; charset=UTF-8",
+            "Content-Transfer-Encoding: base64",
+            "",
+            base64본문(본문),
+            ".",
+            ""
+        ].join("\r\n");
+        await 연결.본문전송(메시지);
+        await 연결.응답읽기().then(결과 => {
+            if (결과.code !== 250) throw new Error(`SMTP 본문 전송 실패 (${결과.code})`);
+        });
+        await 연결.명령("QUIT", [221]);
+    } finally {
+        await 연결.종료();
+    }
 }
 
 export async function onRequestPost({ request: 요청, env: 환경 }) {
@@ -32,10 +154,9 @@ export async function onRequestPost({ request: 요청, env: 환경 }) {
         return 응답보내기({ error: "올바른 이메일 주소를 입력해 주세요." }, 400);
     }
 
-    const 발송키 = 환경.RESEND_API_KEY;
-    const 발신주소 = 환경.RESEND_FROM_EMAIL;
-    if (!발송키 || !발신주소) {
-        return 응답보내기({ error: "메일 발송 설정을 준비 중입니다. 연구소 이메일로 문의해 주세요." }, 503);
+    const 앱비밀번호 = 환경.NAVER_APP_PASSWORD;
+    if (!앱비밀번호) {
+        return 응답보내기({ error: "네이버 메일 발송 설정을 준비 중입니다. 잠시 후 다시 시도해 주세요." }, 503);
     }
 
     const 메일본문 = [
@@ -52,22 +173,14 @@ export async function onRequestPost({ request: 요청, env: 환경 }) {
     ].join("\n");
 
     try {
-        const 메일응답 = await fetch("https://api.resend.com/emails", {
-            method: "POST",
-            headers: { Authorization: `Bearer ${발송키}`, "Content-Type": "application/json" },
-            body: JSON.stringify({
-                from: 발신주소,
-                to: [받는사람],
-                reply_to: 제안내용.email,
-                subject: `[공동연구 제안] ${제안내용.organization} ${제안내용.name}`,
-                text: 메일본문
-            })
-        });
-        if (!메일응답.ok) {
-            return 응답보내기({ error: "메일 전송에 실패했습니다. 잠시 후 다시 시도해 주세요." }, 502);
-        }
+        await 네이버메일보내기(
+            앱비밀번호,
+            `[공동연구 제안] ${제안내용.organization} ${제안내용.name}`,
+            메일본문,
+            제안내용.email
+        );
         return 응답보내기({ sent: true });
     } catch {
-        return 응답보내기({ error: "메일 서버와 연결하지 못했습니다. 잠시 후 다시 시도해 주세요." }, 502);
+        return 응답보내기({ error: "메일 전송에 실패했습니다. 잠시 후 다시 시도해 주세요." }, 502);
     }
 }
