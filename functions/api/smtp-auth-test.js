@@ -1,7 +1,7 @@
 import { connect } from "cloudflare:sockets";
 import { authorizeAdmin, getConfig, respond } from "./member-profiles.js";
 
-const SMTP_USER = "wjdcnd70@naver.com";
+const SMTP_USER = "wjdcnd70";
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 const attempts = new Map();
