@@ -3515,7 +3515,7 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy h1::be
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy p {
     margin: 0 0 20px;
     color: #fff;
-    font-size: 18px;
+    font-size: 25px;
     font-weight: 400;
     font-family: 'Arita-buri-SemiBold', serif;
     line-height: 1.55;
@@ -3525,6 +3525,7 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy p {
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy p.home-intro-scroll__signature {
     margin-top: 42px;
     padding-top: 28px;
+    font-size: 18px;
     text-align: right;
 }
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__signature strong {
