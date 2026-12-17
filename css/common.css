@@ -3392,7 +3392,7 @@ body.intro-unified-page .intro-panel-title { margin: 0 0 28px; color: #333; font
 body.intro-unified-page .intro-tab-panel__content { min-width: 0; }
 body.intro-unified-page .intro-tab-panel--intro .intro-panel-title { display: none; }
 body.intro-unified-page .intro-tab-panel--intro .intro-tab-panel__content > h2 { margin-top: 0; }
-body.intro-unified-page .intro-tab-panel--intro .intro-tab-panel__content > h2 > span { color: #666; font-size: 20px; font-weight: 700; }
+body.intro-unified-page .intro-tab-panel--intro .intro-tab-panel__content > h2 > span { color: #999; font-size: 20px; font-weight: 700; }
 body.intro-unified-page .intro-tab-panel--intro .intro-tab-panel__content > h2 > img { display: none; }
 body.intro-unified-page .intro-tab-panel--intro .intro-tab-panel__content > .line_box2 { display: none; }
 body.intro-unified-page .intro-tab-panel--intro .intro-tab-panel__content .introduce,
