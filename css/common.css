@@ -3392,6 +3392,10 @@ body.intro-unified-page .intro-tab-panel__content { min-width: 0; }
 body.intro-unified-page .intro-tab-panel--intro .intro-panel-title { display: none; }
 body.intro-unified-page .intro-tab-panel--intro .intro-tab-panel__content > h2 { margin-top: 0; }
 body.intro-unified-page .intro-tab-panel--intro .intro-tab-panel__content > h2 > span { font-size: 20px; font-weight: 700; }
+body.intro-unified-page .intro-tab-panel--intro .intro-tab-panel__content > h2 > img { display: none; }
+body.intro-unified-page .intro-tab-panel--intro .intro-tab-panel__content .introduce,
+body.intro-unified-page .intro-tab-panel--intro .intro-tab-panel__content .introduce p,
+body.intro-unified-page .intro-tab-panel--intro .intro-tab-panel__content .introduce p > span { font-size: 18px; }
 body.intro-unified-page .intro-tab-panel--logo { min-height: 480px; }
 body.intro-unified-page .intro-logo-content { display: flex; min-height: 330px; align-items: center; justify-content: center; }
 body.intro-unified-page .intro-logo-content img { display: block; width: auto; max-width: 100%; height: auto; max-height: 340px; object-fit: contain; }
