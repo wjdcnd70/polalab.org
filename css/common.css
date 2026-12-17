@@ -3451,6 +3451,14 @@ body.landing-page #contents > .home-intro-scroll {
     isolation: isolate;
     background: #3b3b3b;
 }
+body.landing-page #contents > .home-intro-scroll::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: rgba(0, 0, 0, .16);
+    content: '';
+    pointer-events: none;
+}
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__background {
     position: absolute;
     z-index: 0;
@@ -3463,7 +3471,7 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__background 
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__shade { display: none; }
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__viewport {
     position: absolute;
-    z-index: 1;
+    z-index: 2;
     inset: 0 auto 0 5.75%;
     width: 50%;
     overflow: hidden;
