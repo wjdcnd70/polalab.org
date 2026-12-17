@@ -3377,7 +3377,7 @@ body.research-activity-page[data-activity-field="옥샘서재"] #research-activi
 
 /* 연구소 소개 통합 탭: 기존 탭 페이지와 동일한 1200px 콘텐츠 폭 */
 body.intro-unified-page { width: 100%; min-width: 0; max-width: none; margin: 0; overflow-x: auto; }
-body.intro-unified-page #contents.intro-unified-content { width: min(1200px, calc(100% - 48px)); min-width: 0; max-width: none; margin: 12px auto 64px; opacity: 1; }
+body.intro-unified-page #contents.intro-unified-content { width: min(1200px, calc(100% - 48px)); min-width: 0; max-width: none; margin: 0 auto 64px; opacity: 1; }
 body.intro-unified-page .sub_nav.intro-tabs { position: static; display: block; width: min(1200px, calc(100% - 48px)); height: auto; margin: 12px auto 0; padding: 0; overflow: visible; border: 0; background: transparent; text-align: left; }
 body.intro-unified-page .intro-tabs ul { display: flex; align-items: flex-end; gap: 5px; width: 100%; margin: 0; padding: 0; list-style: none; }
 body.intro-unified-page .intro-tabs li { display: block; flex: 0 0 auto; margin: 0; padding: 0; }
@@ -3412,7 +3412,7 @@ body.intro-unified-page .intro-location-content .address_box { margin: 26px 0 0;
 @media (max-width: 760px) {
     body.intro-unified-page #contents.intro-unified-content,
     body.intro-unified-page .sub_nav.intro-tabs { width: calc(100% - 32px); }
-    body.intro-unified-page #contents.intro-unified-content { width: calc(100% - 32px); margin-top: 8px; }
+    body.intro-unified-page #contents.intro-unified-content { width: calc(100% - 32px); margin-top: 0; }
     body.intro-unified-page #info_box.intro-book { background: #fffdf8; }
     body.intro-unified-page #info_box.intro-book::before { display: none; }
     body.intro-unified-page .intro-tab-panel { min-height: 300px; padding: 30px 22px; }
