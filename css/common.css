@@ -3436,7 +3436,7 @@ body.landing-page .member .member_roll li > .career .career-preview-line,
 body.intro-unified-page .intro-members-content > ul.member > li > .career .career-preview-line { display: block; width: 100%; overflow: hidden; color: #666; font-size: 18px; line-height: 1.6em; text-overflow: ellipsis; white-space: nowrap; }
 body.intro-unified-page .intro-location-content .visual-text-w { margin: 0; }
 body.intro-unified-page .intro-location-map-button { display: inline-block; margin: 30px 0 0; }
-body.intro-unified-page .intro-location-map-button > a { display: inline-flex; min-height: 32px; align-items: center; justify-content: center; box-sizing: border-box; padding: 3px 10px; border: 1px solid #d9cfc0; border-radius: 3px; background: #fff; color: #795b49; font-family: 'Noto Sans KR', sans-serif; font-size: 15px; font-weight: 400; line-height: 1.4; text-decoration: none; }
+body.intro-unified-page .intro-location-map-button > a { display: inline-flex; min-height: 32px; align-items: center; justify-content: center; box-sizing: border-box; padding: 3px 10px; border: 1px solid #d9cfc0; border-radius: 3px; background: #fff; color: #5c4030; font-family: 'Noto Sans KR', sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; text-decoration: none; }
 body.intro-unified-page .intro-location-map-button > a:hover { background: #f7f3eb; }
 body.intro-unified-page .intro-location-content .address_box { margin: 26px 0 0; color: #666; font-size: 18px; line-height: 1.8; letter-spacing: 0; }
 body.intro-unified-page .intro-location-content .address_box > strong { color: #666; font-size: 18px; font-weight: 400; letter-spacing: 0; }
