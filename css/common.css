@@ -3476,6 +3476,8 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__viewport {
     width: 50%;
     overflow: hidden;
     color: #fff8ec;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
 }
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__track { display: block; }
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__track.is-ready {
@@ -3559,6 +3561,18 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__signature s
     body.intro-unified-page .intro-logo-content__photos { transform: none; }
     body.intro-unified-page .intro-tab-panel--greeting .greeting { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     body.intro-unified-page .intro-tab-panel--greeting .greeting__portrait img { width: min(100%, 320px); margin: 0 auto; }
+}
+@media (max-width: 600px) {
+    body.landing-page #contents { width: 100%; min-width: 0; max-width: 100%; margin: 0; }
+    body.landing-page #contents > .home-intro-scroll { box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 12 / 7; margin: 4.167vw 0; }
+    body.landing-page #contents > .home-intro-scroll .home-intro-scroll__background { left: 43.5%; right: 5.75%; background-position: 81.45% center; background-size: 295.6% 100%; }
+    body.landing-page #contents > .home-intro-scroll .home-intro-scroll__viewport { inset: 2.083vw auto 2.083vw 5.75%; width: 50%; }
+    body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy { padding: 9vw 0 4vw; }
+    body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy h1 { margin-bottom: 3vw; font-size: clamp(22px, 3.5vw, 42px); }
+    body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy h1::before { top: -1.167vw; left: .75vw; width: clamp(2px, .333vw, 4px); height: clamp(2px, .333vw, 4px); box-shadow: 3.667vw 0 #fff8ec, 7.333vw 0 #fff8ec, 11vw 0 #fff8ec; }
+    body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy p { margin-bottom: 1.667vw; font-size: clamp(12px, 1.667vw, 20px); }
+    body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy p.home-intro-scroll__signature { margin-top: 1.75vw; padding-top: 1.167vw; font-size: clamp(12px, 1.667vw, 20px); }
+    body.landing-page #contents > .home-intro-scroll .home-intro-scroll__signature strong { margin-left: 1.833vw; font-size: clamp(16px, 2vw, 24px); }
 }
 @media (max-width: 440px) {
     body.intro-unified-page .intro-tabs ul { flex-wrap: wrap; }
