@@ -179,10 +179,11 @@ function updateProfileOnPage(profile, index) {
     }
     if (career) {
         career.replaceChildren();
-        for (const [index, item] of profile.career_items.slice(0, 3).entries()) {
-            if (index) career.append(document.createElement("br"));
-            const previewItem = profile.name === "이희영" ? item.replace(/\s*및 이사$/, "") : item;
-            career.append(document.createTextNode(previewItem));
+        for (const item of profile.career_items.slice(0, 3)) {
+            const line = document.createElement("span");
+            line.className = "career-preview-line";
+            line.textContent = item;
+            career.append(line);
         }
     }
 }
