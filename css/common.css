@@ -3521,8 +3521,8 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy p {
     text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
 }
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy p.home-intro-scroll__signature {
-    margin-top: 42px;
-    padding-top: 28px;
+    margin-top: 21px;
+    padding-top: 14px;
     font-size: 20px;
     text-align: right;
 }
