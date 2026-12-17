@@ -207,7 +207,8 @@ function createProfileCard(profile) {
     const items = Array.isArray(profile.career_items) ? profile.career_items : [];
     items.forEach((item, index) => {
         if (index) career.append(document.createElement("br"));
-        career.append(document.createTextNode(item));
+        const previewItem = profile.name === "이희영" ? item.replace(/\s*및 이사$/, "") : item;
+        career.append(document.createTextNode(previewItem));
     });
 
     card.append(image, heading, career);
