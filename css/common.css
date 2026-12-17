@@ -3424,8 +3424,8 @@ body.intro-unified-page .intro-members-content > ul.member > li > h3 { margin: 1
 body.intro-unified-page .intro-members-content > ul.member > li > .career { display: -webkit-box; width: 100%; height: auto; min-height: 4.8em; margin: 0 auto 12px; overflow: hidden; color: #666; font-size: 14px; line-height: 1.6em; text-align: left; letter-spacing: -.03em; text-overflow: ellipsis; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 body.intro-unified-page .intro-members-content > ul.member > li > .btn_view_180 { margin: 0 auto; text-align: center; }
 body.intro-unified-page .intro-members-content > ul.member > li > .btn_view_180 > a { display: inline-flex; align-items: center; justify-content: center; }
-body.intro-unified-page .intro-members-content > ul.member > li > .btn_view_180 > a { padding: 8px 60px; border-radius: 2em; background-color: #17264d; color: #fff; font-family: 'Arita-buri-SemiBold'; }
-body.intro-unified-page .intro-members-content > ul.member > li > .btn_view_180 > a > img { flex: 0 0 auto; }
+body.intro-unified-page .intro-members-content > ul.member > li > .btn_view_180 > a { gap: 5px; padding: 3px 10px; border: 1px solid #d9cfc0; border-radius: 3px; background: #fff; color: #795b49; font-family: 'Noto Sans KR', sans-serif; font-size: 13px; font-weight: 400; text-decoration: none; }
+body.intro-unified-page .intro-members-content > ul.member > li > .btn_view_180 > a > img { flex: 0 0 auto; width: 14px; height: 14px; padding: 0; }
 body.intro-unified-page .intro-location-content .map_box { width: 100%; max-width: none; }
 body.intro-unified-page .intro-location-content .map_box iframe { display: block; width: 100%; max-width: 100%; }
 body.intro-unified-page .intro-location-content .address_box { margin: 26px 0 0; }
