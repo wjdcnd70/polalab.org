@@ -3407,10 +3407,13 @@ body.intro-unified-page .intro-logo-content__visuals { display: grid; grid-templ
 body.intro-unified-page .intro-logo-content__photos { background-image: url('/images/img_logo.jpg'); background-repeat: no-repeat; }
 body.intro-unified-page .intro-logo-content__photos { width: 100%; aspect-ratio: 720 / 479; background-position: center bottom; background-size: 100% auto; transform: translateX(-20px); }
 body.intro-unified-page .intro-tab-panel--members .intro-panel-title { margin-bottom: 34px; }
-body.intro-unified-page .intro-tab-panel--greeting #company,
-body.intro-unified-page .intro-tab-panel--greeting #company .greeting,
-body.intro-unified-page .intro-tab-panel--greeting #company .greeting .ceo { width: 100%; box-sizing: border-box; }
-body.intro-unified-page .intro-tab-panel--greeting #company .greeting .ceo { padding-left: 0; }
+body.intro-unified-page .intro-tab-panel--greeting .greeting { display: grid; grid-template-columns: minmax(260px, 32%) minmax(0, 1fr); align-items: center; gap: 36px; width: 100%; min-height: 0; margin: 0; padding: 0; box-sizing: border-box; background: none; }
+body.intro-unified-page .intro-tab-panel--greeting .greeting__portrait img { display: block; width: 100%; height: auto; }
+body.intro-unified-page .intro-tab-panel--greeting .ceo { width: 100%; margin: 0; padding: 0; box-sizing: border-box; color: #555; font-size: 18px; text-align: left; }
+body.intro-unified-page .intro-tab-panel--greeting .ceo p { display: block; width: 100%; margin: 0; color: #555; font-size: 18px; line-height: 1.6; text-align: left; }
+body.intro-unified-page .intro-tab-panel--greeting .ceo span { display: block; width: 100%; margin: 24px 0 0; color: #333; font-family: 'Arita-buri-SemiBold'; font-size: 20px; font-weight: 700; line-height: 1.5; text-align: right; }
+body.intro-unified-page .intro-tab-panel--greeting .ceo span::before { display: block; margin: 0 0 18px; border-top: 1px solid #d9cfc0; content: ''; }
+body.intro-unified-page .intro-tab-panel--greeting .ceo span em { margin-left: 20px; font-size: 20px; font-weight: 700; font-style: normal; letter-spacing: .2em; }
 body.intro-unified-page .intro-members-content { min-width: 0; }
 body.intro-unified-page .intro-members-content > ul.member { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; column-gap: 36px; row-gap: 44px; width: 100%; margin: 0; padding: 0; text-align: left; list-style: none; }
 body.intro-unified-page .intro-members-content > ul.member > li { display: block; width: 100%; max-width: 280px; height: auto; margin: 0; padding: 0; vertical-align: initial; cursor: pointer; }
@@ -3439,6 +3442,8 @@ body.intro-unified-page .intro-location-content .address_box { margin: 26px 0 0;
     body.intro-unified-page .intro-logo-content__description { font-size: 18px; }
     body.intro-unified-page .intro-logo-content__visuals { grid-template-columns: minmax(0, 1fr); gap: 22px; }
     body.intro-unified-page .intro-logo-content__photos { transform: none; }
+    body.intro-unified-page .intro-tab-panel--greeting .greeting { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    body.intro-unified-page .intro-tab-panel--greeting .greeting__portrait img { width: min(100%, 320px); margin: 0 auto; }
 }
 @media (max-width: 440px) {
     body.intro-unified-page .intro-tabs ul { flex-wrap: wrap; }
