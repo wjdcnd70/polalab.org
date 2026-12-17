@@ -3455,7 +3455,7 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__background 
     position: absolute;
     z-index: 0;
     top: 0;
-    right: 42px;
+    right: 30px;
     bottom: 0;
     left: 31%;
     background: url('/images/main/banner_05.jpg') right center / auto 100% no-repeat;
