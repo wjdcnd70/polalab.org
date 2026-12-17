@@ -3476,9 +3476,19 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__track.is-re
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy {
     box-sizing: border-box;
     width: 100%;
-    padding: 72px 0 48px;
+    padding: 108px 0 48px;
     color: #fff;
     font-family: 'Arita-buri-SemiBold', serif;
+}
+body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy::after {
+    display: block;
+    margin-top: 24px;
+    color: rgba(255, 255, 255, .9);
+    content: '···';
+    font-size: 24px;
+    letter-spacing: .3em;
+    line-height: 1;
+    text-align: center;
 }
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy h1 {
     position: relative;
