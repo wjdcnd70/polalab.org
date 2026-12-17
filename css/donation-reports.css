@@ -73,6 +73,10 @@
 .collaboration-proposal__intro #collaboration-proposal-recipient { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .collaboration-proposal__mail-button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; box-sizing: border-box; margin-top: 2px; padding: 6px 14px; border: 1px solid #d9cfc0; border-radius: 5px; color: #76503f; background: #fffdf8; font: 500 15px/1.4 'Noto Sans KR', sans-serif; text-decoration: none; cursor: pointer; }
 .collaboration-proposal__mail-button:hover { border-color: #9a6c58; background: #f8f3ea; }
+.collaboration-proposal__mail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 2px; }
+.collaboration-proposal__mail-actions .collaboration-proposal__mail-button { margin-top: 0; }
+.collaboration-proposal__copy-button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; box-sizing: border-box; padding: 6px 14px; border: 1px solid #d9cfc0; border-radius: 5px; color: #76503f; background: #fffdf8; font: 500 15px/1.4 'Noto Sans KR', sans-serif; cursor: pointer; }
+.collaboration-proposal__copy-button:hover { border-color: #9a6c58; background: #f8f3ea; }
 @media (max-width: 760px) {
     .donation-tabs { width: calc(100% - 32px); margin-top: 8px; gap: 3px; }
     .donation-tabs__button { height: 38px; padding: 5px 8px; font-size: 13px; }
