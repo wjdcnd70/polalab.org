@@ -3405,7 +3405,7 @@ body.intro-unified-page .intro-logo-content__mark-image { width: 100%; height: 1
 body.intro-unified-page .intro-logo-content__description { max-width: 100%; margin: 0; color: #666; font-size: 20px; font-weight: 700; line-height: 1.8; text-align: left; }
 body.intro-unified-page .intro-logo-content__visuals { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 42px; }
 body.intro-unified-page .intro-logo-content__photos { background-image: url('/images/img_logo.jpg'); background-repeat: no-repeat; }
-body.intro-unified-page .intro-logo-content__photos { width: 100%; aspect-ratio: 720 / 479; background-position: center bottom; background-size: 100% auto; }
+body.intro-unified-page .intro-logo-content__photos { width: 100%; aspect-ratio: 720 / 479; background-position: center bottom; background-size: 100% auto; transform: translateX(-20px); }
 body.intro-unified-page .intro-tab-panel--members .intro-panel-title { margin-bottom: 34px; }
 body.intro-unified-page .intro-tab-panel--greeting #company,
 body.intro-unified-page .intro-tab-panel--greeting #company .greeting,
@@ -3438,6 +3438,7 @@ body.intro-unified-page .intro-location-content .address_box { margin: 26px 0 0;
     body.intro-unified-page .intro-logo-content__mark-frame { width: min(90%, 504px); aspect-ratio: 2.7 / 1; margin-bottom: 24px; padding: 0; border-width: 7.2px 8px; }
     body.intro-unified-page .intro-logo-content__description { font-size: 18px; }
     body.intro-unified-page .intro-logo-content__visuals { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    body.intro-unified-page .intro-logo-content__photos { transform: none; }
 }
 @media (max-width: 440px) {
     body.intro-unified-page .intro-tabs ul { flex-wrap: wrap; }
