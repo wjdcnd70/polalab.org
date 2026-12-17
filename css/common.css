@@ -3478,6 +3478,7 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy {
     width: 100%;
     padding: 72px 0 48px;
     color: #fff;
+    font-family: 'Arita-buri-SemiBold', serif;
 }
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy h1 {
     position: relative;
@@ -3485,6 +3486,7 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy h1 {
     color: #fff;
     font-size: 42px;
     font-weight: 700;
+    font-family: 'Arita-buri-SemiBold', serif;
     line-height: 1.35;
     text-align: left;
     text-shadow: 0 1px 4px rgba(0, 0, 0, .85);
@@ -3505,6 +3507,7 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy p {
     color: #fff;
     font-size: 18px;
     font-weight: 400;
+    font-family: 'Arita-buri-SemiBold', serif;
     line-height: 1.55;
     text-align: left;
     text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
@@ -3512,12 +3515,12 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy p {
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy p.home-intro-scroll__signature {
     margin-top: 42px;
     padding-top: 28px;
-    border-top: 1px solid rgba(255,255,255,.7);
     text-align: right;
 }
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__signature strong {
     margin-left: 22px;
     font-size: 24px;
+    font-family: 'Arita-buri-SemiBold', serif;
     letter-spacing: .2em;
     text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
 }
