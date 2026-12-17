@@ -3373,3 +3373,59 @@ body.research-activity-page[data-activity-field="옥샘서재"] #research-activi
     .member_popup .member_popup_info,
     .member_popup .member_popup_box { border-top-right-radius: 0 !important; }
 }
+
+
+/* 연구소 소개 통합 탭: 기존 탭 페이지와 동일한 1200px 콘텐츠 폭 */
+body.intro-unified-page { width: 100%; min-width: 0; max-width: none; margin: 0; overflow-x: auto; }
+body.intro-unified-page #contents.intro-unified-content { width: min(1200px, calc(100% - 48px)); min-width: 0; max-width: none; margin: 12px auto 64px; opacity: 1; }
+body.intro-unified-page .sub_nav.intro-tabs { position: static; display: block; width: min(1200px, calc(100% - 48px)); height: auto; margin: 12px auto 0; padding: 0; overflow: visible; border: 0; background: transparent; text-align: left; }
+body.intro-unified-page .intro-tabs ul { display: flex; align-items: flex-end; gap: 5px; width: 100%; margin: 0; padding: 0; list-style: none; }
+body.intro-unified-page .intro-tabs li { display: block; flex: 0 0 auto; margin: 0; padding: 0; }
+body.intro-unified-page .intro-tabs__button { display: flex; align-items: center; justify-content: center; height: 44px; padding: 6px 14px; border: 1px solid #d9cfc0; border-radius: 8px 8px 0 0; color: #55514b; background: linear-gradient(180deg, #fff 0%, #eeece8 100%); filter: drop-shadow(0 3px 3px rgba(57, 52, 45, .10)); font: 500 15px/1.4 'Noto Sans KR', sans-serif; white-space: nowrap; cursor: pointer; }
+body.intro-unified-page .intro-tabs__button.is-active { height: 58px; border-bottom-color: #fffdf8; color: #292724; background: #fffdf8; font-size: 18px; font-weight: 700; }
+body.intro-unified-page #info_box.intro-book { position: relative; width: 100%; min-width: 0; max-width: none; margin: 0; padding: 0; box-sizing: border-box; overflow: hidden; border: 1px solid #d9cfc0; border-radius: 0 0 5px 5px; background: linear-gradient(90deg, #fffdf8 0%, #fffdf8 calc(100% - 86px), #e5dccd calc(100% - 66px), #d7ccbb calc(100% - 50px), #f4eee3 calc(100% - 34px), #fffdf8 100%); box-shadow: 0 18px 36px rgba(69, 54, 35, .12); }
+body.intro-unified-page #info_box.intro-book::before { position: absolute; z-index: 2; top: 12px; right: 16px; bottom: 12px; width: 44px; background: url('/images/common/book-rings.svg') center top / 44px 72px repeat-y; content: ''; pointer-events: none; }
+body.intro-unified-page .intro-tab-panel[hidden] { display: none !important; }
+body.intro-unified-page .intro-tab-panel { position: relative; z-index: 1; min-height: 380px; padding: 42px 92px 48px 48px; box-sizing: border-box; }
+body.intro-unified-page .intro-panel-title { margin: 0 0 28px; color: #333; font-size: 25px; font-weight: 700; line-height: 1.5; letter-spacing: .08em; }
+body.intro-unified-page .intro-tab-panel__content { min-width: 0; }
+body.intro-unified-page .intro-tab-panel--intro .intro-panel-title { display: none; }
+body.intro-unified-page .intro-tab-panel--intro .intro-tab-panel__content > h2 { margin-top: 0; }
+body.intro-unified-page .intro-tab-panel--logo { min-height: 480px; }
+body.intro-unified-page .intro-logo-content { display: flex; min-height: 330px; align-items: center; justify-content: center; }
+body.intro-unified-page .intro-logo-content img { display: block; width: auto; max-width: 100%; height: auto; max-height: 340px; object-fit: contain; }
+body.intro-unified-page .intro-tab-panel--members .intro-panel-title { margin-bottom: 34px; }
+body.intro-unified-page .intro-tab-panel--greeting #company,
+body.intro-unified-page .intro-tab-panel--greeting #company .greeting,
+body.intro-unified-page .intro-tab-panel--greeting #company .greeting .ceo { width: 100%; box-sizing: border-box; }
+body.intro-unified-page .intro-tab-panel--greeting #company .greeting .ceo { padding-left: 0; }
+body.intro-unified-page .intro-members-content { min-width: 0; }
+body.intro-unified-page .intro-members-content > ul.member { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; column-gap: 36px; row-gap: 44px; width: 100%; margin: 0; padding: 0; text-align: left; list-style: none; }
+body.intro-unified-page .intro-members-content > ul.member > li { display: block; width: 100%; max-width: 280px; height: auto; margin: 0; padding: 0; vertical-align: initial; cursor: pointer; }
+body.intro-unified-page .intro-members-content > ul.member > li > img { display: block; width: 180px; height: 180px; max-width: 100%; margin: 0 auto; border-radius: 50%; object-fit: cover; }
+body.intro-unified-page .intro-members-content > ul.member > li > h3 { margin: 16px auto 12px; text-align: center; }
+body.intro-unified-page .intro-members-content > ul.member > li > .career { display: -webkit-box; width: 100%; height: auto; min-height: 4.8em; margin: 0 auto 12px; overflow: hidden; color: #666; font-size: 14px; line-height: 1.6em; text-align: left; letter-spacing: -.03em; text-overflow: ellipsis; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+body.intro-unified-page .intro-members-content > ul.member > li > .btn_view_180 { margin: 0 auto; }
+body.intro-unified-page .intro-location-content .map_box { width: 100%; max-width: none; }
+body.intro-unified-page .intro-location-content .map_box iframe { display: block; width: 100%; max-width: 100%; }
+body.intro-unified-page .intro-location-content .address_box { margin: 26px 0 0; }
+@media (max-width: 760px) {
+    body.intro-unified-page #contents.intro-unified-content,
+    body.intro-unified-page .sub_nav.intro-tabs { width: calc(100% - 32px); }
+    body.intro-unified-page #contents.intro-unified-content { width: calc(100% - 32px); margin-top: 8px; }
+    body.intro-unified-page #info_box.intro-book { background: #fffdf8; }
+    body.intro-unified-page #info_box.intro-book::before { display: none; }
+    body.intro-unified-page .intro-tab-panel { min-height: 300px; padding: 30px 22px; }
+    body.intro-unified-page .intro-panel-title { margin-bottom: 22px; font-size: 21px; }
+    body.intro-unified-page .intro-tabs ul { gap: 3px; }
+    body.intro-unified-page .intro-tabs__button { height: 38px; padding: 5px 8px; font-size: 13px; }
+    body.intro-unified-page .intro-tabs__button.is-active { height: 48px; font-size: 16px; }
+    body.intro-unified-page .intro-members-content > ul.member { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; row-gap: 30px; }
+    body.intro-unified-page .intro-members-content > ul.member > li { max-width: 100%; }
+    body.intro-unified-page .intro-members-content > ul.member > li > img { width: min(180px, 100%); height: auto; aspect-ratio: 1; }
+}
+@media (max-width: 440px) {
+    body.intro-unified-page .intro-tabs ul { flex-wrap: wrap; }
+    body.intro-unified-page .intro-members-content > ul.member { grid-template-columns: minmax(0, 1fr); }
+    body.intro-unified-page .intro-members-content > ul.member > li { max-width: 280px; }
+}
