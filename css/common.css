@@ -3480,12 +3480,24 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy {
     color: #fff;
 }
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy h1 {
+    position: relative;
     margin: 0 0 36px;
     color: #fff;
     font-size: 42px;
     font-weight: 700;
     line-height: 1.35;
     text-align: left;
+}
+body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy h1::before {
+    position: absolute;
+    top: -14px;
+    left: 9px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 44px 0 #fff, 88px 0 #fff, 132px 0 #fff;
+    content: '';
 }
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy p {
     margin: 0 0 20px;
