@@ -18,40 +18,6 @@
     <link href="/css/common.css?v=homepage-intro-scroll-5" rel="stylesheet" type="text/css">
     
     <link rel="shortcut icon" type="image/png" href="/images/favicon.png" />
-    <script>
-        (() => {
-            const retryKey = "polalabMemberHomeAutoReloadCount";
-            const retryLimit = 2;
-            const timer = window.setTimeout(() => {
-                if (document.documentElement.dataset.memberHomeRendered === "true") return;
-
-                try {
-                    const retryCount = Number(sessionStorage.getItem(retryKey)) || 0;
-                    if (retryCount < retryLimit) {
-                        sessionStorage.setItem(retryKey, String(retryCount + 1));
-                        window.location.reload();
-                        return;
-                    }
-                    sessionStorage.removeItem(retryKey);
-                } catch {
-                    // 저장소를 사용할 수 없으면 반복 새로고침 없이 현재 화면을 유지합니다.
-                }
-
-                document.documentElement.dataset.memberHomeRetriesExhausted = "true";
-                document.querySelector(".member_roll .member-loading")?.remove();
-                window.dispatchEvent(new Event("polalab:member-home-retries-exhausted"));
-            }, 5000);
-
-            window.addEventListener("polalab:member-home-rendered", () => {
-                window.clearTimeout(timer);
-                try {
-                    sessionStorage.removeItem(retryKey);
-                } catch {
-                    // 저장소를 사용할 수 없는 환경에서는 타이머만 종료합니다.
-                }
-            }, { once: true });
-        })();
-    </script>
     <script type="text/javascript" src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
     <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.3/jquery-ui.min.js"></script>
     <!--[if lt IE 9]>
@@ -289,17 +255,6 @@
                         <h3>기타</h3> 상사, 인권 등 신장을 위한 문화행사의 기획 및 개최, 관련 개인 및 단체 지원, 국제교류 및 연대활동 등을 합니다.<a class="inquiry" href="work.html#field-other">자세히 보기</a> </div>
                 </div>
                 <div class="blank_box">&nbsp;</div>
-                <h2 class="main_title">연구원 소개</h2>
-                <!-- ==================== 메인페이지 변호사 리스트 (bxslider) ==================== -->
-                <div class="member">
-                    <ul class="member_roll bxslider">
-                        <li class="member-loading" role="status">구성원 목록을 불러오는 중입니다.</li>
-                    </ul>
-                </div>
-                <div class="blank_box">&nbsp;</div>
-                <link rel="stylesheet" href="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.css">
-                <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
-                <script src="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.min.js"></script>
                 <script>
                     $(function () {
                         $(".btn-circle a, .btn-banner a").on("click", function (e) {
@@ -316,27 +271,6 @@
                         });
                     });
                 </script>
-                <style>
-                    .bx-wrapper {
-                        -moz-box-shadow: none;
-                        -webkit-box-shadow: none;
-                        box-shadow: none;
-                        border: 0;
-                        background: transparent;
-                        max-width: 100%;
-                        margin: 40px auto;
-                        padding: 0;
-                    }
-                    
-                    .bxslider .slide {
-                        cursor: pointer;
-                        transition: transform 0.3s ease;
-                    }
-                    
-                    .bxslider .slide:hover {
-                        transform: translateY(-8px);
-                    }
-                </style>
             </div>
     </div>
     <!--하단 정보 시작-->
@@ -399,7 +333,6 @@
     </div>
 </div>
 <!--하단 정보 끝-->
-<script type="module" src="/js/member-home.js?v=homepage-member-career-preview-1"></script>
     <script type="module" src="/js/member-login-menu.js"></script>
 </body>
 <script>
