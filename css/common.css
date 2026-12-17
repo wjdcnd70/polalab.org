@@ -3440,7 +3440,78 @@ body.intro-unified-page .intro-location-map-button > a { display: inline-flex; m
 body.intro-unified-page .intro-location-map-button > a:hover { background: #f7f3eb; }
 body.intro-unified-page .intro-location-content .address_box { margin: 26px 0 0; color: #666; font-size: 18px; line-height: 1.8; letter-spacing: 0; }
 body.intro-unified-page .intro-location-content .address_box > strong { color: #666; font-size: 18px; font-weight: 400; letter-spacing: 0; }
+
+/* 첫 화면: 연구소 소개문은 위로 흐르고, 건물 사진은 기존 우측 화살표 시작선까지만 배치 */
+body.landing-page #contents > .home-intro-scroll {
+    position: relative;
+    width: 1200px;
+    height: 700px;
+    margin: 50px auto;
+    overflow: hidden;
+    isolation: isolate;
+    background: #3b3b3b;
+}
+body.landing-page #contents > .home-intro-scroll .home-intro-scroll__background {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    right: 60px;
+    bottom: 0;
+    left: 31%;
+    background: url('/images/main/banner_05.jpg') center center / cover no-repeat;
+}
+body.landing-page #contents > .home-intro-scroll .home-intro-scroll__shade { display: none; }
+body.landing-page #contents > .home-intro-scroll .home-intro-scroll__viewport {
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto 0 11.5%;
+    width: 50%;
+    overflow: hidden;
+    color: #fff;
+}
+body.landing-page #contents > .home-intro-scroll .home-intro-scroll__track { display: block; }
+body.landing-page #contents > .home-intro-scroll .home-intro-scroll__track.is-ready {
+    animation: home-intro-scroll-up 100s linear infinite;
+}
+body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 72px 0 48px;
+    color: #fff;
+}
+body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy h1 {
+    margin: 0 0 36px;
+    color: #fff;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: left;
+}
+body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy p {
+    margin: 0 0 20px;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.55;
+    text-align: left;
+}
+body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy p.home-intro-scroll__signature {
+    margin-top: 42px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,.7);
+    text-align: right;
+}
+body.landing-page #contents > .home-intro-scroll .home-intro-scroll__signature strong {
+    margin-left: 22px;
+    font-size: 24px;
+    letter-spacing: .2em;
+}
+@keyframes home-intro-scroll-up {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50%); }
+}
 @media (max-width: 760px) {
+    body.landing-page #contents > .home-intro-scroll { width: 1200px; margin: 32px 0; }
     body.intro-unified-page #contents.intro-unified-content,
     body.intro-unified-page .sub_nav.intro-tabs { width: calc(100% - 32px); }
     body.intro-unified-page #contents.intro-unified-content { width: calc(100% - 32px); margin-top: 0; }
