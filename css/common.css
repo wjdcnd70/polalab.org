@@ -3458,7 +3458,7 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__background 
     right: 60px;
     bottom: 0;
     left: 31%;
-    background: url('/images/main/banner_05.jpg') center center / cover no-repeat;
+    background: url('/images/main/banner_05.jpg') right center / auto 100% no-repeat;
 }
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__shade { display: none; }
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__viewport {
@@ -3487,6 +3487,7 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy h1 {
     font-weight: 700;
     line-height: 1.35;
     text-align: left;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .85);
 }
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy h1::before {
     position: absolute;
@@ -3506,6 +3507,7 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy p {
     font-weight: 400;
     line-height: 1.55;
     text-align: left;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
 }
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy p.home-intro-scroll__signature {
     margin-top: 42px;
@@ -3517,6 +3519,7 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__signature s
     margin-left: 22px;
     font-size: 24px;
     letter-spacing: .2em;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
 }
 @keyframes home-intro-scroll-up {
     from { transform: translateY(0); }
