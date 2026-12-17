@@ -3428,7 +3428,7 @@ body.intro-unified-page .intro-members-content > ul.member > li > .btn_view_180 
 body.intro-unified-page .intro-members-content > ul.member > li > .btn_view_180 > a { gap: 5px; padding: 3px 10px; border: 1px solid #d9cfc0; border-radius: 3px; background: #fff; color: #795b49; font-family: 'Noto Sans KR', sans-serif; font-size: 13px; font-weight: 400; text-decoration: none; }
 body.intro-unified-page .intro-members-content > ul.member > li > .btn_view_180 > a > img { flex: 0 0 auto; width: 14px; height: 14px; padding: 0; }
 body.intro-unified-page .intro-location-content .map_box { width: 100%; max-width: none; }
-body.intro-unified-page .intro-location-content .map_box iframe { display: block; width: 100%; max-width: 100%; }
+body.intro-unified-page .intro-location-content .map_box iframe { display: block; width: 95%; max-width: 95%; height: 456px; margin: 0 auto; }
 
 body.landing-page .member .member_roll li > .career,
 body.intro-unified-page .intro-members-content > ul.member > li > .career { display: block; width: 100%; height: 4.8em; min-height: 4.8em; overflow: hidden; color: #666; font-size: 18px; line-height: 1.6em; text-overflow: clip; white-space: normal; -webkit-line-clamp: unset; }
