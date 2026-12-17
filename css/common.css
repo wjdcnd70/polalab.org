@@ -3472,7 +3472,7 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__shade { dis
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__viewport {
     position: absolute;
     z-index: 2;
-    inset: 0 auto 0 5.75%;
+    inset: 25px auto 25px 5.75%;
     width: 50%;
     overflow: hidden;
     color: #fff;
