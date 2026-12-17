@@ -962,6 +962,13 @@
     const tabs = [...document.querySelectorAll('.intro-tabs__button')];
     const panels = [...document.querySelectorAll('.intro-tab-panel')];
     const allowed = new Set(tabs.map(tab => tab.id));
+    const alignPanelTop = id => {
+        const panel = document.getElementById(id.replace('intro-tab-', 'intro-panel-'));
+        if (!panel) return;
+        const headerHeight = document.querySelector('.nav-wrap')?.offsetHeight || 0;
+        const top = panel.getBoundingClientRect().top + window.scrollY - headerHeight;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    };
     const activate = (id, updateHistory = false) => {
         if (!allowed.has(id)) id = 'intro-tab-intro';
         tabs.forEach(tab => {
@@ -974,7 +981,10 @@
         if (updateHistory) history.pushState(null, '', `${location.pathname}${location.search}#${id}`);
     };
     tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => activate(tab.id, true));
+        tab.addEventListener('click', event => {
+            activate(tab.id, true);
+            if (!event.isTrusted) requestAnimationFrame(() => alignPanelTop(tab.id));
+        });
         tab.addEventListener('keydown', event => {
             if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
             event.preventDefault();
@@ -993,8 +1003,15 @@
         if (url.origin !== location.origin || url.pathname !== location.pathname) return;
         event.preventDefault();
         activate(url.hash.slice(1), true);
+        requestAnimationFrame(() => alignPanelTop(url.hash.slice(1)));
     });
     activateFromHash();
+    const initialTabId = location.hash.slice(1);
+    if (allowed.has(initialTabId)) {
+        const alignInitialTab = () => requestAnimationFrame(() => requestAnimationFrame(() => alignPanelTop(initialTabId)));
+        if (document.readyState === 'complete') alignInitialTab();
+        else window.addEventListener('load', alignInitialTab, { once: true });
+    }
 
     const popupId = new URLSearchParams(location.search).get('popup');
     if (popupId) {
