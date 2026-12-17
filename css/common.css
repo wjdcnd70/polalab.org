@@ -3475,7 +3475,7 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__viewport {
     inset: 25px auto 25px 5.75%;
     width: 50%;
     overflow: hidden;
-    color: #fff;
+    color: #fff8ec;
 }
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__track { display: block; }
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__track.is-ready {
@@ -3485,7 +3485,7 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy {
     box-sizing: border-box;
     width: 100%;
     padding: 108px 0 48px;
-    color: #fff;
+    color: #fff8ec;
     font-family: 'Arita-buri-SemiBold', serif;
 }
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy h1 {
@@ -3506,13 +3506,13 @@ body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy h1::be
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: #fff;
-    box-shadow: 44px 0 #fff, 88px 0 #fff, 132px 0 #fff;
+    background: #fff8ec;
+    box-shadow: 44px 0 #fff8ec, 88px 0 #fff8ec, 132px 0 #fff8ec;
     content: '';
 }
 body.landing-page #contents > .home-intro-scroll .home-intro-scroll__copy p {
     margin: 0 0 20px;
-    color: #fff;
+    color: #fff8ec;
     font-size: 20px;
     font-weight: 400;
     font-family: 'Arita-buri-SemiBold', serif;
