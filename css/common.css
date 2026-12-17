@@ -3415,12 +3415,16 @@ body.intro-unified-page .intro-tab-panel--greeting .ceo span { display: block; w
 body.intro-unified-page .intro-tab-panel--greeting .ceo span::before { display: block; margin: 0 0 18px; border-top: 1px solid #d9cfc0; content: ''; }
 body.intro-unified-page .intro-tab-panel--greeting .ceo span em { margin-left: 20px; font-size: 20px; font-weight: 700; font-style: normal; letter-spacing: .2em; }
 body.intro-unified-page .intro-members-content { min-width: 0; }
-body.intro-unified-page .intro-members-content > ul.member { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; column-gap: 36px; row-gap: 44px; width: 100%; margin: 0; padding: 0; text-align: left; list-style: none; }
-body.intro-unified-page .intro-members-content > ul.member > li { display: block; width: 100%; max-width: 280px; height: auto; margin: 0; padding: 0; vertical-align: initial; cursor: pointer; }
+body.intro-unified-page .intro-members-content > ul.member { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; column-gap: 36px; row-gap: 66px; width: 100%; margin: 0; padding: 0; text-align: left; list-style: none; }
+body.intro-unified-page .intro-members-content > ul.member > li { display: block; width: 100%; max-width: 280px; height: auto; margin: 0; padding: 0; vertical-align: initial; cursor: pointer; transition: transform .3s ease; }
+body.intro-unified-page .intro-members-content > ul.member > li:hover { transform: translateY(-8px); }
+body.intro-unified-page .intro-members-content > ul.member > li:last-child:nth-child(3n + 1) { grid-column: 2; }
 body.intro-unified-page .intro-members-content > ul.member > li > img { display: block; width: 180px; height: 180px; max-width: 100%; margin: 0 auto; border-radius: 50%; object-fit: cover; }
 body.intro-unified-page .intro-members-content > ul.member > li > h3 { margin: 16px auto 12px; text-align: center; }
 body.intro-unified-page .intro-members-content > ul.member > li > .career { display: -webkit-box; width: 100%; height: auto; min-height: 4.8em; margin: 0 auto 12px; overflow: hidden; color: #666; font-size: 14px; line-height: 1.6em; text-align: left; letter-spacing: -.03em; text-overflow: ellipsis; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
-body.intro-unified-page .intro-members-content > ul.member > li > .btn_view_180 { margin: 0 auto; }
+body.intro-unified-page .intro-members-content > ul.member > li > .btn_view_180 { margin: 0 auto; text-align: center; }
+body.intro-unified-page .intro-members-content > ul.member > li > .btn_view_180 > a { display: inline-flex; align-items: center; justify-content: center; }
+body.intro-unified-page .intro-members-content > ul.member > li > .btn_view_180 > a > img { flex: 0 0 auto; }
 body.intro-unified-page .intro-location-content .map_box { width: 100%; max-width: none; }
 body.intro-unified-page .intro-location-content .map_box iframe { display: block; width: 100%; max-width: 100%; }
 body.intro-unified-page .intro-location-content .address_box { margin: 26px 0 0; }
@@ -3435,8 +3439,9 @@ body.intro-unified-page .intro-location-content .address_box { margin: 26px 0 0;
     body.intro-unified-page .intro-tabs ul { gap: 3px; }
     body.intro-unified-page .intro-tabs__button { height: 38px; padding: 5px 8px; font-size: 13px; }
     body.intro-unified-page .intro-tabs__button.is-active { height: 48px; font-size: 16px; }
-    body.intro-unified-page .intro-members-content > ul.member { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; row-gap: 30px; }
+    body.intro-unified-page .intro-members-content > ul.member { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; row-gap: 45px; }
     body.intro-unified-page .intro-members-content > ul.member > li { max-width: 100%; }
+    body.intro-unified-page .intro-members-content > ul.member > li:last-child:nth-child(2n + 1) { grid-column: 1 / -1; justify-self: center; max-width: 280px; }
     body.intro-unified-page .intro-members-content > ul.member > li > img { width: min(180px, 100%); height: auto; aspect-ratio: 1; }
     body.intro-unified-page .intro-logo-content__mark-frame { width: min(90%, 504px); aspect-ratio: 2.7 / 1; margin-bottom: 24px; padding: 0; border-width: 7.2px 8px; }
     body.intro-unified-page .intro-logo-content__description { font-size: 18px; }
