@@ -1,6 +1,12 @@
 import { supabase } from "./supabase-client.js";
 
 const DEFAULT_MEMBER_PHOTO = "/images/default-member.svg";
+const 표시할직책 = new Set(["이사장", "이사"]);
+
+function 표시직책(role) {
+    const title = String(role || "").trim();
+    return 표시할직책.has(title) ? title : "";
+}
 const ORDER_CHANGE_SIGNAL_KEY = "polalabMemberDirectoryOrderUpdatedAt";
 const profiles = new Map();
 let savedBodyOverflow = null;
@@ -85,7 +91,7 @@ function createPopup(profile) {
     text.className = "popup_text";
     const heading = document.createElement("h3");
     const role = document.createElement("span");
-    role.textContent = profile.role || "";
+    role.textContent = 표시직책(profile.role);
     heading.append(role, document.createTextNode(profile.name));
     const career = document.createElement("div");
     career.className = "career";
@@ -108,7 +114,7 @@ function createCard(profile) {
     image.alt = `${profile.name} 사진`;
     const heading = document.createElement("h3");
     const role = document.createElement("span");
-    role.textContent = profile.role || "";
+    role.textContent = 표시직책(profile.role);
     heading.append(role, document.createTextNode(profile.name));
     const career = document.createElement("div");
     career.className = "career";
@@ -139,7 +145,7 @@ function updateProfileOnPage(profile, index) {
         popupImage.src = profile.photo_url || DEFAULT_MEMBER_PHOTO;
         popupImage.alt = `${profile.name} 사진`;
     }
-    if (popupRole) popupRole.textContent = profile.role;
+    if (popupRole) popupRole.textContent = 표시직책(profile.role);
     if (popupHeading) {
         for (const node of [...popupHeading.childNodes]) {
             if (node.nodeType === Node.TEXT_NODE) node.remove();
@@ -170,7 +176,7 @@ function updateProfileOnPage(profile, index) {
         image.src = profile.photo_url || DEFAULT_MEMBER_PHOTO;
         image.alt = `${profile.name} 사진`;
     }
-    if (role) role.textContent = profile.role;
+    if (role) role.textContent = 표시직책(profile.role);
     if (heading) {
         for (const node of [...heading.childNodes]) {
             if (node.nodeType === Node.TEXT_NODE) node.remove();
