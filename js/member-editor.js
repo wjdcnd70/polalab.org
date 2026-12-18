@@ -3,6 +3,7 @@ import { supabase } from "./supabase-client.js";
 const DEFAULT_MEMBER_PHOTO = "/images/default-member.svg";
 const ORDER_CHANGE_SIGNAL_KEY = "polalabMemberDirectoryOrderUpdatedAt";
 const profiles = new Map();
+let displayedMemberIds = [];
 let savedBodyOverflow = null;
 let savedRootOverflow = null;
 let savedPageScrollX = 0;
@@ -25,6 +26,31 @@ function syncPopupPageLock() {
         savedBodyOverflow = null;
         savedRootOverflow = null;
     }
+}
+
+function moveMemberPopup(currentId, direction) {
+    if (displayedMemberIds.length < 2) return;
+    const currentIndex = displayedMemberIds.indexOf(currentId);
+    if (currentIndex < 0) return;
+    const nextIndex = (currentIndex + direction + displayedMemberIds.length) % displayedMemberIds.length;
+    const nextPopup = document.getElementById(displayedMemberIds[nextIndex]);
+    if (!nextPopup) return;
+    const currentPopup = document.getElementById(currentId);
+    if (currentPopup) currentPopup.style.display = "none";
+    nextPopup.style.display = "block";
+}
+
+function configurePopupNavigation(popup) {
+    if (popup.dataset.navigationConfigured === "true") return;
+    popup.dataset.navigationConfigured = "true";
+    popup.querySelectorAll(".member-popup-nav__button").forEach(button => {
+        button.removeAttribute("onclick");
+        button.onclick = event => {
+            event.preventDefault();
+            const direction = button.classList.contains("member-popup-nav__button--prev") ? -1 : 1;
+            moveMemberPopup(popup.id, direction);
+        };
+    });
 }
 
 function preparePopup(popup) {
@@ -73,6 +99,16 @@ function createPopup(profile) {
     });
     const box = document.createElement("div");
     box.className = "member_popup_box";
+    const navigation = document.createElement("div");
+    navigation.className = "member-popup-nav";
+    for (const [direction, label, glyph] of [["prev", "이전 구성원", "‹"], ["next", "다음 구성원", "›"]]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `member-popup-nav__button member-popup-nav__button--${direction}`;
+        button.setAttribute("aria-label", label);
+        button.textContent = glyph;
+        navigation.append(button);
+    }
     const info = document.createElement("div");
     info.className = "member_popup_info";
     const photoWrap = document.createElement("div");
@@ -95,7 +131,7 @@ function createPopup(profile) {
     career.append(title, list);
     text.append(heading, career);
     info.append(photoWrap, text);
-    box.append(info);
+    box.append(navigation, info);
     popup.append(close, box);
     preparePopup(popup);
     return popup;
@@ -131,6 +167,7 @@ function updateProfileOnPage(profile, index) {
     const contents = document.querySelector("#contents");
     let popup = document.getElementById(profile.id);
     if (!popup) popup = createPopup(profile);
+    configurePopupNavigation(popup);
     const popupImage = popup.querySelector(".popup_photo img");
     const popupHeading = popup.querySelector(".popup_text h3");
     const popupRole = popupHeading?.querySelector("span");
@@ -200,6 +237,7 @@ async function loadProfiles() {
         return;
     }
     const displayedProfiles = (data || []).filter(profile => String(profile.role || "").trim() !== "연구원");
+    displayedMemberIds = displayedProfiles.map(profile => profile.id);
     displayedProfiles.forEach(updateProfileOnPage);
     const activeIds = new Set(displayedProfiles.map(profile => profile.id));
     const cardList = document.querySelector("#info_box ul.member:not(.member_roll)");
