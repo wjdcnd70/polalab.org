@@ -15,6 +15,7 @@ export const supabaseEnvironments = {
 const productionHosts = new Set([
     "polalab.org",
     "www.polalab.org",
+    "www.plrikorea.org",
     "polalab-org.pages.dev"
 ]);
 

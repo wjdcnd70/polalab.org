@@ -2,7 +2,7 @@ import { supabase } from "./supabase-client.js";
 
 const DEFAULT_MEMBER_PHOTO = "/images/default-member.svg";
 const DEFAULT_RESEARCH_ACTIVITY_ATTACHMENT_URL = "/output/pdf/research-activity-default.pdf";
-const PRODUCTION_SITE_ORIGIN = "https://polalab-org.pages.dev";
+const PRODUCTION_SITE_ORIGIN = "https://www.plrikorea.org";
 const 권한설정관리자이메일 = "wjdcnd70@naver.com";
 const status = document.querySelector("#member-edit-status");
 const loginForm = document.querySelector("#member-edit-login");

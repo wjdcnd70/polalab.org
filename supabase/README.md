@@ -5,7 +5,7 @@
 ## Supabase 프로젝트 준비
 
 1. 기존 프로젝트에는 적용되지 않은 마이그레이션만 순서대로 실행합니다: `migrations/20261130_admin_reorder_members.sql`, `migrations/20261130_member_admin_flag_policy.sql`, `migrations/20261201_grant_member_profile_service_role.sql`, `migrations/20261201_member_contacts.sql`, `migrations/20261201_donation_usage_reports.sql`, `migrations/20261201_donation_usage_report_storage.sql`, `migrations/20261201_research_activities.sql`, `migrations/20261201_research_activity_storage.sql`, `migrations/20261202_remove_research_activity_cover_image.sql`, `migrations/20261204_site_content_categories.sql`, `migrations/20261211_consolidate_content_categories.sql`.
-2. Auth 설정에서 이메일 로그인을 켜고 Redirect URLs에 운영 주소 `https://polalab-org.pages.dev/member-edit.html`을 등록합니다. 운영 로그인·이메일 확인 링크는 항상 이 주소로 돌아옵니다. 로컬·브랜치 프리뷰에서 별도 시험할 경우에는 해당 주소도 추가로 등록합니다.
+2. Auth 설정에서 이메일 로그인을 켜고 Site URL을 `https://www.plrikorea.org/member-edit.html`로 설정합니다. Redirect URLs에도 `https://www.plrikorea.org/member-edit.html`을 허용하고, 이전 배포 주소 `https://polalab-org.pages.dev/member-edit.html`은 구버전 링크 호환을 위해 당분간 유지합니다. 로컬·프리뷰에서 시험할 경우 해당 주소도 추가합니다.
 3. 최초 어드민과 기존 구성원 계정은 Supabase Dashboard의 Authentication > Users에서 초대합니다. 프로필 관리 화면에서 새 구성원을 추가하거나 이메일 정보를 저장해도 초대 메일은 보내지 않습니다. 이메일이 이미 Supabase Auth 계정에 연결되어 있으면 그 계정을 초대 없이 연결합니다. 저장할 이메일이 다른 프로필이나 로그인 계정에서 사용 중이면 변경을 거부합니다.
 4. `admin-account.sql`의 이메일 자리표시자를 실제 관리자 이메일로 바꿔 스테이징 프로젝트에서 실행합니다. 이 계정은 모든 구성원 프로필을 수정할 수 있습니다.
 5. 구성원 초대는 파일 하단의 SQL 예제를 사용해 각 계정을 정확히 한 프로필에 연결합니다. 기존 구성원에게 어드민 권한을 줄 때는 프로필 관리 화면의 `어드민 권한` 항목을 사용합니다.
@@ -29,7 +29,7 @@
 
 - 스테이징 프로젝트에서 기존 13명 프로필과 사진을 확인하고, 관리자 이메일로 로그인해 임의의 프로필을 수정합니다. 구성원 계정은 자기 프로필만 수정할 수 있어야 합니다.
 - 로그인 링크의 Redirect URLs에 Cloudflare Pages 브랜치 프리뷰 URL을 등록해야 합니다. 브랜치 별칭은 GitHub 푸시 후 Cloudflare Pages가 배포를 생성하면 확인할 수 있습니다.
-- 운영 도메인(`polalab.org`, `www.polalab.org`, `polalab-org.pages.dev`)은 `production` 설정을 선택합니다. 운영 Supabase 프로젝트와 키는 별도로 준비하세요. 운영 프로젝트 설정 및 배포는 별도 승인 후 진행합니다.
+- 운영 도메인(`polalab.org`, `www.polalab.org`, `www.plrikorea.org`, `polalab-org.pages.dev`)은 `production` 설정을 선택합니다. 운영 Supabase 프로젝트와 키는 별도로 준비하세요. 운영 프로젝트 설정 및 배포는 별도 승인 후 진행합니다.
 - 스테이징에서 만든 회원·프로필 변경은 운영 DB에 복사되지 않습니다. 배포 후 구성원이 실제로 프로필을 관리하려면 운영 프로젝트에도 동일한 스키마, 초기 데이터, 초대/권한 연결이 필요합니다.
 - 로그인 상태에서 한 시간 동안 입력·클릭 등 활동이 없으면 자동 로그아웃됩니다.
 
