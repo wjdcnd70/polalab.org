@@ -271,6 +271,7 @@ function initializeCarousel(profileCount) {
 }
 
 function renderProfiles(profiles) {
+    profiles = profiles.filter(profile => String(profile.role || "").trim() !== "연구원");
     profilesById.clear();
     profiles.forEach(profile => profilesById.set(profile.id, profile));
     const cards = profiles.map(createProfileCard);
@@ -315,6 +316,7 @@ async function loadProfiles() {
         response = await supabase
             .from("members")
             .select("id,name,role,photo_url,career_items,sort_order")
+            .neq("role", "연구원")
             .order("sort_order", { ascending: true });
     } catch (error) {
         console.error("구성원 프로필을 불러오지 못했습니다.", error);
