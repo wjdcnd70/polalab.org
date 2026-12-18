@@ -8,18 +8,6 @@ let savedRootOverflow = null;
 let savedPageScrollX = 0;
 let savedPageScrollY = 0;
 
-function showFilteredStaticDirectory() {
-    const cardList = document.querySelector("#info_box ul.member:not(.member_roll)");
-    if (!cardList) return;
-    [...cardList.children].forEach(card => {
-        if (card.querySelector(":scope > h3 > span")?.textContent.trim() === "연구원") card.remove();
-    });
-    document.querySelectorAll(".member_popup").forEach(popup => {
-        if (popup.querySelector(".popup_text h3 > span")?.textContent.trim() === "연구원") popup.remove();
-    });
-    cardList.dataset.membersReady = "true";
-}
-
 function syncPopupPageLock() {
     const hasOpenPopup = [...document.querySelectorAll(".member_popup")]
         .some(popup => getComputedStyle(popup).display !== "none");
@@ -201,10 +189,7 @@ function updateProfileOnPage(profile, index) {
 }
 
 async function loadProfiles() {
-    if (!supabase) {
-        showFilteredStaticDirectory();
-        return;
-    }
+    if (!supabase) return;
     const { data, error } = await supabase
         .from("members")
         .select("id,name,role,photo_url,career_items,sort_order")
@@ -212,7 +197,6 @@ async function loadProfiles() {
         .order("sort_order", { ascending: true });
     if (error) {
         console.error("구성원 프로필을 불러오지 못했습니다.", error.message);
-        showFilteredStaticDirectory();
         return;
     }
     const displayedProfiles = (data || []).filter(profile => String(profile.role || "").trim() !== "연구원");
@@ -226,7 +210,6 @@ async function loadProfiles() {
         preparePopup(popup);
         if (!activeIds.has(popup.id)) popup.remove();
     });
-    cardList?.setAttribute("data-members-ready", "true");
 }
 
 if (supabase) {
@@ -234,6 +217,4 @@ if (supabase) {
     window.addEventListener("storage", event => {
         if (event.key === ORDER_CHANGE_SIGNAL_KEY) void loadProfiles();
     });
-} else {
-    showFilteredStaticDirectory();
 }
