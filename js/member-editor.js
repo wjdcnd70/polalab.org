@@ -193,6 +193,7 @@ async function loadProfiles() {
     const { data, error } = await supabase
         .from("members")
         .select("id,name,role,photo_url,career_items,sort_order")
+        .neq("role", "연구원")
         .order("sort_order", { ascending: true });
     if (error) {
         console.error("구성원 프로필을 불러오지 못했습니다.", error.message);
