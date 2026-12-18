@@ -199,8 +199,9 @@ async function loadProfiles() {
         console.error("구성원 프로필을 불러오지 못했습니다.", error.message);
         return;
     }
-    data.forEach(updateProfileOnPage);
-    const activeIds = new Set(data.map(profile => profile.id));
+    const displayedProfiles = (data || []).filter(profile => String(profile.role || "").trim() !== "연구원");
+    displayedProfiles.forEach(updateProfileOnPage);
+    const activeIds = new Set(displayedProfiles.map(profile => profile.id));
     const cardList = document.querySelector("#info_box ul.member:not(.member_roll)");
     [...(cardList?.children || [])].forEach(card => {
         if (!activeIds.has(card.dataset.memberId)) card.remove();
